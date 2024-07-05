@@ -10,8 +10,8 @@ const FirstSection = () => {
         <video
           autoPlay
           loop
+          muted
           playsInline
-    
           width={"100%"}
           poster="https://d1louvruny2caa.cloudfront.net/home_assets/intro-section-background-230410.webp"
         >
