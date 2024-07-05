@@ -12,10 +12,11 @@ export default function ActionAreaCard({ index }: { index: number }) {
   return (
     <Card
       sx={{
-        maxWidth: 150,
+        maxWidth: 175,
         overflow: "hidden",
-        borderRadius: 10,
-        ":hover": { cursor: "pointer" },
+        borderRadius: 8,
+        minHeight:index === 2? 200: index === 4? 200:index=== 6 ? 200:250,
+        mt:index === 4? 0: index === 5 ? -6: index === 6? 0:0,
       }}
       onMouseEnter={() => setHoverMe(true)}
       onMouseLeave={() => setHoverMe(false)}
@@ -23,7 +24,7 @@ export default function ActionAreaCard({ index }: { index: number }) {
       <CardActionArea>
         <CardMedia
           component="img"
-          height="250"
+          height={ index === 2? '200': index === 4? '200':index=== 6 ? '200':'250'}
           image={`/people/i${index}.avif`}
           alt="green iguana"
         />
@@ -34,6 +35,7 @@ export default function ActionAreaCard({ index }: { index: number }) {
             bottom: hoverMe ? 0 : -10,
             left: 0,
             right: 0,
+            borderTopRightRadius:10,
             borderBottomLeftRadius: 10,
             borderBottomRightRadius: 10,
             transition: ".15s",
