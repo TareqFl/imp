@@ -1,4 +1,3 @@
-
 import * as React from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
@@ -9,12 +8,7 @@ import { ArrowDropDown, GraphicEqRounded } from "@mui/icons-material";
 import { Container, Stack } from "@mui/material";
 import NavButton from "./NavButton";
 
-
 export default function NavBar() {
-
-
-
-
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="static">
@@ -50,8 +44,8 @@ export default function NavBar() {
                 <Button color="inherit">Pricing</Button>
               </Stack>
               <Stack flexDirection={"row"}>
-                <NavButton path="/auth"  text="Sign in"/>
-                <NavButton path="/auth"  text="Sign up"/>
+                <NavButton path="/auth" text="Sign in" />
+                <NavButton path="/auth" text="Sign up" />
               </Stack>
             </Stack>
           </Toolbar>
