@@ -1,0 +1,1 @@
+export const logoColor = '#1976d2'
