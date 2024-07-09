@@ -21,7 +21,18 @@ export default function NavBar() {
               gap={1}
             >
               <GraphicEqRounded fontSize="large" />
-              <Typography variant="h4" component="div">
+              {/* <Typography variant="h4" component="div">
+                I.M.P Studio
+              </Typography> */}
+              <Typography
+                variant="h4"
+                component="a"
+                href="/admin"
+                style={{
+                  textDecoration: "none",
+                  color: "white",
+                }}
+              >
                 I.M.P Studio
               </Typography>
             </Stack>
