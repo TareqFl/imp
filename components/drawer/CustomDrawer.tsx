@@ -1,9 +1,7 @@
 "use client";
 import * as React from "react";
 import { styled, useTheme, Theme, CSSObject } from "@mui/material/styles";
-
 import MuiAppBar, { AppBarProps as MuiAppBarProps } from "@mui/material/AppBar";
-
 import {
   ListItemText,
   ListItemIcon,
@@ -16,6 +14,7 @@ import {
   Typography,
   Divider,
   List,
+  Button,
 } from "@mui/material";
 import {
   Mail as MailIcon,
@@ -23,8 +22,22 @@ import {
   ChevronRight as ChevronRightIcon,
   ChevronLeft as ChevronLeftIcon,
   Menu as MenuIcon,
+  AssignmentInd,
+  History,
+  People,
+  DoNotDisturb,
+  Home,
 } from "@mui/icons-material";
 import { Badge } from "@mui/material";
+import { useRouter } from "next/navigation";
+
+const drawerItems: { text: string; IconComponent: typeof MenuIcon }[] = [
+  { text: "Inbox", IconComponent: InboxIcon },
+  { text: "Team", IconComponent: People },
+  { text: "Request", IconComponent: AssignmentInd },
+  { text: "Denied", IconComponent: DoNotDisturb },
+  { text: "History", IconComponent: History },
+];
 
 const drawerWidth = 240;
 
@@ -109,6 +122,8 @@ export default function CustomDrawer() {
     setOpen(false);
   };
 
+  const navigator = useRouter();
+
   return (
     <Box sx={{ display: "flex" }}>
       <AppBar position="fixed" open={open}>
@@ -125,9 +140,14 @@ export default function CustomDrawer() {
           >
             <MenuIcon />
           </IconButton>
-          <Typography variant="h6" noWrap component="div">
+          {/* <Typography variant="h6" noWrap component="div">
             Mini variant drawer
-          </Typography>
+          </Typography> */}
+          <Typography>IMP Studio Panel</Typography>
+          <Box flex={1} />
+          <Button color="inherit" onClick={() => navigator.replace("/")}>
+            <Typography>Home</Typography>
+          </Button>
         </Toolbar>
       </AppBar>
       <Drawer variant="permanent" open={open}>
@@ -142,49 +162,102 @@ export default function CustomDrawer() {
         </DrawerHeader>
         <Divider />
         <List>
-          {["Inbox", "Starred", "Send email", "Drafts"].map((text, index) => (
-            <ListItem key={text} disablePadding sx={{ display: "block" }}>
-              <ListItemButton
-                sx={{
-                  minHeight: 48,
-                  justifyContent: open ? "initial" : "center",
-                  px: 2.5,
-                }}
-              >
-                <Badge badgeContent={open ? 0 : index + 1} color="error">
-                  <ListItemIcon
+          {drawerItems.map((el, index) => {
+            const { text, IconComponent } = el;
+
+            if (index == 2) {
+              return (
+                <React.Fragment key={index}>
+                  <Divider
+                    sx={{ opacity: open ? 1 : 0, height: open ? "auto" : 0 }}
+                  >
+                    <Typography
+                      sx={{ opacity: open ? 1 : 0, transition: "1s" }}
+                    >
+                      Client
+                    </Typography>
+                  </Divider>
+                  <ListItem key={text} disablePadding sx={{ display: "block" }}>
+                    <ListItemButton
+                      sx={{
+                        minHeight: 48,
+                        justifyContent: open ? "initial" : "center",
+                        px: 2.5,
+                      }}
+                    >
+                      <Badge badgeContent={open ? 0 : index + 1} color="error">
+                        <ListItemIcon
+                          sx={{
+                            minWidth: 0,
+                            mr: open ? 3 : "auto",
+                            justifyContent: "center",
+                          }}
+                        >
+                          {<IconComponent />}
+                        </ListItemIcon>
+                      </Badge>
+
+                      <ListItemText sx={{ opacity: open ? 1 : 0 }}>
+                        <Box
+                          display={"flex"}
+                          flexDirection={"row"}
+                          alignItems={"center"}
+                          justifyContent={"space-between"}
+                          paddingRight={2}
+                        >
+                          <Typography>{text}</Typography>
+                          <Badge
+                            badgeContent={`New ${open ? index + 1 : 0}`}
+                            color="error"
+                          ></Badge>
+                        </Box>
+                      </ListItemText>
+                    </ListItemButton>
+                  </ListItem>
+                </React.Fragment>
+              );
+            } else {
+              return (
+                <ListItem key={text} disablePadding sx={{ display: "block" }}>
+                  <ListItemButton
                     sx={{
-                      minWidth: 0,
-                      mr: open ? 3 : "auto",
-                      justifyContent: "center",
+                      minHeight: 48,
+                      justifyContent: open ? "initial" : "center",
+                      px: 2.5,
                     }}
                   >
-                    {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
-                  </ListItemIcon>
-                </Badge>
-                {/* <ListItemText
-                  primary={text}
-                  secondary={"haha"}
-                  translate={"yes"}
-                  sx={{ opacity: open ? 1 : 0 }}
-                /> */}
-                <ListItemText sx={{ opacity: open ? 1 : 0 }}>
-                  <Box
-                    display={"flex"}
-                    flexDirection={"row"}
-                    alignItems={"center"}
-                    justifyContent={"space-between"}
-                  >
-                    <Typography>{text}</Typography>
-                    <Badge
-                      badgeContent={open ? index + 1 : 0}
-                      color="error"
-                    ></Badge>
-                  </Box>
-                </ListItemText>
-              </ListItemButton>
-            </ListItem>
-          ))}
+                    <Badge badgeContent={open ? 0 : index + 1} color="error">
+                      <ListItemIcon
+                        sx={{
+                          minWidth: 0,
+                          mr: open ? 3 : "auto",
+                          justifyContent: "center",
+                        }}
+                      >
+                        {<IconComponent />}
+                      </ListItemIcon>
+                    </Badge>
+
+                    <ListItemText sx={{ opacity: open ? 1 : 0 }}>
+                      <Box
+                        display={"flex"}
+                        flexDirection={"row"}
+                        alignItems={"center"}
+                        justifyContent={"space-between"}
+                        paddingRight={2}
+                      >
+                        <Typography>{text}</Typography>
+                        <Badge
+                          badgeContent={`New ${open ? index + 1 : 0}`}
+                          color="error"
+                        ></Badge>
+                      </Box>
+                    </ListItemText>
+                  </ListItemButton>
+                </ListItem>
+              );
+            }
+          })}
         </List>
       </Drawer>
       <Box component="main" sx={{ flexGrow: 1, p: 3 }}>

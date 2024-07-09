@@ -7,6 +7,7 @@ import Button from "@mui/material/Button";
 import { ArrowDropDown, GraphicEqRounded } from "@mui/icons-material";
 import { Container, Stack } from "@mui/material";
 import NavButton from "./NavButton";
+import CustomizedMenus from "../CustomizedMenus";
 
 export default function NavBar() {
   return (
@@ -43,16 +44,10 @@ export default function NavBar() {
                 alignItems={"center"}
                 justifyContent={"center"}
               >
-                <Button color="inherit" endIcon={<ArrowDropDown />}>
-                  Features
-                </Button>
-                <Button color="inherit" endIcon={<ArrowDropDown />}>
-                  Resources
-                </Button>
-                <Button color="inherit" endIcon={<ArrowDropDown />}>
-                  Use Cases
-                </Button>
-                <Button color="inherit">Pricing</Button>
+                <CustomizedMenus title={"Features"} />
+                <CustomizedMenus title={"Resources"} />
+                <CustomizedMenus title={"Use Cases"} />
+                <CustomizedMenus title={"Pricing"} />
               </Stack>
               <Stack flexDirection={"row"}>
                 <NavButton path="/auth" text="Sign in" />
