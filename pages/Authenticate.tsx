@@ -36,7 +36,7 @@ const Authenticate = () => {
       <Stack alignItems={"center"} justifyContent={"center"} gap={4}>
         <Logo />
 
-        <Paper elevation={1} sx={{ borderRadius: 4 }}>
+        <Paper elevation={4} sx={{ borderRadius: 4 }}>
           <Box
             sx={{
               display: "flex",

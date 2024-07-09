@@ -1,6 +1,6 @@
 import Authenticate from '@/pages/Authenticate'
 import React from 'react'
 
-const page = () => <Authenticate/>;
+const AuthPage = () => <Authenticate/>;
 
-export default page
+export default AuthPage

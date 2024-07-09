@@ -1,10 +1,6 @@
 import CustomDrawer from '@/components/drawer/CustomDrawer'
 import React from 'react'
 
-const AdminPage = () => {
-  return (
-    <CustomDrawer></CustomDrawer>
-  )
-}
+const AdminPage = () => <CustomDrawer/>
 
 export default AdminPage

@@ -1,12 +1,6 @@
 import HomePage from "@/pages/HomePage";
 import React from "react";
 
-const page = () => {
-  return (
-    <>
-      <HomePage />
-    </>
-  );
-};
+const AppPage = () =>  <HomePage />
 
-export default page;
+export default AppPage;
