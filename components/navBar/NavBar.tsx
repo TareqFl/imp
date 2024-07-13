@@ -7,7 +7,7 @@ import Button from "@mui/material/Button";
 import { ArrowDropDown, GraphicEqRounded } from "@mui/icons-material";
 import { Container, Stack } from "@mui/material";
 import NavButton from "./NavButton";
-import CustomizedMenus from "../CustomizedMenus";
+import CustomizedMenus from "../menuButtons/CustomizedMenus";
 
 export default function NavBar() {
   return (
@@ -44,10 +44,10 @@ export default function NavBar() {
                 alignItems={"center"}
                 justifyContent={"center"}
               >
-                <CustomizedMenus title={"Features"} />
-                <CustomizedMenus title={"Resources"} />
-                <CustomizedMenus title={"Use Cases"} />
-                <CustomizedMenus title={"Pricing"} />
+                <CustomizedMenus />
+                <CustomizedMenus />
+                <CustomizedMenus  />
+                <CustomizedMenus />
               </Stack>
               <Stack flexDirection={"row"}>
                 <NavButton path="/auth" text="Sign in" />

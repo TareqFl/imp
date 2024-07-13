@@ -1,20 +1,13 @@
 "use client";
-import { Google } from "@mui/icons-material";
 import {
   Button,
   Checkbox,
   Divider,
-  FormControl,
-  FormControlLabel,
-  FormGroup,
-  FormHelperText,
-  Input,
-  InputLabel,
-  Paper,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { TfiFacebook } from "react-icons/tfi";
@@ -36,8 +29,8 @@ const RepeatedButton = ({
       startIcon={icon}
       sx={{
         textTransform: "none",
-color:'gray',
-border:'1px solid rgb(212, 212, 212)'
+        color: "gray",
+        border: "1px solid rgb(212, 212, 212)",
       }}
       fullWidth
     >
@@ -50,6 +43,8 @@ const AuthForm = () => {
   const [form, setForm] = useState<FORM>({ email: "", password: "" });
   const { email, password } = form;
 
+  const router = useRouter();
+
   return (
     <React.Fragment>
       <Stack gap={1}>
@@ -58,7 +53,7 @@ const AuthForm = () => {
           text="Sign in With Google"
         />
         <RepeatedButton
-          icon={<TfiFacebook size={24} color="#0966ff"/>}
+          icon={<TfiFacebook size={24} color="#0966ff" />}
           text="Sign in With Facebook"
         />
       </Stack>
@@ -67,28 +62,31 @@ const AuthForm = () => {
           OR
         </Typography>
       </Divider>
-   <Stack gap={1}>
-   <TextField
-        name="username"
-        value={email}
-        type="email"
-        onChange={(e) =>
-          setForm((prev) => ({ ...prev, email: e.target.value }))
-        }
-        label={"Email"}
-        fullWidth
-      />
-      <Stack
-        flexDirection={"row"}
-        alignItems={"center"}
-        justifyContent={"start"}
-
-      >
-        <Checkbox sx={{  alignSelf: "start" }} />
-        <Typography variant="caption" fontWeight={500} fontSize={14}>Remember Me</Typography>
+      <Stack gap={1}>
+        <TextField
+          name="username"
+          value={email}
+          type="email"
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, email: e.target.value }))
+          }
+          label={"Email"}
+          fullWidth
+        />
+        <Stack
+          flexDirection={"row"}
+          alignItems={"center"}
+          justifyContent={"start"}
+        >
+          <Checkbox sx={{ alignSelf: "start" }} />
+          <Typography variant="caption" fontWeight={500} fontSize={14}>
+            Remember Me
+          </Typography>
+        </Stack>
+        <Button variant="contained" onClick={() => router.push("/client")}>
+          Continue
+        </Button>
       </Stack>
-      <Button variant="contained">Continue</Button>
-   </Stack>
     </React.Fragment>
   );
 };

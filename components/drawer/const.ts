@@ -1,0 +1,10 @@
+export const VoiceOverCategories = ['Happy',
+    'Sad',
+    'Angry',
+    'Excited',
+    'Calm',
+    'Fearful',
+    'Surprised',
+    'Disgusted',
+    'Confident',
+    'Neutral']
