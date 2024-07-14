@@ -28,7 +28,7 @@ export default function NavBar() {
               <Typography
                 variant="h4"
                 component="a"
-                href="/admin"
+                href="/controlPanel"
                 style={{
                   textDecoration: "none",
                   color: "white",

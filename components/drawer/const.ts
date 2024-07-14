@@ -1,4 +1,4 @@
-export const VoiceOverCategories = ['Happy',
+export const VoiceOverCategories = ['Filter','Happy',
     'Sad',
     'Angry',
     'Excited',

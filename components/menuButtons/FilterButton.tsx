@@ -2,11 +2,8 @@
 import * as React from "react";
 import { styled, alpha } from "@mui/material/styles";
 import Menu, { MenuProps } from "@mui/material/Menu";
-import { MenuItem, Divider, Button, Typography } from "@mui/material";
+import { MenuItem, Button, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
-import ArchiveIcon from "@mui/icons-material/Archive";
-import FileCopyIcon from "@mui/icons-material/FileCopy";
-import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { VoiceOverCategories } from "../drawer/const";
 
@@ -55,12 +52,16 @@ const StyledMenu = styled((props: MenuProps) => (
 
 export default function FilterButton() {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+
+  const [filter, setFilter] = React.useState<number>(0);
+
   const open = Boolean(anchorEl);
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
-  const handleClose = () => {
+  const handleClose = (value: number) => {
     setAnchorEl(null);
+    setFilter(value);
   };
 
   return (
@@ -76,7 +77,7 @@ export default function FilterButton() {
         fullWidth
         sx={{ textTransform: "none" }}
       >
-        <Typography flex={1}>Filter</Typography>
+        <Typography flex={1}>{VoiceOverCategories[filter]}</Typography>
         <KeyboardArrowDownIcon />
       </Button>
       <StyledMenu
@@ -86,10 +87,15 @@ export default function FilterButton() {
         }}
         anchorEl={anchorEl}
         open={open}
-        onClose={handleClose}
+        onClose={() => handleClose(filter)}
       >
         {VoiceOverCategories.map((el, i) => (
-          <MenuItem key={i} onClick={handleClose} disableRipple>
+          <MenuItem
+            sx={{ display: i === 0 ? "none" : "flex" }}
+            key={i}
+            onClick={() => handleClose(i)}
+            disableRipple
+          >
             <EditIcon />
             {el}
           </MenuItem>

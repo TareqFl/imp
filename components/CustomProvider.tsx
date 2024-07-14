@@ -1,12 +1,17 @@
-"use client"
-import { store } from '@/redux/store'
-import React from 'react'
-import { Provider } from 'react-redux'
+"use client";
+import { store } from "@/redux/store";
+import React from "react";
+import { Provider } from "react-redux";
+import ThemeModeProvider from "./CustomThemeProvider";
 
-const CustomProvider = ({children}:{children:React.ReactNode}) => {
+const CustomProvider = ({ children }: { children: React.ReactNode }) => {
+
+  
   return (
-    <Provider store={store}>{children}</Provider>
-  )
-}
+    <Provider store={store}>
+      <ThemeModeProvider>{children}</ThemeModeProvider>
+    </Provider>
+  );
+};
 
-export default CustomProvider
+export default CustomProvider;

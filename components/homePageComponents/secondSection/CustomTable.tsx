@@ -1,12 +1,11 @@
 "use client";
 
-
 import { RestartAlt } from "@mui/icons-material";
 import { Box, Button, Paper, Stack } from "@mui/material";
 import React from "react";
 import SoundCardsGrid from "./SoundCardsGrid";
 import CustomRadioButton from "./CustomRadioButton";
-import { RadioName,  } from "./secondSectionTypes";
+import { RadioName } from "./secondSectionTypes";
 import FilterButton from "@/components/menuButtons/FilterButton";
 
 const CustomTable: React.FC = () => {
@@ -57,8 +56,10 @@ const CustomTable: React.FC = () => {
             selectedValue={selectedValue}
           />
         </Stack>
-   <FilterButton/>
-        <Button variant="outlined" startIcon={<RestartAlt />}>Reset Filter</Button>
+        <FilterButton />
+        <Button variant="outlined" startIcon={<RestartAlt />}>
+          Reset Filter
+        </Button>
       </Stack>
       {/* End of Filtering Buttons */}
 
