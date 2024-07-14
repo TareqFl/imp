@@ -35,6 +35,7 @@ export default function ThemeModeProvider({
   //     dispatch(changetheme(cookieMode === "light" ? false : true));
   //   }
   // }, [pathname]);
+  
 
   return (
     <ThemeProvider theme={darkTheme}>
