@@ -56,11 +56,17 @@ export default function ThemeButton() {
   const themeMode = useAppSelector((state) => state.themeMode);
   return (
     <React.Fragment>
-      <MaterialUISwitch
+      {/* <MaterialUISwitch
         sx={{ m: 1 }}
-            value={themeMode}
-        onChange={(event,value) =>   dispatch(changetheme(value))}
-      />
+        value={themeMode}
+        onChange={(event, value) => dispatch(changetheme(value))}
+      /> */}
+         <Switch
+          sx={{ m: 1 }}
+      checked={themeMode}
+      onChange={(event, value) => dispatch(changetheme(value))}
+      inputProps={{ 'aria-label': 'controlled' }}
+    />
     </React.Fragment>
   );
 }

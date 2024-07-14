@@ -25,13 +25,11 @@ import {
   History,
   People,
   DoNotDisturb,
-  Home,
 } from "@mui/icons-material";
 import { Badge } from "@mui/material";
 import { useRouter } from "next/navigation";
-import RequestBody from "./clientDrawer/RequestBody";
-import ThemeButton from "../navBar/ThemeButton";
-
+import RequestBody from "./clientDrawerBody/RequestBody";
+import ThemeButton from "../ThemeButton";
 
 const drawerItems: { text: string; IconComponent: typeof MenuIcon }[] = [
   { text: "Inbox", IconComponent: InboxIcon },
@@ -142,14 +140,15 @@ export default function CustomDrawer() {
           >
             <MenuIcon />
           </IconButton>
-          {/* <Typography variant="h6" noWrap component="div">
-            Mini variant drawer
-          </Typography> */}
-          <Typography>IMP Studio Panel</Typography>
+          <Typography variant="h6" noWrap component="div">
+            IMP Studio Panel
+          </Typography>
+
           <Box flex={1} />
           <Button color="inherit" onClick={() => navigator.replace("/")}>
             <Typography>Home</Typography>
           </Button>
+          {/* Light Mode || Dark Mode */}
           <ThemeButton />
         </Toolbar>
       </AppBar>
