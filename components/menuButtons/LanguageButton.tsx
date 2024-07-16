@@ -5,9 +5,9 @@ import Menu, { MenuProps } from "@mui/material/Menu";
 import { MenuItem, Button, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { LaguagesCategories, VoiceOverCategories } from "../drawer/const";
 import { Language } from "@mui/icons-material";
 import Flag from "react-world-flags";
+import { LanguagesCategories } from "../drawer/const";
 
 const StyledMenu = styled((props: MenuProps) => (
   <Menu
@@ -79,7 +79,7 @@ export default function LanguageButton() {
         sx={{ textTransform: "none" }}
         startIcon={<Language />}
       >
-        <Typography flex={1}>{LaguagesCategories[filter].lang}</Typography>
+        <Typography flex={1}>{LanguagesCategories[filter].lang}</Typography>
         <KeyboardArrowDownIcon />
       </Button>
       <StyledMenu
@@ -91,7 +91,7 @@ export default function LanguageButton() {
         open={open}
         onClose={() => handleClose(filter)}
       >
-        {LaguagesCategories.map((el, i) => (
+        {LanguagesCategories.map((el, i) => (
           <MenuItem
             key={i}
             onClick={() => handleClose(i)}

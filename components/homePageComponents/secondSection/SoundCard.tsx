@@ -1,4 +1,5 @@
 "use client";
+import { DummyCard } from "@/components/drawer/const";
 import { PlayArrow } from "@mui/icons-material";
 import { IconButton, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
@@ -6,13 +7,19 @@ import { FaPlay } from "react-icons/fa";
 import { IoPlay } from "react-icons/io5";
 import Flag from "react-world-flags";
 
-const SoundCard = () => {
+const SoundCard = ({
+  category,
+  code,
+  lang,
+  language,
+  name,
+  sex,
+}: DummyCard) => {
   const [hovered, setHovered] = React.useState(false);
 
   return (
     <Paper
       elevation={hovered ? 4 : 0}
-      
       sx={{
         height: 75,
         width: 250,
@@ -23,12 +30,11 @@ const SoundCard = () => {
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
-        paddingLeft: 2,
-        paddingRight: 2,
+        paddingLeft: 1,
+        paddingRight: 1,
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      
     >
       {/* <Fab size="medium" sx={{ fontSize: 10 }}>
         Female
@@ -45,10 +51,10 @@ const SoundCard = () => {
           fontSize: 10,
         }}
       >
-        Female
+        {sex}
       </Paper>
       <Stack flex={1} flexDirection={"column"}>
-        <Typography ml={1}>Female 1</Typography>
+        <Typography ml={1}>{name}</Typography>
         <Stack
           flexDirection={"row"}
           alignItems={"center"}
@@ -60,7 +66,7 @@ const SoundCard = () => {
             variant="outlined"
             sx={{ paddingLeft: 0.5, paddingRight: 0.5 }}
           >
-            <Typography fontSize={12}>Happy</Typography>
+            <Typography fontSize={12}>{category}</Typography>
           </Paper>
           <Paper
             variant="outlined"
@@ -72,11 +78,11 @@ const SoundCard = () => {
               justifyContent={"center"}
               gap={0.5}
             >
-              <Typography fontSize={12} fontWeight={0}>
-                Arabic AR
+              <Typography fontSize={10} fontWeight={0}>
+                {language} {lang}
               </Typography>
 
-              <Flag code="LB" height={10} width={10} />
+              <Flag code={code} height={10} width={10} />
             </Stack>
           </Paper>
         </Stack>
