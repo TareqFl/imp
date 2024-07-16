@@ -1,14 +1,18 @@
+"use client";
 import { PlayArrow } from "@mui/icons-material";
-import { Fab, IconButton, Paper, Stack, Typography } from "@mui/material";
+import { IconButton, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
 import { FaPlay } from "react-icons/fa";
 import { IoPlay } from "react-icons/io5";
 import Flag from "react-world-flags";
 
 const SoundCard = () => {
+  const [hovered, setHovered] = React.useState(false);
+
   return (
     <Paper
-      elevation={0}
+      elevation={hovered ? 4 : 0}
+      
       sx={{
         height: 75,
         width: 250,
@@ -22,6 +26,9 @@ const SoundCard = () => {
         paddingLeft: 2,
         paddingRight: 2,
       }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      
     >
       {/* <Fab size="medium" sx={{ fontSize: 10 }}>
         Female
@@ -35,7 +42,7 @@ const SoundCard = () => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize:10
+          fontSize: 10,
         }}
       >
         Female
