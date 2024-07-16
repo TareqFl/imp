@@ -7,6 +7,7 @@ import SoundCardsGrid from "./SoundCardsGrid";
 import CustomRadioButton from "./CustomRadioButton";
 import { RadioName } from "./secondSectionTypes";
 import FilterButton from "@/components/menuButtons/FilterButton";
+import LanguageButton from "@/components/menuButtons/LanguageButton";
 
 const CustomTable: React.FC = () => {
   const [selectedValue, setSelectedValue] = React.useState<RadioName>("All");
@@ -55,6 +56,7 @@ const CustomTable: React.FC = () => {
             }}
             selectedValue={selectedValue}
           />
+          <LanguageButton/>
         </Stack>
         <FilterButton />
         <Button variant="outlined" startIcon={<RestartAlt />}>

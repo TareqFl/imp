@@ -1,6 +1,6 @@
 import { Container } from '@mui/material'
 import React from 'react'
-import CustomTable from './CustomTable'
+import CustomTable from './secondSection/CustomTable'
 
 const SecondSection = () => {
   return (

@@ -1,6 +1,6 @@
 import Spacer from "@/components/Spacer";
 import FirstSection from "@/components/homePageComponents/FirstSection";
-import SecondSection from "@/components/homePageComponents/secondSection/SecondSection";
+import SecondSection from "@/components/homePageComponents/SecondSection";
 import NavBar from "@/components/navBar/NavBar";
 import { Container } from "@mui/material";
 import React from "react";
