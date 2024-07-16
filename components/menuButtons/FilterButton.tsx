@@ -91,7 +91,6 @@ export default function FilterButton() {
       >
         {VoiceOverCategories.map((el, i) => (
           <MenuItem
-            sx={{ display: i === 0 ? "none" : "flex" }}
             key={i}
             onClick={() => handleClose(i)}
             disableRipple

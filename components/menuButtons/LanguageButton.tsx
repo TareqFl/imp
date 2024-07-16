@@ -93,13 +93,11 @@ export default function LanguageButton() {
       >
         {LaguagesCategories.map((el, i) => (
           <MenuItem
-            // sx={{ display: i === 0 ? "none" : "flex" }}
             key={i}
             onClick={() => handleClose(i)}
             disableRipple
             sx={{gap:2}}
           >
-            {/* <EditIcon /> */}
             <Flag code={el.code} height={18} width={18}/>
             {el.lang}
           </MenuItem>
