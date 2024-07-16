@@ -1,6 +1,7 @@
 import { PlayArrow } from "@mui/icons-material";
 import { Fab, IconButton, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
+import { FaPlay } from "react-icons/fa";
 import Flag from "react-world-flags";
 
 const SoundCard = () => {
@@ -37,7 +38,7 @@ const SoundCard = () => {
             variant="outlined"
             sx={{ paddingLeft: 0.5, paddingRight: 0.5 }}
           >
-            <Typography fontSize={11}>Happy</Typography>
+            <Typography fontSize={12}>Happy</Typography>
           </Paper>
           <Paper
             variant="outlined"
@@ -49,7 +50,7 @@ const SoundCard = () => {
               justifyContent={"center"}
               gap={0.5}
             >
-              <Typography fontSize={8} fontWeight={0}>
+              <Typography fontSize={12} fontWeight={0}>
                 Arabic AR
               </Typography>
 
@@ -59,7 +60,7 @@ const SoundCard = () => {
         </Stack>
       </Stack>
       <IconButton size="small">
-        <PlayArrow />
+        <FaPlay fill="#303030" />
       </IconButton>
     </Paper>
   );
