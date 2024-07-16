@@ -22,9 +22,23 @@ const SoundCard = () => {
         paddingRight: 2,
       }}
     >
-      <Fab size="medium" sx={{ fontSize: 10 }}>
+      {/* <Fab size="medium" sx={{ fontSize: 10 }}>
         Female
-      </Fab>
+      </Fab> */}
+      <Paper
+        variant="outlined"
+        sx={{
+          width: 48,
+          height: 48,
+          borderRadius: 50,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize:10
+        }}
+      >
+        Female
+      </Paper>
       <Stack flex={1} flexDirection={"column"}>
         <Typography ml={1}>Female 1</Typography>
         <Stack
