@@ -1,14 +1,13 @@
 import { Stack } from "@mui/material";
 import React from "react";
 import SoundCard from "./SoundCard";
-import { generateDummyCards } from "@/components/drawer/const";
+import { DummyCard } from "@/components/drawer/const";
 
-const SoundCardsGrid = () => {
-  const soundsCardsArray = generateDummyCards()
-
-
-
-
+const SoundCardsGrid = ({
+  soundsCardsArray,
+}: {
+  soundsCardsArray: Array<DummyCard>;
+}) => {
   return (
     <Stack
       flexDirection={"row"}
@@ -16,9 +15,11 @@ const SoundCardsGrid = () => {
       justifyContent={"space-between"}
       flexWrap={"wrap"}
       gap={1}
-     padding={2}
+      padding={2}
     >
-      {soundsCardsArray.map((e,i)=><SoundCard {...e} key={i}/>)}
+      {soundsCardsArray.map((e, i) => (
+        <SoundCard {...e} key={i} />
+      ))}
     </Stack>
   );
 };

@@ -1,9 +1,6 @@
-"use client";
 import { DummyCard } from "@/components/drawer/const";
-import { PlayArrow } from "@mui/icons-material";
 import { IconButton, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
-import { FaPlay } from "react-icons/fa";
 import { IoPlay } from "react-icons/io5";
 import Flag from "react-world-flags";
 
@@ -88,7 +85,6 @@ const SoundCard = ({
         </Stack>
       </Stack>
       <IconButton size="small">
-        {/* <FaPlay fill="#303030" /> */}
         <IoPlay fill="#303030" />
       </IconButton>
     </Paper>

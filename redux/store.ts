@@ -1,14 +1,16 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { themeMode } from "./reducers";
+import { dummyCards, themeMode } from "./reducers";
 // ...
 
 export const store = configureStore({
   reducer: {
     themeMode,
+    dummyCards
   },
   devTools: process.env.NODE_ENV !== 'production' && {
     maxAge:100,
     trace:true,
+    traceLimit:20
   },
 });
 

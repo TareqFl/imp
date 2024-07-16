@@ -64,6 +64,9 @@ export default function FilterButton() {
     setFilter(value);
   };
 
+
+
+  
   return (
     <div style={{ flex: 1 }}>
       <Button
@@ -77,7 +80,9 @@ export default function FilterButton() {
         fullWidth
         sx={{ textTransform: "none" }}
       >
-        <Typography flex={1}>{VoiceOverCategories[filter]}</Typography>
+        <Typography flex={1}>
+          {["All", ...VoiceOverCategories][filter]}
+        </Typography>
         <KeyboardArrowDownIcon />
       </Button>
       <StyledMenu
@@ -89,12 +94,8 @@ export default function FilterButton() {
         open={open}
         onClose={() => handleClose(filter)}
       >
-        {VoiceOverCategories.map((el, i) => (
-          <MenuItem
-            key={i}
-            onClick={() => handleClose(i)}
-            disableRipple
-          >
+        {["All", ...VoiceOverCategories].map((el, i) => (
+          <MenuItem key={i} onClick={() => handleClose(i)} disableRipple>
             <EditIcon />
             {el}
           </MenuItem>

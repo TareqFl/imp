@@ -1,5 +1,4 @@
 "use client";
-
 import { RestartAlt } from "@mui/icons-material";
 import { Box, Button, Paper, Stack } from "@mui/material";
 import React from "react";
@@ -8,14 +7,19 @@ import CustomRadioButton from "./CustomRadioButton";
 import { RadioName } from "./secondSectionTypes";
 import FilterButton from "@/components/menuButtons/FilterButton";
 import LanguageButton from "@/components/menuButtons/LanguageButton";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { generateDummyCards, shuffleArray } from "@/components/drawer/const";
+import { genDummyCards } from "@/redux/reducers";
 
 const CustomTable: React.FC = () => {
   const [selectedValue, setSelectedValue] = React.useState<RadioName>("All");
 
-  const handleChange: Function = (e: RadioName) => {
-    setSelectedValue(e);
-  };
-
+  const dispatch = useAppDispatch();
+  const soundsCardsArray = useAppSelector((state) => state.dummyCards);
+  React.useEffect(() => {
+    const card_shuffler = shuffleArray(generateDummyCards());
+    dispatch(genDummyCards(card_shuffler));
+  }, []);
   return (
     <Paper
       variant="outlined"
@@ -56,7 +60,7 @@ const CustomTable: React.FC = () => {
             }}
             selectedValue={selectedValue}
           />
-          <LanguageButton/>
+          <LanguageButton />
         </Stack>
         <FilterButton />
         <Button variant="outlined" startIcon={<RestartAlt />}>
@@ -67,7 +71,7 @@ const CustomTable: React.FC = () => {
 
       {/* Sound Cards Grid */}
       <Box sx={{ maxHeight: 400, overflowY: "auto", flex: 1 }}>
-        <SoundCardsGrid />
+        <SoundCardsGrid soundsCardsArray={soundsCardsArray} />
       </Box>
     </Paper>
   );
