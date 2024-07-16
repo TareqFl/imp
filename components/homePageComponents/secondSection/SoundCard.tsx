@@ -1,38 +1,66 @@
-import { Fab, Paper, Stack } from "@mui/material";
+import { PlayArrow } from "@mui/icons-material";
+import { Fab, IconButton, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
+import Flag from "react-world-flags";
 
 const SoundCard = () => {
   return (
     <Paper
       elevation={0}
       sx={{
-        height: 100,
+        height: 75,
         width: 250,
-        backgroundColor: "rgba(239, 239, 239,0.5)",
+        backgroundColor: "rgba(239,239,239,0.8)",
         marginTop: 1,
-        borderTopLeftRadius: 25,
-        borderTopRightRadius: 25,
+        borderRadius: 4,
+        display: "flex",
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        paddingLeft: 2,
+        paddingRight: 2,
       }}
     >
-      <audio src="" controls style={{ width: "100%", borderRadius: 0 }} />
-      <Stack
-        flex={1}
-        flexDirection={"row"}
-        alignItems={"center"}
-        justifyContent={"space-between"}
-        paddingLeft={2}
-        paddingRight={2}
-      >
-        <Fab variant="extended" size="small">
-          Happy
-        </Fab>
-        <Fab variant="extended" size="small">
-          Female
-        </Fab>
-        <Fab variant="extended" size="small">
-          AR
-        </Fab>
+      <Fab size="medium" sx={{ fontSize: 10 }}>
+        Female
+      </Fab>
+      <Stack flex={1} flexDirection={"column"}>
+        <Typography ml={1}>Female 1</Typography>
+        <Stack
+          flexDirection={"row"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
+          paddingLeft={1}
+          paddingRight={1}
+        >
+          <Paper
+            variant="outlined"
+            sx={{ paddingLeft: 0.5, paddingRight: 0.5 }}
+          >
+            <Typography fontSize={11}>Happy</Typography>
+          </Paper>
+          <Paper
+            variant="outlined"
+            sx={{ paddingLeft: 0.2, paddingRight: 0.2 }}
+          >
+            <Stack
+              flexDirection={"row"}
+              alignItems={"center"}
+              justifyContent={"center"}
+              gap={0.5}
+            >
+              <Typography fontSize={8} fontWeight={0}>
+                Arabic AR
+              </Typography>
+
+              <Flag code="LB" height={10} width={10} />
+            </Stack>
+          </Paper>
+        </Stack>
       </Stack>
+      <IconButton size="small">
+        <PlayArrow />
+      </IconButton>
     </Paper>
   );
 };
