@@ -1,7 +1,7 @@
 import {
   DummyCard,
   generateDummyCards,
-  TVoiceCategories,
+  shuffleArray,
 } from "@/components/drawer/const";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
@@ -21,22 +21,24 @@ export const themeMode = themeSlice.reducer;
 
 const dummyCardsSlice = createSlice({
   name: "DummyCards",
-  initialState: [] as Array<DummyCard>,
+  initialState: {
+    initialShuffle: [] as Array<DummyCard>,
+    filtered: [] as Array<DummyCard>,
+  },
   reducers: {
     resetFilter: (state) => {
-      state = generateDummyCards();
-      return state;
+      return { ...state, filtered: state.initialShuffle };
     },
-    genDummyCards: (state, action: PayloadAction<Array<DummyCard>>) => {
-      state = action.payload;
-      return state;
+    genDummyCards: () => {
+      const initialShuffle = shuffleArray(generateDummyCards());
+      return { filtered: initialShuffle, initialShuffle };
     },
     filterDummyCards: (state, action: PayloadAction<Array<DummyCard>>) => {
-      state = action.payload;
-      return state;
+      return { ...state, filtered: action.payload };
     },
   },
 });
 
-export const { resetFilter, genDummyCards,filterDummyCards } = dummyCardsSlice.actions;
+export const { resetFilter, genDummyCards, filterDummyCards } =
+  dummyCardsSlice.actions;
 export const dummyCards = dummyCardsSlice.reducer;

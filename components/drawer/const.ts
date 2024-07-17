@@ -1,3 +1,5 @@
+export type TFilterSex = "All" | "Male" | "Female";
+export type Tsex = "Female" | "Male"
 export type TVoiceCategories =
   | "All"
   | "Happy"
@@ -24,7 +26,9 @@ export const VoiceOverCategories: Array<TVoiceCategories> = [
   "Neutral",
 ];
 
-export const LanguagesCategories: Array<{ lang: string; code: string }> = [
+
+export interface ILang { lang: string; code: string }
+export const LanguagesCategories: Array<ILang> = [
   { lang: "AR", code: "LB" },
   { lang: "EN", code: "US" },
   { lang: "FR", code: "FR" },
@@ -34,7 +38,7 @@ export interface DummyCard {
   lang: string;
   code: string;
   language: string;
-  sex: "Female" | "Male";
+  sex: Tsex;
   name: string;
   category: string;
 }

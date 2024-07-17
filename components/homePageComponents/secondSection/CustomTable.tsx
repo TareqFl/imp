@@ -4,26 +4,103 @@ import { Box, Button, Paper, Stack } from "@mui/material";
 import React from "react";
 import SoundCardsGrid from "./SoundCardsGrid";
 import CustomRadioButton from "./CustomRadioButton";
-import { RadioName } from "./secondSectionTypes";
 import FilterButton from "@/components/menuButtons/FilterButton";
 import LanguageButton from "@/components/menuButtons/LanguageButton";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { generateDummyCards, shuffleArray } from "@/components/drawer/const";
-import { genDummyCards } from "@/redux/reducers";
+import { filterDummyCards, genDummyCards, resetFilter } from "@/redux/reducers";
+import { ILang, TFilterSex, TVoiceCategories } from "@/components/drawer/const";
 
 const CustomTable: React.FC = () => {
-  const [selectedValue, setSelectedValue] = React.useState<RadioName>("All");
-
   const dispatch = useAppDispatch();
-  const soundsCardsArray = useAppSelector((state) => state.dummyCards);
+  const { filtered, initialShuffle } = useAppSelector(
+    (state) => state.dummyCards
+  );
+
+  interface IFilter {
+    filterSex: TFilterSex;
+    filterLanguage: ILang;
+    filterCategories: TVoiceCategories;
+    resetAllFilters: boolean;
+  }
+  const initialState: IFilter = {
+    filterSex: "All",
+    filterLanguage: { lang: "All", code: "All Languages" },
+    filterCategories: "All",
+    resetAllFilters: false,
+  };
+  const [filtering, setFiltering] = React.useState<IFilter>(initialState);
+  const { filterSex, filterLanguage, filterCategories, resetAllFilters } =
+    filtering;
+
+  const handleResetFilter = () => {
+    dispatch(resetFilter());
+    setFiltering({
+      filterSex: "All",
+      filterLanguage: { lang: "All", code: "All Languages" },
+      filterCategories: "All",
+      resetAllFilters: !resetAllFilters,
+    });
+  };
+
+  const handleSexFilter = (filterSex: TFilterSex) => {
+    setFiltering((prev) => ({ ...prev, filterSex }));
+  };
+
+  const handleCategoriesFilter = (filterCategories: TVoiceCategories) => {
+    setFiltering((prev) => ({ ...prev, filterCategories }));
+  };
+
   React.useEffect(() => {
-    const card_shuffler = shuffleArray(generateDummyCards());
-    dispatch(genDummyCards(card_shuffler));
+    dispatch(genDummyCards());
   }, []);
+
+  React.useEffect(() => {
+    (() => {
+      if (
+        filterSex === "All" &&
+        filterLanguage.lang === "All" &&
+        filterCategories === "All"
+      ) {
+        return;
+      } else {
+        const newCardsFilter = initialShuffle.filter((card, index, array) => {
+          if (
+            filterSex === "All" &&
+            filterLanguage.lang !== "All" &&
+            filterCategories !== "All"
+          ) {
+            return (
+              card.lang === filterLanguage.lang &&
+              card.category === filterCategories
+            );
+          } else if (
+            filterSex === "All" &&
+            filterLanguage.lang === "All" &&
+            filterCategories !== "All"
+          ) {
+          } else if (
+            filterSex === "All" &&
+            filterLanguage.lang !== "All" &&
+            filterCategories === "All"
+          ) {
+          } else if (filterSex === "Female") {
+          } else if (filterSex === "Male") {
+          }
+        });
+        dispatch(filterDummyCards(newCardsFilter));
+      }
+    })();
+  }, [filtering]);
+
   return (
     <Paper
       variant="outlined"
-      sx={{ padding: 2, border: "1px solid rgba(0,0,0,0.1)", borderRadius: 4 }}
+      sx={{
+        padding: 2,
+        border: "1px solid rgba(0,0,0,0.1)",
+        borderRadius: 4,
+        backgroundColor: "rgb(249,249,249)",
+      }}
     >
       <Stack
         flexDirection={"row"}
@@ -39,39 +116,45 @@ const CustomTable: React.FC = () => {
           <CustomRadioButton
             name="All"
             text="All"
-            onClick={(e: RadioName) => {
-              setSelectedValue(e);
-            }}
-            selectedValue={selectedValue}
+            onClick={handleSexFilter}
+            selectedValue={filterSex}
           />
           <CustomRadioButton
             name="Male"
             text="Male"
-            onClick={(e: RadioName) => {
-              setSelectedValue(e);
-            }}
-            selectedValue={selectedValue}
+            onClick={handleSexFilter}
+            selectedValue={filterSex}
           />
           <CustomRadioButton
             name="Female"
             text="Female"
-            onClick={(e: RadioName) => {
-              setSelectedValue(e);
-            }}
-            selectedValue={selectedValue}
+            onClick={handleSexFilter}
+            selectedValue={filterSex}
           />
-          <LanguageButton />
+          <LanguageButton
+            filterLanguage={filterLanguage}
+            languagePicker={(filterLanguage: ILang) =>
+              setFiltering((prev) => ({ ...prev, filterLanguage }))
+            }
+          />
         </Stack>
-        <FilterButton />
-        <Button variant="outlined" startIcon={<RestartAlt />}>
+        <FilterButton
+          onFiltering={handleCategoriesFilter}
+          resetAllFilters={resetAllFilters}
+        />
+        <Button
+          variant="outlined"
+          startIcon={<RestartAlt />}
+          onClick={handleResetFilter}
+        >
           Reset Filter
         </Button>
       </Stack>
       {/* End of Filtering Buttons */}
 
       {/* Sound Cards Grid */}
-      <Box sx={{ maxHeight: 400, overflowY: "auto", flex: 1 }}>
-        <SoundCardsGrid soundsCardsArray={soundsCardsArray} />
+      <Box sx={{ height: 400, overflowY: "auto", flex: 1 }}>
+        <SoundCardsGrid soundsCardsArray={filtered} />
       </Box>
     </Paper>
   );

@@ -1,9 +1,8 @@
-"use client";
+
 import * as React from "react";
 import { styled, alpha } from "@mui/material/styles";
 import Menu, { MenuProps } from "@mui/material/Menu";
 import { MenuItem, Button, Typography } from "@mui/material";
-import EditIcon from "@mui/icons-material/Edit";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { VoiceOverCategories } from "../drawer/const";
 
@@ -50,7 +49,15 @@ const StyledMenu = styled((props: MenuProps) => (
   },
 }));
 
-export default function FilterButton() {
+export default function FilterButton({
+  onFiltering,
+  resetAllFilters,
+}: {
+  onFiltering: Function;
+  resetAllFilters: boolean;
+}) {
+  const allCategories = ["All", ...VoiceOverCategories];
+
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
   const [filter, setFilter] = React.useState<number>(0);
@@ -64,9 +71,10 @@ export default function FilterButton() {
     setFilter(value);
   };
 
+  React.useEffect(() => {
+    setFilter(0);
+  }, [resetAllFilters]);
 
-
-  
   return (
     <div style={{ flex: 1 }}>
       <Button
@@ -81,7 +89,7 @@ export default function FilterButton() {
         sx={{ textTransform: "none" }}
       >
         <Typography flex={1}>
-          {["All", ...VoiceOverCategories][filter]}
+          {filter === 0 ? "All Categories" : allCategories[filter]}
         </Typography>
         <KeyboardArrowDownIcon />
       </Button>
@@ -94,10 +102,16 @@ export default function FilterButton() {
         open={open}
         onClose={() => handleClose(filter)}
       >
-        {["All", ...VoiceOverCategories].map((el, i) => (
-          <MenuItem key={i} onClick={() => handleClose(i)} disableRipple>
-            <EditIcon />
-            {el}
+        {allCategories.map((el, i) => (
+          <MenuItem
+            key={i}
+            onClick={() => {
+              handleClose(i);
+              onFiltering(allCategories[i]);
+            }}
+            disableRipple
+          >
+            {i === 0 ? "All Categories" : el}
           </MenuItem>
         ))}
       </StyledMenu>

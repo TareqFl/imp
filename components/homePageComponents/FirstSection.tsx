@@ -107,7 +107,7 @@ const FirstSection = () => {
             2,000,000+
           </Typography>
           <Typography variant="h5" textAlign={"center"} fontWeight={"bold"}>
-            Trusted by professionals & creatives globally
+            Trusted by professionals & artists globally
           </Typography>
         </Stack>
       </Paper>

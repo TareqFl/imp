@@ -1,13 +1,11 @@
-"use client";
 import * as React from "react";
 import { styled, alpha } from "@mui/material/styles";
 import Menu, { MenuProps } from "@mui/material/Menu";
 import { MenuItem, Button, Typography } from "@mui/material";
-import EditIcon from "@mui/icons-material/Edit";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { Language } from "@mui/icons-material";
 import Flag from "react-world-flags";
-import { LanguagesCategories } from "../drawer/const";
+import { ILang } from "../drawer/const";
 
 const StyledMenu = styled((props: MenuProps) => (
   <Menu
@@ -52,7 +50,21 @@ const StyledMenu = styled((props: MenuProps) => (
   },
 }));
 
-export default function LanguageButton() {
+export default function LanguageButton({
+  languagePicker,
+  filterLanguage,
+}: {
+  languagePicker: Function;
+
+  filterLanguage: ILang;
+}) {
+  const LanguagesCategories: Array<ILang> = [
+    { lang: "All", code: "All Languages" },
+    { lang: "AR", code: "LB" },
+    { lang: "EN", code: "US" },
+    { lang: "FR", code: "FR" },
+  ];
+
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
   const [filter, setFilter] = React.useState<number>(0);
@@ -79,7 +91,7 @@ export default function LanguageButton() {
         sx={{ textTransform: "none" }}
         startIcon={<Language />}
       >
-        <Typography flex={1}>{LanguagesCategories[filter].lang}</Typography>
+        <Typography flex={1}>{filterLanguage.lang}</Typography>
         <KeyboardArrowDownIcon />
       </Button>
       <StyledMenu
@@ -91,17 +103,38 @@ export default function LanguageButton() {
         open={open}
         onClose={() => handleClose(filter)}
       >
-        {LanguagesCategories.map((el, i) => (
-          <MenuItem
-            key={i}
-            onClick={() => handleClose(i)}
-            disableRipple
-            sx={{gap:2}}
-          >
-            <Flag code={el.code} height={18} width={18}/>
-            {el.lang}
-          </MenuItem>
-        ))}
+        {LanguagesCategories.map((el, i) => {
+          if (el.lang === "All") {
+            return (
+              <MenuItem
+                key={i}
+                onClick={() => {
+                  handleClose(i);
+                  languagePicker(LanguagesCategories[i]);
+                }}
+                disableRipple
+                sx={{ gap: 2 }}
+              >
+                {el.code}
+              </MenuItem>
+            );
+          } else {
+            return (
+              <MenuItem
+                key={i}
+                onClick={() => {
+                  handleClose(i);
+                  languagePicker(LanguagesCategories[i]);
+                }}
+                disableRipple
+                sx={{ gap: 2 }}
+              >
+                <Flag code={el.code} height={18} width={18} />
+                {el.lang}
+              </MenuItem>
+            );
+          }
+        })}
       </StyledMenu>
     </div>
   );
