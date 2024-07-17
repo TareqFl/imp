@@ -63,7 +63,7 @@ const CustomTable: React.FC = () => {
       ) {
         return;
       } else {
-        const newCardsFilter = initialShuffle.filter((card, index, array) => {
+        const newCardsFilter = initialShuffle.filter((card) => {
           if (
             filterSex === "All" &&
             filterLanguage.lang !== "All" &&
@@ -78,19 +78,32 @@ const CustomTable: React.FC = () => {
             filterLanguage.lang === "All" &&
             filterCategories !== "All"
           ) {
+            return card.category === filterCategories;
           } else if (
             filterSex === "All" &&
             filterLanguage.lang !== "All" &&
             filterCategories === "All"
           ) {
+            return card.lang === filterLanguage.lang;
           } else if (filterSex === "Female") {
+            return (
+              card.sex === "Female" &&
+              (filterLanguage.lang === "All" || card.lang === filterLanguage.lang) &&
+              (filterCategories === "All" || card.category === filterCategories)
+            );
           } else if (filterSex === "Male") {
+            return (
+              card.sex === "Male" &&
+              (filterLanguage.lang === "All" || card.lang === filterLanguage.lang) &&
+              (filterCategories === "All" || card.category === filterCategories)
+            );
           }
         });
         dispatch(filterDummyCards(newCardsFilter));
       }
     })();
   }, [filtering]);
+  
 
   return (
     <Paper
