@@ -1,18 +1,15 @@
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import {
   DummyCard,
   generateDummyCards,
   shuffleArray,
 } from "@/components/drawer/const";
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const themeSlice = createSlice({
   name: "ThemeMode",
   initialState: false,
   reducers: {
-    changetheme: (state, action: PayloadAction<boolean>) => {
-      state = action.payload;
-      return state;
-    },
+    changetheme: (state, action: PayloadAction<boolean>) => action.payload,
   },
 });
 
@@ -29,7 +26,7 @@ const dummyCardsSlice = createSlice({
     resetFilter: (state) => {
       return { ...state, filtered: state.initialShuffle };
     },
-    genDummyCards: () => {
+    genDummyCards: (state) => {
       const initialShuffle = shuffleArray(generateDummyCards());
       return { filtered: initialShuffle, initialShuffle };
     },

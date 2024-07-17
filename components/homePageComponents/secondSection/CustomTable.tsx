@@ -1,7 +1,7 @@
 "use client";
 import { RestartAlt } from "@mui/icons-material";
 import { Box, Button, Paper, Stack } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import SoundCardsGrid from "./SoundCardsGrid";
 import CustomRadioButton from "./CustomRadioButton";
 import FilterButton from "@/components/menuButtons/FilterButton";
@@ -12,9 +12,7 @@ import { ILang, TFilterSex, TVoiceCategories } from "@/components/drawer/const";
 
 const CustomTable: React.FC = () => {
   const dispatch = useAppDispatch();
-  const { filtered, initialShuffle } = useAppSelector(
-    (state) => state.dummyCards
-  );
+  const { filtered, initialShuffle } = useAppSelector((state) => state.dummyCards);
 
   interface IFilter {
     filterSex: TFilterSex;
@@ -22,15 +20,16 @@ const CustomTable: React.FC = () => {
     filterCategories: TVoiceCategories;
     resetAllFilters: boolean;
   }
+
   const initialState: IFilter = {
     filterSex: "All",
     filterLanguage: { lang: "All", code: "All Languages" },
     filterCategories: "All",
     resetAllFilters: false,
   };
-  const [filtering, setFiltering] = React.useState<IFilter>(initialState);
-  const { filterSex, filterLanguage, filterCategories, resetAllFilters } =
-    filtering;
+
+  const [filtering, setFiltering] = useState<IFilter>(initialState);
+  const { filterSex, filterLanguage, filterCategories, resetAllFilters } = filtering;
 
   const handleResetFilter = () => {
     dispatch(resetFilter());
@@ -50,60 +49,54 @@ const CustomTable: React.FC = () => {
     setFiltering((prev) => ({ ...prev, filterCategories }));
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     dispatch(genDummyCards());
-  }, []);
+  }, [dispatch]);
 
-  React.useEffect(() => {
-    (() => {
-      if (
-        filterSex === "All" &&
-        filterLanguage.lang === "All" &&
-        filterCategories === "All"
-      ) {
-        return;
-      } else {
-        const newCardsFilter = initialShuffle.filter((card) => {
-          if (
-            filterSex === "All" &&
-            filterLanguage.lang !== "All" &&
-            filterCategories !== "All"
-          ) {
-            return (
-              card.lang === filterLanguage.lang &&
-              card.category === filterCategories
-            );
-          } else if (
-            filterSex === "All" &&
-            filterLanguage.lang === "All" &&
-            filterCategories !== "All"
-          ) {
-            return card.category === filterCategories;
-          } else if (
-            filterSex === "All" &&
-            filterLanguage.lang !== "All" &&
-            filterCategories === "All"
-          ) {
-            return card.lang === filterLanguage.lang;
-          } else if (filterSex === "Female") {
-            return (
-              card.sex === "Female" &&
-              (filterLanguage.lang === "All" || card.lang === filterLanguage.lang) &&
-              (filterCategories === "All" || card.category === filterCategories)
-            );
-          } else if (filterSex === "Male") {
-            return (
-              card.sex === "Male" &&
-              (filterLanguage.lang === "All" || card.lang === filterLanguage.lang) &&
-              (filterCategories === "All" || card.category === filterCategories)
-            );
-          }
-        });
-        dispatch(filterDummyCards(newCardsFilter));
-      }
-    })();
-  }, [filtering]);
-  
+  useEffect(() => {
+    if (
+      filterSex === "All" &&
+      filterLanguage.lang === "All" &&
+      filterCategories === "All"
+    ) {
+      return;
+    } else {
+      const newCardsFilter = initialShuffle.filter((card) => {
+        if (
+          filterSex === "All" &&
+          filterLanguage.lang !== "All" &&
+          filterCategories !== "All"
+        ) {
+          return card.lang === filterLanguage.lang && card.category === filterCategories;
+        } else if (
+          filterSex === "All" &&
+          filterLanguage.lang === "All" &&
+          filterCategories !== "All"
+        ) {
+          return card.category === filterCategories;
+        } else if (
+          filterSex === "All" &&
+          filterLanguage.lang !== "All" &&
+          filterCategories === "All"
+        ) {
+          return card.lang === filterLanguage.lang;
+        } else if (filterSex === "Female") {
+          return (
+            card.sex === "Female" &&
+            (filterLanguage.lang === "All" || card.lang === filterLanguage.lang) &&
+            (filterCategories === "All" || card.category === filterCategories)
+          );
+        } else if (filterSex === "Male") {
+          return (
+            card.sex === "Male" &&
+            (filterLanguage.lang === "All" || card.lang === filterLanguage.lang) &&
+            (filterCategories === "All" || card.category === filterCategories)
+          );
+        }
+      });
+      dispatch(filterDummyCards(newCardsFilter));
+    }
+  }, [filtering, dispatch, initialShuffle, filterSex, filterLanguage.lang, filterCategories]);
 
   return (
     <Paper
