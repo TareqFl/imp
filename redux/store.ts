@@ -8,9 +8,9 @@ export const store = configureStore({
     dummyCards
   },
   devTools: process.env.NODE_ENV !== 'production' && {
-    maxAge:100,
-    trace:true,
-    traceLimit:20
+    // maxAge:100,
+    // trace:true,
+    // traceLimit:20
   },
 });
 
