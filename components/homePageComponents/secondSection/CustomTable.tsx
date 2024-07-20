@@ -6,12 +6,7 @@ import SoundCardsGrid from "./SoundCardsGrid";
 import CustomRadioButton from "./CustomRadioButton";
 import FilterButton from "@/components/menuButtons/FilterButton";
 import LanguageButton from "@/components/menuButtons/LanguageButton";
-import {
-  generateDummyCards,
-  ILang,
-  TFilterSex,
-  TVoiceCategories,
-} from "@/components/drawer/const";
+import { ILang, TFilterSex, TVoiceCategories } from "@/components/drawer/const";
 import { useAppContext } from "@/contextApi";
 
 const CustomTable = () => {
@@ -63,7 +58,7 @@ const CustomTable = () => {
 
   useEffect(() => {
     if (filterSex === "All" && lang === "All" && filterCategories === "All") {
-      return;
+      return resetFilter();
     } else {
       const newCardsFilter = initialShuffle.filter((card) => {
         if (
