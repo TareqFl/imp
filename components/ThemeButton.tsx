@@ -1,8 +1,9 @@
 import * as React from "react";
 import { styled } from "@mui/material/styles";
 import { Switch } from "@mui/material";
-import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { changetheme } from "@/redux/reducers";
+import { useAppContext } from "@/contextApi";
+// import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+// import { changetheme } from "@/redux/reducers";
 
 const MaterialUISwitch = styled(Switch)(({ theme }) => ({
   width: 62,
@@ -52,8 +53,12 @@ const MaterialUISwitch = styled(Switch)(({ theme }) => ({
 }));
 
 export default function ThemeButton() {
-  const dispatch = useAppDispatch();
-  const themeMode = useAppSelector((state) => state.themeMode);
+  // const dispatch = useAppDispatch();
+  // const themeMode = useAppSelector((state) => state.themeMode);
+  const {
+    changeTheme,
+    state: { mode },
+  } = useAppContext();
   return (
     <React.Fragment>
       {/* <MaterialUISwitch
@@ -61,12 +66,12 @@ export default function ThemeButton() {
         value={themeMode}
         onChange={(event, value) => dispatch(changetheme(value))}
       /> */}
-         <Switch
-          sx={{ m: 1 }}
-      checked={themeMode}
-      onChange={(event, value) => dispatch(changetheme(value))}
-      inputProps={{ 'aria-label': 'controlled' }}
-    />
+      <Switch
+        sx={{ m: 1 }}
+        checked={mode}
+        onChange={(event, value) => changeTheme()}
+        inputProps={{ "aria-label": "controlled" }}
+      />
     </React.Fragment>
   );
 }

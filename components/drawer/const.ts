@@ -1,5 +1,5 @@
 export type TFilterSex = "All" | "Male" | "Female";
-export type Tsex = "Female" | "Male"
+export type Tsex = "Female" | "Male";
 export type TVoiceCategories =
   | "All"
   | "Happy"
@@ -26,8 +26,10 @@ export const VoiceOverCategories: Array<TVoiceCategories> = [
   "Neutral",
 ];
 
-
-export interface ILang { lang: string; code: string }
+export interface ILang {
+  lang: string;
+  code: string;
+}
 export const LanguagesCategories: Array<ILang> = [
   { lang: "AR", code: "LB" },
   { lang: "EN", code: "US" },
@@ -44,43 +46,50 @@ export interface DummyCard {
 }
 
 // Generate Dummy Cards
-export const generateDummyCards = (): DummyCard[] => {
-  const dummyCards: DummyCard[] = [];
+export const generateDummyCards = (): Promise<DummyCard[]> => {
+  return new Promise((resolve) => {
+    const dummyCards: DummyCard[] = [];
 
-  const getRandomNumber = (min: number, max: number) =>
-    Math.floor(Math.random() * (max - min + 1)) + min;
+    const getRandomNumber = (min: number, max: number) =>
+      Math.floor(Math.random() * (max - min + 1)) + min;
 
-  const languageMap: { [key: string]: string } = {
-    AR: "Arabic",
-    EN: "English",
-    FR: "French",
-  };
+    const languageMap: { [key: string]: string } = {
+      AR: "Arabic",
+      EN: "English",
+      FR: "French",
+    };
 
-  LanguagesCategories.forEach(({ lang, code }) => {
-    VoiceOverCategories.forEach((category) => {
-      ["Male", "Female"].forEach((sex) => {
-        const count = getRandomNumber(1, 5);
-        for (let i = 0; i < count; i++) {
-          dummyCards.push({
-            lang,
-            code,
-            language: languageMap[lang],
-            sex: sex as "Female" | "Male",
-            name: `${sex} Voice ${i + 1}`,
-            category,
-          });
+    (async () => {
+      for (const { lang, code } of LanguagesCategories) {
+        for (const category of VoiceOverCategories) {
+          for (const sex of ["Male", "Female"] as const) {
+            const count = getRandomNumber(1, 5);
+            for (let i = 0; i < count; i++) {
+              // Simulate an asynchronous operation with a delay
+              await new Promise((resolve) => setTimeout(resolve, 0));
+              dummyCards.push({
+                lang,
+                code,
+                language: languageMap[lang],
+                sex,
+                name: `${sex} Voice ${i + 1}`,
+                category,
+              });
+            }
+          }
         }
-      });
-    });
+      }
+      resolve(dummyCards);
+    })();
   });
-
-  return dummyCards;
 };
 
-export function shuffleArray<T>(array: T[]): T[] {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
-  }
-  return array;
+export function shuffleArray<T>(array: T[]): Promise<T[]> {
+  return new Promise((resolve) => {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    resolve(array);
+  });
 }

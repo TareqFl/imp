@@ -6,13 +6,20 @@ import SoundCardsGrid from "./SoundCardsGrid";
 import CustomRadioButton from "./CustomRadioButton";
 import FilterButton from "@/components/menuButtons/FilterButton";
 import LanguageButton from "@/components/menuButtons/LanguageButton";
-import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { filterDummyCards, genDummyCards, resetFilter } from "@/redux/reducers";
-import { ILang, TFilterSex, TVoiceCategories } from "@/components/drawer/const";
+import {
+  generateDummyCards,
+  ILang,
+  TFilterSex,
+  TVoiceCategories,
+} from "@/components/drawer/const";
+import { useAppContext } from "@/contextApi";
 
-const CustomTable: React.FC = () => {
-  const dispatch = useAppDispatch();
-  const { filtered, initialShuffle } = useAppSelector((state) => state.dummyCards);
+const CustomTable = () => {
+  const {
+    filterSoundCards,
+    resetFilter,
+    state: { filteredSoundCards, initialShuffle },
+  } = useAppContext();
 
   interface IFilter {
     filterSex: TFilterSex;
@@ -29,10 +36,15 @@ const CustomTable: React.FC = () => {
   };
 
   const [filtering, setFiltering] = useState<IFilter>(initialState);
-  const { filterSex, filterLanguage, filterCategories, resetAllFilters } = filtering;
+  const {
+    filterSex,
+    filterLanguage: { code, lang },
+    filterCategories,
+    resetAllFilters,
+  } = filtering;
 
   const handleResetFilter = () => {
-    dispatch(resetFilter());
+    resetFilter();
     setFiltering({
       filterSex: "All",
       filterLanguage: { lang: "All", code: "All Languages" },
@@ -50,53 +62,45 @@ const CustomTable: React.FC = () => {
   };
 
   useEffect(() => {
-    dispatch(genDummyCards());
-  }, [dispatch]);
-
-  useEffect(() => {
-    if (
-      filterSex === "All" &&
-      filterLanguage.lang === "All" &&
-      filterCategories === "All"
-    ) {
+    if (filterSex === "All" && lang === "All" && filterCategories === "All") {
       return;
     } else {
       const newCardsFilter = initialShuffle.filter((card) => {
         if (
           filterSex === "All" &&
-          filterLanguage.lang !== "All" &&
+          lang !== "All" &&
           filterCategories !== "All"
         ) {
-          return card.lang === filterLanguage.lang && card.category === filterCategories;
+          return card.lang === lang && card.category === filterCategories;
         } else if (
           filterSex === "All" &&
-          filterLanguage.lang === "All" &&
+          lang === "All" &&
           filterCategories !== "All"
         ) {
           return card.category === filterCategories;
         } else if (
           filterSex === "All" &&
-          filterLanguage.lang !== "All" &&
+          lang !== "All" &&
           filterCategories === "All"
         ) {
-          return card.lang === filterLanguage.lang;
+          return card.lang === lang;
         } else if (filterSex === "Female") {
           return (
             card.sex === "Female" &&
-            (filterLanguage.lang === "All" || card.lang === filterLanguage.lang) &&
+            (lang === "All" || card.lang === lang) &&
             (filterCategories === "All" || card.category === filterCategories)
           );
         } else if (filterSex === "Male") {
           return (
             card.sex === "Male" &&
-            (filterLanguage.lang === "All" || card.lang === filterLanguage.lang) &&
+            (lang === "All" || card.lang === lang) &&
             (filterCategories === "All" || card.category === filterCategories)
           );
         }
       });
-      dispatch(filterDummyCards(newCardsFilter));
+      filterSoundCards(newCardsFilter);
     }
-  }, [filtering, dispatch, initialShuffle, filterSex, filterLanguage.lang, filterCategories]);
+  }, [filtering, initialShuffle, filterSex, lang, filterCategories]);
 
   return (
     <Paper
@@ -138,7 +142,7 @@ const CustomTable: React.FC = () => {
             selectedValue={filterSex}
           />
           <LanguageButton
-            filterLanguage={filterLanguage}
+            filterLanguage={{ lang, code }}
             languagePicker={(filterLanguage: ILang) =>
               setFiltering((prev) => ({ ...prev, filterLanguage }))
             }
@@ -160,7 +164,7 @@ const CustomTable: React.FC = () => {
 
       {/* Sound Cards Grid */}
       <Box sx={{ height: 400, overflowY: "auto", flex: 1 }}>
-        <SoundCardsGrid soundsCardsArray={filtered} />
+        <SoundCardsGrid soundsCardsArray={filteredSoundCards} />
       </Box>
     </Paper>
   );
