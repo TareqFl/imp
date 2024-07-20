@@ -44,9 +44,9 @@ export interface DummyCard {
   name: string;
   category: string;
 }
-
+export type DummyCards = Array<DummyCard>;
 // Generate Dummy Cards
-export const generateDummyCards = (): Promise<DummyCard[]> => {
+export const generateDummyCards = (): Promise<DummyCards> => {
   return new Promise((resolve) => {
     const dummyCards: DummyCard[] = [];
 

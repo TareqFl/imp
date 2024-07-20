@@ -2,6 +2,7 @@
 import ThemeModeProvider from "@/components/CustomThemeProvider";
 import {
   DummyCard,
+  DummyCards,
   generateDummyCards,
   shuffleArray,
 } from "@/components/drawer/const";
@@ -16,20 +17,20 @@ export type ThemeMode = boolean;
 
 export type AppState = {
   mode: ThemeMode;
-  initialShuffle: Array<DummyCard>;
-  filteredSoundCards: Array<DummyCard>;
+  initialShuffle: DummyCards;
+  filteredSoundCards: DummyCards;
 };
 
 const initialState: AppState = {
   mode: false as ThemeMode,
-  initialShuffle: [] as Array<DummyCard>,
-  filteredSoundCards: [] as Array<DummyCard>,
+  initialShuffle: [] as DummyCards,
+  filteredSoundCards: [] as DummyCards,
 };
 
 // type Action =
 //   | { type: typeof LIGHT_DARK }
-//   | { type: typeof GENERATE_SOUNDCARDS; payload: Array<DummyCard> }
-//   | { type: typeof FILTER_SOUNDCARDS; payload: Array<DummyCard> }
+//   | { type: typeof GENERATE_SOUNDCARDS; payload: DummyCards }
+//   | { type: typeof FILTER_SOUNDCARDS; payload: DummyCards }
 //   | { type: typeof RESET_FILTER };
 
 function reducer(state: AppState, action: any): AppState {
@@ -57,8 +58,8 @@ const AppContext = createContext<{
   state: AppState;
   changeTheme: () => void;
   resetFilter: () => void;
-  genDummyCards: (arg: { value: Array<DummyCard> }) => Promise<void>;
-  filterSoundCards: (payload: Array<DummyCard>) => void;
+  genDummyCards: (arg: { value: DummyCards }) => Promise<void>;
+  filterSoundCards: (payload: DummyCards) => void;
 }>({
   state: initialState,
   changeTheme: () => {},
@@ -94,7 +95,7 @@ export function ContextWrapper({ children }: { children: React.ReactNode }) {
       payload: initialShuffle,
     });
   }
-  function filterSoundCards(payload: Array<DummyCard>) {
+  function filterSoundCards(payload: DummyCards) {
     dispatch({
       type: FILTER_SOUNDCARDS,
       payload,
