@@ -28,15 +28,22 @@ import {
 } from "@mui/icons-material";
 import { Badge } from "@mui/material";
 import { useRouter } from "next/navigation";
-import RequestBody from "./clientDrawerBody/RequestBody";
 import ThemeButton from "../ThemeButton";
 
-const drawerItems: { text: string; IconComponent: typeof MenuIcon }[] = [
-  { text: "Chat", IconComponent: Chat },
-  { text: "Team Management", IconComponent: People },
-  { text: "Request", IconComponent: AssignmentInd },
-  { text: "Denied", IconComponent: DoNotDisturb },
-  { text: "History", IconComponent: History },
+const drawerItems: {
+  text: string;
+  IconComponent: typeof MenuIcon;
+  gate: string;
+}[] = [
+  { text: "Chat", IconComponent: Chat, gate: "/controlPanel/teamChat" },
+  {
+    text: "Team Management",
+    IconComponent: People,
+    gate: "/controlPanel/teamManagement",
+  },
+  { text: "Request", IconComponent: AssignmentInd, gate: "/controlPanel" },
+  { text: "Denied", IconComponent: DoNotDisturb, gate: "/controlPanel" },
+  { text: "History", IconComponent: History, gate: "/controlPanel" },
 ];
 
 // const drawerWidth = 240;
@@ -111,7 +118,12 @@ const Drawer = styled(MuiDrawer, {
   }),
 }));
 
-export default function CustomDrawer() {
+export default function ControlPanelDrawer({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const navigate = useRouter();
   const theme = useTheme();
   const [open, setOpen] = React.useState(false);
 
@@ -182,6 +194,7 @@ export default function CustomDrawer() {
                   </Divider>
                   <ListItem key={text} disablePadding sx={{ display: "block" }}>
                     <ListItemButton
+                      onClick={() => navigate.replace(el.gate)}
                       sx={{
                         minHeight: 48,
                         justifyContent: open ? "initial" : "center",
@@ -223,6 +236,7 @@ export default function CustomDrawer() {
               return (
                 <ListItem key={text} disablePadding sx={{ display: "block" }}>
                   <ListItemButton
+                    onClick={() => navigate.replace(el.gate)}
                     sx={{
                       minHeight: 48,
                       justifyContent: open ? "initial" : "center",
@@ -265,7 +279,7 @@ export default function CustomDrawer() {
       </Drawer>
       <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
         <DrawerHeader />
-        <RequestBody />
+        {children}
       </Box>
     </Box>
   );

@@ -1,6 +1,6 @@
-import CustomDrawer from '@/components/drawer/CustomDrawer'
+import RequestBody from '@/components/drawer/clientDrawerBody/RequestBody'
 import React from 'react'
 
-const ControlPanel = () => <CustomDrawer/>
+const ControlPanel = () => <RequestBody />
 
 export default ControlPanel

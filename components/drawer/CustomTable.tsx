@@ -1,3 +1,4 @@
+"use client"
 import * as React from "react";
 import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
@@ -7,10 +8,8 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TablePagination from "@mui/material/TablePagination";
 import TableRow from "@mui/material/TableRow";
-import IconButton from "@mui/material/IconButton";
-import { Data, genData, rows as dummyRows } from "@/const";
-import { Button, Stack, Typography } from "@mui/material";
-import { ChangeCircleRounded } from "@mui/icons-material";
+import { Data, rows as dummyRows } from "@/const";
+import { Button, Typography } from "@mui/material";
 import CustomModal from "../CustomModal";
 
 interface Column {
@@ -113,9 +112,7 @@ export default function PanelTable() {
                               <Button
                                 fullWidth
                                 variant="contained"
-                                onClick={() =>
-                                  setOpen((prev) => (prev = true))
-                                }
+                                onClick={() => setOpen((prev) => (prev = true))}
                               >
                                 Open
                               </Button>
