@@ -1,9 +1,6 @@
-import React from 'react'
+import TeamChat from "@/components/teamChatComps/TeamChat";
+import React from "react";
 
-const TeamChat = () => {
-  return (
-    <div>TeamChat</div>
-  )
-}
+const page = () => <TeamChat />;
 
-export default TeamChat
+export default page;

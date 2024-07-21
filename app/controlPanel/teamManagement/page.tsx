@@ -1,9 +1,6 @@
-import React from 'react'
+import TeamManagement from "@/components/teamManagementComps/TeamManagement";
+import React from "react";
 
-const TeamManagement = () => {
-  return (
-    <div>TeamManagement</div>
-  )
-}
+const page = () => <TeamManagement />;
 
-export default TeamManagement
+export default page;

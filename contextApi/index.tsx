@@ -12,19 +12,23 @@ const LIGHT_DARK = "LIGHT_DARK";
 const GENERATE_SOUNDCARDS = "GENERATE_SOUNDCARDS";
 const FILTER_SOUNDCARDS = "FILTER_SOUNDCARDS";
 const RESET_FILTER = "RESET_FILTER";
+const TEAM_VIEWER = "TEAM_VIEWER";
 
 export type ThemeMode = boolean;
+type TTEAM_VIEWER = "team" | "soundCard";
 
 export type AppState = {
   mode: ThemeMode;
   initialShuffle: DummyCards;
   filteredSoundCards: DummyCards;
+  teamViewer: TTEAM_VIEWER;
 };
 
 const initialState: AppState = {
   mode: false as ThemeMode,
   initialShuffle: [] as DummyCards,
   filteredSoundCards: [] as DummyCards,
+  teamViewer: "team",
 };
 
 // type Action =
@@ -48,6 +52,8 @@ function reducer(state: AppState, action: any): AppState {
 
     case RESET_FILTER:
       return { ...state, filteredSoundCards: state.initialShuffle };
+    case TEAM_VIEWER:
+      return { ...state, teamViewer: payload };
 
     default:
       return state;
@@ -60,18 +66,18 @@ const AppContext = createContext<{
   resetFilter: () => void;
   genDummyCards: (arg: { value: DummyCards }) => Promise<void>;
   filterSoundCards: (payload: DummyCards) => void;
+  setTeamViewer: (payload: TTEAM_VIEWER) => void;
 }>({
   state: initialState,
   changeTheme: () => {},
   resetFilter: () => {},
   genDummyCards: async () => {},
   filterSoundCards: () => {},
+  setTeamViewer: () => {},
 });
 
 export function ContextWrapper({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
-
-
 
   function changeTheme() {
     dispatch({
@@ -100,6 +106,13 @@ export function ContextWrapper({ children }: { children: React.ReactNode }) {
     });
   }
 
+  function setTeamViewer(payload: TTEAM_VIEWER) {
+    dispatch({
+      type: TEAM_VIEWER,
+      payload,
+    });
+  }
+
   useEffect(() => {
     (async () => await genDummyCards())();
   }, []);
@@ -112,6 +125,7 @@ export function ContextWrapper({ children }: { children: React.ReactNode }) {
         resetFilter,
         genDummyCards,
         filterSoundCards,
+        setTeamViewer,
       }}
     >
       <ThemeModeProvider>{children}</ThemeModeProvider>
