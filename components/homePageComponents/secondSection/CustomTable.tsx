@@ -1,6 +1,6 @@
 "use client";
 import { RestartAlt } from "@mui/icons-material";
-import { Box, Button, Paper, Stack } from "@mui/material";
+import { Box, Button, Container, Paper, Stack } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import SoundCardsGrid from "./SoundCardsGrid";
 import CustomRadioButton from "./CustomRadioButton";
@@ -98,6 +98,7 @@ const CustomTable = () => {
   }, [filtering, initialShuffle, filterSex, lang, filterCategories]);
 
   return (
+    <Container maxWidth={'md'}>
     <Paper
       variant="outlined"
       sx={{
@@ -162,6 +163,7 @@ const CustomTable = () => {
         <SoundCardsGrid soundsCardsArray={filteredSoundCards} />
       </Box>
     </Paper>
+    </Container>
   );
 };
 

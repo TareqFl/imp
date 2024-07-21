@@ -42,8 +42,8 @@ const drawerItems: {
     gate: "/controlPanel/teamManagement",
   },
   { text: "Request", IconComponent: AssignmentInd, gate: "/controlPanel" },
-  { text: "Denied", IconComponent: DoNotDisturb, gate: "/controlPanel" },
-  { text: "History", IconComponent: History, gate: "/controlPanel" },
+  // { text: "Denied", IconComponent: DoNotDisturb, gate: "/controlPanel" },
+  // { text: "History", IconComponent: History, gate: "/controlPanel" },
 ];
 
 // const drawerWidth = 240;

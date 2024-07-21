@@ -1,13 +1,7 @@
-import { Container } from '@mui/material'
-import React from 'react'
-import CustomTable from './secondSection/CustomTable'
 
-const SecondSection = () => {
-  return (
-    <Container maxWidth={'md'}>
-        <CustomTable />
-    </Container>
-  )
-}
+import React from "react";
+import CustomTable from "./secondSection/CustomTable";
 
-export default SecondSection
+const SecondSection = () => <CustomTable />;
+
+export default SecondSection;

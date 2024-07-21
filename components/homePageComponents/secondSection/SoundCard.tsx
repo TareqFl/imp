@@ -1,8 +1,15 @@
+"use client";
 import { DummyCard } from "@/const";
-import { IconButton, Paper, Stack, Typography } from "@mui/material";
+import { CSSObject } from "@emotion/react";
+import { Button, IconButton, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
 import { IoPlay } from "react-icons/io5";
 import Flag from "react-world-flags";
+
+interface SOUNDCARDPROPS extends DummyCard {
+  sx?: CSSObject;
+  pickVoice?: boolean;
+}
 
 const SoundCard = ({
   category,
@@ -11,82 +18,101 @@ const SoundCard = ({
   language,
   name,
   sex,
-}: DummyCard) => {
+  sx,
+  pickVoice,
+}: SOUNDCARDPROPS) => {
   const [hovered, setHovered] = React.useState(false);
 
   return (
     <Paper
       elevation={hovered ? 4 : 0}
       sx={{
-        height: 75,
+        height: 100,
         width: 250,
         backgroundColor: "rgba(239,239,239,0.8)",
         marginTop: 1,
         borderRadius: 4,
         display: "flex",
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-        paddingLeft: 1,
-        paddingRight: 1,
+        flexDirection: "column",
+        overflow: "hidden",
+        ...sx,
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* <Fab size="medium" sx={{ fontSize: 10 }}>
-        Female
-      </Fab> */}
-      <Paper
-        variant="outlined"
+      <Stack
+        flexDirection={"row"}
+        alignItems={"center"}
+        justifyContent={"space-between"}
+        paddingLeft={1}
+        paddingRight={1}
+        flex={1}
+      >
+        <Paper
+          variant="outlined"
+          sx={{
+            width: 48,
+            height: 48,
+            borderRadius: 50,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 10,
+          }}
+        >
+          {sex}
+        </Paper>
+        <Stack flex={1} flexDirection={"column"}>
+          <Typography ml={1}>{name}</Typography>
+          <Stack
+            flexDirection={"row"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
+            paddingLeft={1}
+            paddingRight={1}
+          >
+            <Paper
+              variant="outlined"
+              sx={{ paddingLeft: 0.5, paddingRight: 0.5 }}
+            >
+              <Typography fontSize={12}>{category}</Typography>
+            </Paper>
+            <Paper
+              variant="outlined"
+              sx={{ paddingLeft: 0.2, paddingRight: 0.2 }}
+            >
+              <Stack
+                flexDirection={"row"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                gap={0.5}
+              >
+                <Typography fontSize={10} fontWeight={0}>
+                  {language} {lang}
+                </Typography>
+
+                <Flag code={code} height={10} width={10} />
+              </Stack>
+            </Paper>
+          </Stack>
+        </Stack>
+        <IconButton size="small">
+          <IoPlay fill="#303030" />
+        </IconButton>
+      </Stack>
+      <Button
+        variant="contained"
+        fullWidth
         sx={{
-          width: 48,
-          height: 48,
-          borderRadius: 50,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: 10,
+          marginTop: "auto",
+          borderRadius: 0,
+          height: 20,
+          textTransform: "none",
+          display: pickVoice === undefined ? "flex" : "none",
         }}
       >
-        {sex}
-      </Paper>
-      <Stack flex={1} flexDirection={"column"}>
-        <Typography ml={1}>{name}</Typography>
-        <Stack
-          flexDirection={"row"}
-          alignItems={"center"}
-          justifyContent={"space-between"}
-          paddingLeft={1}
-          paddingRight={1}
-        >
-          <Paper
-            variant="outlined"
-            sx={{ paddingLeft: 0.5, paddingRight: 0.5 }}
-          >
-            <Typography fontSize={12}>{category}</Typography>
-          </Paper>
-          <Paper
-            variant="outlined"
-            sx={{ paddingLeft: 0.2, paddingRight: 0.2 }}
-          >
-            <Stack
-              flexDirection={"row"}
-              alignItems={"center"}
-              justifyContent={"center"}
-              gap={0.5}
-            >
-              <Typography fontSize={10} fontWeight={0}>
-                {language} {lang}
-              </Typography>
-
-              <Flag code={code} height={10} width={10} />
-            </Stack>
-          </Paper>
-        </Stack>
-      </Stack>
-      <IconButton size="small">
-        <IoPlay fill="#303030" />
-      </IconButton>
+        Pick Voice
+      </Button>
     </Paper>
   );
 };
