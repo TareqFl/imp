@@ -60,21 +60,24 @@ export default function PanelTable() {
     setPage(0);
   };
 
-  const [openTeam, setOpenTeam] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
 
   React.useEffect(() => {}, [rows]);
 
   return (
-    <Paper sx={{ width: "100%", overflow: "hidden" }}>
-      <CustomModal open={openTeam} onClose={() => setOpenTeam((prev) => !prev)}>
+    <Paper variant="outlined" sx={{ width: "100%", overflow: "hidden" }}>
+      <CustomModal open={open} onClose={() => setOpen((prev) => !prev)}>
         <Typography id="transition-modal-title" variant="h6" component="h2">
-          You can change assigned team member for this request
+          You can change assigned team member for this request and edit the
+          whole request through this panel.
         </Typography>
         <Typography id="transition-modal-description" sx={{ mt: 2 }}>
-          Marwa, Sara, Ahmad, Khalid...etc
+          change team Marwa, Sara, Ahmad, Khalid...etc accept, deny client
+          request... check project progress.
         </Typography>
       </CustomModal>
-      <TableContainer sx={{ maxHeight: 440 }}>
+      {/* <TableContainer sx={{ maxHeight: 440 }}> */}
+      <TableContainer sx={{ height: 660 }}>
         <Table stickyHeader aria-label="sticky table">
           <TableHead>
             <TableRow>
@@ -107,7 +110,13 @@ export default function PanelTable() {
                         <TableCell key={column.id} align={column.align}>
                           {column.id === "action" ? (
                             <>
-                              <Button variant="contained" onClick={() => {}}>
+                              <Button
+                                fullWidth
+                                variant="contained"
+                                onClick={() =>
+                                  setOpen((prev) => (prev = true))
+                                }
+                              >
                                 Open
                               </Button>
                             </>
@@ -121,6 +130,7 @@ export default function PanelTable() {
                             </Typography>
                           ) : column.id === "progress" ? (
                             <Button
+                              fullWidth
                               variant="contained"
                               color={
                                 row.progress === "Denied"

@@ -17,7 +17,6 @@ import {
   Button,
 } from "@mui/material";
 import {
-  MoveToInbox as InboxIcon,
   ChevronRight as ChevronRightIcon,
   ChevronLeft as ChevronLeftIcon,
   Menu as MenuIcon,
@@ -25,6 +24,7 @@ import {
   History,
   People,
   DoNotDisturb,
+  Chat,
 } from "@mui/icons-material";
 import { Badge } from "@mui/material";
 import { useRouter } from "next/navigation";
@@ -32,14 +32,15 @@ import RequestBody from "./clientDrawerBody/RequestBody";
 import ThemeButton from "../ThemeButton";
 
 const drawerItems: { text: string; IconComponent: typeof MenuIcon }[] = [
-  { text: "Inbox", IconComponent: InboxIcon },
-  { text: "Team", IconComponent: People },
+  { text: "Chat", IconComponent: Chat },
+  { text: "Team Management", IconComponent: People },
   { text: "Request", IconComponent: AssignmentInd },
   { text: "Denied", IconComponent: DoNotDisturb },
   { text: "History", IconComponent: History },
 ];
 
-const drawerWidth = 240;
+// const drawerWidth = 240;
+const drawerWidth = 285;
 
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
