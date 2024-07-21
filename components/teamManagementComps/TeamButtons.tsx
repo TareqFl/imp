@@ -4,14 +4,25 @@ import { Button, Stack } from "@mui/material";
 import React from "react";
 
 const TeamButtons = () => {
-  const { setTeamViewer } = useAppContext();
+  const {
+    setTeamViewer,
+    state: { teamViewer },
+  } = useAppContext();
 
   return (
     <Stack flexDirection={"row"} alignItems={"center"} gap={2}>
-      <Button variant="contained" onClick={() => setTeamViewer("team")}>
+      <Button
+        variant={teamViewer === "team" ? "contained" : "outlined"}
+        onClick={() => setTeamViewer("team")}
+        sx={{ transition: teamViewer === "team" ? "1s" : "0s"}}
+      >
         Edit Team
       </Button>
-      <Button variant="contained" onClick={() => setTeamViewer("soundCard")}>
+      <Button
+        variant={teamViewer === "soundCard" ? "contained" : "outlined"}
+        onClick={() => setTeamViewer("soundCard")}
+        sx={{ transition: teamViewer === "soundCard" ? "1s" : "0s"}}
+      >
         Edit Voice Card
       </Button>
     </Stack>
