@@ -1,4 +1,4 @@
-import { DummyCard } from "@/components/drawer/const";
+import { DummyCard } from "@/const";
 import { IconButton, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
 import { IoPlay } from "react-icons/io5";

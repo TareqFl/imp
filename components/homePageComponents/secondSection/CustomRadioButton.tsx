@@ -1,4 +1,4 @@
-import { TFilterSex } from "@/components/drawer/const";
+import { TFilterSex } from "@/const";
 import { RadioButtonChecked, RadioButtonUnchecked } from "@mui/icons-material";
 import { Button } from "@mui/material";
 

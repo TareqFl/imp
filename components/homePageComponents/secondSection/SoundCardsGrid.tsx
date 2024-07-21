@@ -1,7 +1,7 @@
 import { Stack } from "@mui/material";
 import React from "react";
 import SoundCard from "./SoundCard";
-import { DummyCard } from "@/components/drawer/const";
+import { DummyCard } from "@/const";
 
 const SoundCardsGrid = ({
   soundsCardsArray,

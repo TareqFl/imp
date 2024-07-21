@@ -5,7 +5,7 @@ import { MenuItem, Button, Typography } from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { Language } from "@mui/icons-material";
 import Flag from "react-world-flags";
-import { ILang } from "../drawer/const";
+import { ILang } from "../../const";
 
 const StyledMenu = styled((props: MenuProps) => (
   <Menu

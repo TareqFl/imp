@@ -6,7 +6,7 @@ import SoundCardsGrid from "./SoundCardsGrid";
 import CustomRadioButton from "./CustomRadioButton";
 import FilterButton from "@/components/menuButtons/FilterButton";
 import LanguageButton from "@/components/menuButtons/LanguageButton";
-import { ILang, TFilterSex, TVoiceCategories } from "@/components/drawer/const";
+import { ILang, TFilterSex, TVoiceCategories } from "@/const";
 import { useAppContext } from "@/contextApi";
 
 const CustomTable = () => {

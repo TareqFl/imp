@@ -1,3 +1,4 @@
+// IF SOMEONE SAID
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ContextWrapper } from "@/contextApi";

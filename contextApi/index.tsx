@@ -5,7 +5,7 @@ import {
   DummyCards,
   generateDummyCards,
   shuffleArray,
-} from "@/components/drawer/const";
+} from "@/const";
 import { createContext, useContext, useEffect, useReducer } from "react";
 
 const LIGHT_DARK = "LIGHT_DARK";
@@ -71,9 +71,7 @@ const AppContext = createContext<{
 export function ContextWrapper({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
 
-  useEffect(() => {
-    (async () => await genDummyCards())();
-  }, []);
+
 
   function changeTheme() {
     dispatch({
@@ -101,6 +99,10 @@ export function ContextWrapper({ children }: { children: React.ReactNode }) {
       payload,
     });
   }
+
+  useEffect(() => {
+    (async () => await genDummyCards())();
+  }, []);
 
   return (
     <AppContext.Provider

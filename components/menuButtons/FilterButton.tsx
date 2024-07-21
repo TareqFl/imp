@@ -4,7 +4,7 @@ import { styled, alpha } from "@mui/material/styles";
 import Menu, { MenuProps } from "@mui/material/Menu";
 import { MenuItem, Button, Typography } from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { VoiceOverCategories } from "../drawer/const";
+import { VoiceOverCategories } from "../../const";
 
 const StyledMenu = styled((props: MenuProps) => (
   <Menu
