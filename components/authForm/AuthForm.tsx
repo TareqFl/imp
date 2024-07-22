@@ -11,9 +11,10 @@ import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { TfiFacebook } from "react-icons/tfi";
-import {  GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-import { app, auth } from "@/firebase";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { auth, db } from "@/firebase";
 import { useAppContext } from "@/contextApi";
+import { doc, getDoc, getDocs, setDoc } from "firebase/firestore";
 
 interface FORM {
   email: string;
@@ -59,9 +60,8 @@ const AuthForm = () => {
       login_hint: "user@example.com",
     });
 
-
     signInWithPopup(auth, provider)
-      .then((result) => {
+      .then(async (result) => {
         // This gives you a Google Access Token. You can use it to access the Google API.
         const credential = GoogleAuthProvider.credentialFromResult(result);
         if (credential === null) {
@@ -74,6 +74,23 @@ const AuthForm = () => {
         // ...
 
         signInUser(user);
+        const { displayName, email } = user;
+        const docRef = doc(db, "users", user.email!);
+        const docSnap = await getDoc(docRef);
+        if (!docSnap.exists()) {
+          await setDoc(docRef, {
+            user: displayName,
+            email,
+            isAdmin: false,
+            isTeam: false,
+            isClient: true,
+            password: "",
+          });
+        }
+        if (docSnap.exists()) {
+          alert(docSnap.get("user"));
+        }
+
         router.replace("/");
       })
       .catch((error) => {
