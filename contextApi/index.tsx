@@ -6,6 +6,8 @@ import {
   generateDummyCards,
   shuffleArray,
 } from "@/const";
+import { app, auth } from "@/firebase";
+import {  onAuthStateChanged, signOut, User } from "firebase/auth";
 import { createContext, useContext, useEffect, useReducer } from "react";
 
 const LIGHT_DARK = "LIGHT_DARK";
@@ -13,6 +15,8 @@ const GENERATE_SOUNDCARDS = "GENERATE_SOUNDCARDS";
 const FILTER_SOUNDCARDS = "FILTER_SOUNDCARDS";
 const RESET_FILTER = "RESET_FILTER";
 const TEAM_VIEWER = "TEAM_VIEWER";
+const SIGN_IN_USER = "SIGN_IN_USER";
+const SIGN_OUT_USER = "SIGN_OUT_USER";
 
 export type ThemeMode = boolean;
 type TTEAM_VIEWER = "team" | "soundCard";
@@ -22,6 +26,7 @@ export type AppState = {
   initialShuffle: DummyCards;
   filteredSoundCards: DummyCards;
   teamViewer: TTEAM_VIEWER;
+  user: User | null;
 };
 
 const initialState: AppState = {
@@ -29,6 +34,7 @@ const initialState: AppState = {
   initialShuffle: [] as DummyCards,
   filteredSoundCards: [] as DummyCards,
   teamViewer: "team",
+  user: null,
 };
 
 // type Action =
@@ -52,8 +58,15 @@ function reducer(state: AppState, action: any): AppState {
 
     case RESET_FILTER:
       return { ...state, filteredSoundCards: state.initialShuffle };
+
     case TEAM_VIEWER:
       return { ...state, teamViewer: payload };
+
+    case SIGN_IN_USER:
+      return { ...state, user: payload };
+
+    case SIGN_OUT_USER:
+      return { ...state, user: null };
 
     default:
       return state;
@@ -67,6 +80,8 @@ const AppContext = createContext<{
   genDummyCards: (arg: { value: DummyCards }) => Promise<void>;
   filterSoundCards: (payload: DummyCards) => void;
   setTeamViewer: (payload: TTEAM_VIEWER) => void;
+  signInUser: (payload: User) => void;
+  signOutUser: () => void;
 }>({
   state: initialState,
   changeTheme: () => {},
@@ -74,6 +89,8 @@ const AppContext = createContext<{
   genDummyCards: async () => {},
   filterSoundCards: () => {},
   setTeamViewer: () => {},
+  signInUser: () => {},
+  signOutUser: () => {},
 });
 
 export function ContextWrapper({ children }: { children: React.ReactNode }) {
@@ -113,8 +130,29 @@ export function ContextWrapper({ children }: { children: React.ReactNode }) {
     });
   }
 
+  function signInUser(payload: User) {
+    dispatch({
+      type: SIGN_IN_USER,
+      payload,
+    });
+  }
+  async function signOutUser() {
+    await signOut(auth);
+
+    dispatch({
+      type: SIGN_OUT_USER,
+    });
+  }
+
   useEffect(() => {
     (async () => await genDummyCards())();
+
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        signInUser(user);
+      }
+    });
   }, []);
 
   return (
@@ -126,6 +164,8 @@ export function ContextWrapper({ children }: { children: React.ReactNode }) {
         genDummyCards,
         filterSoundCards,
         setTeamViewer,
+        signInUser,
+        signOutUser,
       }}
     >
       <ThemeModeProvider>{children}</ThemeModeProvider>

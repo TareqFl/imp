@@ -11,6 +11,10 @@ import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { TfiFacebook } from "react-icons/tfi";
+import {  GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { app, auth } from "@/firebase";
+import { useAppContext } from "@/contextApi";
+
 interface FORM {
   email: string;
   password: string;
@@ -19,9 +23,11 @@ interface FORM {
 const RepeatedButton = ({
   icon,
   text,
+  onClick,
 }: {
   icon: React.ReactNode;
   text: string;
+  onClick: () => void;
 }) => {
   return (
     <Button
@@ -33,6 +39,7 @@ const RepeatedButton = ({
         border: "1px solid rgb(212, 212, 212)",
       }}
       fullWidth
+      onClick={onClick}
     >
       <Typography> {text}</Typography>
     </Button>
@@ -40,10 +47,46 @@ const RepeatedButton = ({
 };
 
 const AuthForm = () => {
+  const { signInUser } = useAppContext();
   const [form, setForm] = useState<FORM>({ email: "", password: "" });
   const { email, password } = form;
 
   const router = useRouter();
+
+  const handleGoogle = () => {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({
+      login_hint: "user@example.com",
+    });
+
+
+    signInWithPopup(auth, provider)
+      .then((result) => {
+        // This gives you a Google Access Token. You can use it to access the Google API.
+        const credential = GoogleAuthProvider.credentialFromResult(result);
+        if (credential === null) {
+          throw new Error();
+        }
+        const token = credential.accessToken;
+        // The signed-in user info.
+        const user = result.user;
+        // IdP data available using getAdditionalUserInfo(result)
+        // ...
+
+        signInUser(user);
+        router.replace("/");
+      })
+      .catch((error) => {
+        // Handle Errors here.
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        // The email of the user's account used.
+        const email = error.customData.email;
+        // The AuthCredential type that was used.
+        const credential = GoogleAuthProvider.credentialFromError(error);
+        // ...
+      });
+  };
 
   return (
     <React.Fragment>
@@ -51,10 +94,12 @@ const AuthForm = () => {
         <RepeatedButton
           icon={<FcGoogle size={24} />}
           text="Sign in With Google"
+          onClick={handleGoogle}
         />
         <RepeatedButton
           icon={<TfiFacebook size={24} color="#0966ff" />}
           text="Sign in With Facebook"
+          onClick={() => {}}
         />
       </Stack>
       <Divider>

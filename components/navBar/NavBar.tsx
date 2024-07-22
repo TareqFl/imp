@@ -3,11 +3,11 @@ import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import { ArrowDropDown, GraphicEqRounded } from "@mui/icons-material";
+import { GraphicEqRounded } from "@mui/icons-material";
 import { Container, Stack } from "@mui/material";
 import NavButton from "./NavButton";
 import CustomizedMenus from "../menuButtons/CustomizedMenus";
+import UserAvatar from "../UserAvatar";
 
 export default function NavBar() {
   return (
@@ -46,13 +46,14 @@ export default function NavBar() {
               >
                 <CustomizedMenus />
                 <CustomizedMenus />
-                <CustomizedMenus  />
+                <CustomizedMenus />
                 <CustomizedMenus />
               </Stack>
               <Stack flexDirection={"row"}>
                 <NavButton path="/auth" text="Sign in" />
                 <NavButton path="/auth" text="Sign up" />
               </Stack>
+              <UserAvatar/>
             </Stack>
           </Toolbar>
         </Container>
