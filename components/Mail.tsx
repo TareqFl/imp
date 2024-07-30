@@ -30,9 +30,10 @@ const Mail = () => {
       const msg: FormState = { message: "success", error: undefined };
       return msg;
     } catch (error) {
-      const err = error as Error
-      alert(err.message);
-      return { error: "Something went wrong", message: "" } as FormState;
+      const { message,name,cause,stack} = error as Error
+      
+      alert(message);
+      return { error: "Something went wrong", message } as FormState;
     }
   }
 
