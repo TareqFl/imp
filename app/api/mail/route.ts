@@ -69,7 +69,8 @@ export async function POST(request: Request) {
           filename: attachment.name,
           contentType: attachment.type,
           // content,
-          content:'https://raw.githubusercontent.com/TareqFl/samples_data/main/Podcast.wav',
+          content:
+            "https://raw.githubusercontent.com/TareqFl/samples_data/main/Podcast.wav",
         },
       ],
     });
@@ -78,6 +79,6 @@ export async function POST(request: Request) {
   } catch (error) {
     const err = error as Error;
     const { message } = err;
-    return Response.json({ message, status: 500 });
+    return Response.json({ message });
   }
 }
