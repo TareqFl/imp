@@ -1,0 +1,83 @@
+import nodemailer from "nodemailer";
+import Mail, { Attachment } from "nodemailer/lib/mailer";
+import SMTPTransport from "nodemailer/lib/smtp-transport";
+import fs from "fs/promises";
+const transport = nodemailer.createTransport({
+  host: "smtp.gmail.com",
+  port: 465,
+  secure: true,
+  auth: {
+    user: process.env.Gmail,
+    pass:
+      process.env.GAppPassword1 +
+      " " +
+      process.env.GAppPassword2 +
+      " " +
+      process.env.GAppPassword3 +
+      " " +
+      process.env.GAppPassword4,
+  },
+} as SMTPTransport.Options);
+
+type SendEmailTo = {
+  from: Mail.Address;
+  to: Array<Mail.Address>;
+  subject: string;
+  message: string;
+  attachments: Array<Attachment>;
+};
+
+const sendEmail = async (msg: SendEmailTo) => {
+  const { from, subject, message, to, attachments } = msg;
+  return await transport.sendMail({
+    from,
+    to,
+    subject,
+    // html:message,
+    text: message,
+    attachments,
+  });
+};
+
+export async function POST(request: Request) {
+  const formData = await request.formData();
+  const name = formData.get("name");
+  const attachment = formData.get("attachment") as File;
+
+  const sender = {
+    name: "Internation Media P",
+    address: "no-reply@example.com",
+  };
+
+  const receipient = [
+    {
+      name: "John Doe",
+      address: "tareq.fleyfel@gmail.com",
+    },
+  ];
+
+  try {
+    const arrayBuffer = await attachment.arrayBuffer();
+    const content = Buffer.from(arrayBuffer);
+    const result = await sendEmail({
+      from: sender,
+      to: receipient,
+      subject: "Welcome to nodemailer",
+      message: "lablabbslasdladblaks",
+      attachments: [
+        {
+          filename: attachment.name,
+          contentType: attachment.type,
+          // content,
+          content:'https://raw.githubusercontent.com/TareqFl/samples_data/main/Podcast.wav',
+        },
+      ],
+    });
+
+    return Response.json(result.accepted);
+  } catch (error) {
+    const err = error as Error;
+    const { message } = err;
+    return Response.json({ message, status: 500 });
+  }
+}

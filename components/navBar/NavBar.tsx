@@ -4,10 +4,11 @@ import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import { GraphicEqRounded } from "@mui/icons-material";
-import { Container, Stack } from "@mui/material";
+import { Button, Container, Stack } from "@mui/material";
 import NavButton from "./NavButton";
-import CustomizedMenus from "../menuButtons/CustomizedMenus";
 import UserAvatar from "../UserAvatar";
+import Services from "../menuButtons/Services";
+import UseCases from "../menuButtons/UseCases";
 
 export default function NavBar() {
   return (
@@ -22,9 +23,7 @@ export default function NavBar() {
               gap={1}
             >
               <GraphicEqRounded fontSize="large" />
-              {/* <Typography variant="h4" component="div">
-                I.M.P Studio
-              </Typography> */}
+
               <Typography
                 variant="h4"
                 component="a"
@@ -44,16 +43,15 @@ export default function NavBar() {
                 alignItems={"center"}
                 justifyContent={"center"}
               >
-                <CustomizedMenus />
-                <CustomizedMenus />
-                <CustomizedMenus />
-                <CustomizedMenus />
+                <Services />
+                <UseCases />
+                <Button variant="contained" disableElevation>Pricing</Button>
+                <Button variant="contained" disableElevation>About Us</Button>
               </Stack>
               <Stack flexDirection={"row"}>
                 <NavButton path="/auth" text="Sign in" />
-                <NavButton path="/auth" text="Sign up" />
               </Stack>
-              <UserAvatar/>
+              <UserAvatar />
             </Stack>
           </Toolbar>
         </Container>
