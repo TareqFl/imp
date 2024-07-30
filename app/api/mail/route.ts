@@ -57,8 +57,8 @@ export async function POST(request: Request) {
   ];
 
   try {
-    const arrayBuffer = await attachment.arrayBuffer();
-    const content = Buffer.from(arrayBuffer);
+    // const arrayBuffer = await attachment.arrayBuffer();
+    // const content = Buffer.from(arrayBuffer);
     const result = await sendEmail({
       from: sender,
       to: receipient,
