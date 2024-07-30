@@ -15,6 +15,7 @@ import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth, db } from "@/firebase";
 import { useAppContext } from "@/contextApi";
 import { doc, getDoc, getDocs, setDoc } from "firebase/firestore";
+import { UserType } from "@/const";
 
 interface FORM {
   email: string;
@@ -78,14 +79,15 @@ const AuthForm = () => {
         const docRef = doc(db, "users", user.email!);
         const docSnap = await getDoc(docRef);
         if (!docSnap.exists()) {
-          await setDoc(docRef, {
-            user: displayName,
-            email,
+          const userEntry: UserType = {
+            user: displayName!,
+            email: email!,
             isAdmin: false,
             isTeam: false,
             isClient: true,
             password: "",
-          });
+          };
+          await setDoc(docRef, userEntry);
         }
         if (docSnap.exists()) {
           alert(docSnap.get("user"));

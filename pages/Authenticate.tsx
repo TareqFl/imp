@@ -51,7 +51,9 @@ const Authenticate = () => {
             <Typography variant="h6" fontWeight={900} fontSize={16}>
               Welcome to I.M.P Studio
             </Typography>
+            {/* Auth Form */}
             <AuthForm />
+            {/* Auth Form */}
             <Typography variant="caption" fontSize={10}>
               By clicking Continue, you agree to the LOVO{" "}
               <Link href="#" underline="hover">

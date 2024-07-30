@@ -1,12 +1,28 @@
-import { Stack, TextField } from '@mui/material'
-import React from 'react'
+"use client";
+import { useAppContext } from "@/contextApi";
+import { Stack, TextField } from "@mui/material";
+import React from "react";
 
 const TextForm = () => {
-  return (
-   <Stack  gap={1}>
-    <TextField placeholder='ex.. for Wedding' label='Event For' fullWidth/>
-   </Stack>
-  )
-}
+  const {
+    state: { requestedText },
+    setRequestedText,
+  } = useAppContext();
 
-export default TextForm
+  const [value, setText] = React.useState("");
+
+  return (
+    <Stack gap={1}>
+      <TextField
+        placeholder="ex.. for Wedding"
+        label="Event For"
+        fullWidth
+        value={value}
+        onChange={(e) => setText(e.target.value)}
+        onBlur={() => setRequestedText({ ...requestedText, theme: value })}
+      />
+    </Stack>
+  );
+};
+
+export default TextForm;

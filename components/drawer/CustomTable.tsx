@@ -1,34 +1,30 @@
-"use client"
+"use client";
 import * as React from "react";
-import Paper from "@mui/material/Paper";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TablePagination from "@mui/material/TablePagination";
-import TableRow from "@mui/material/TableRow";
-import { Data, rows as dummyRows } from "@/const";
-import { Button, Typography } from "@mui/material";
+
+import { Data } from "@/const";
+import {
+  Button,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TablePagination,
+  TableRow,
+  Typography,
+} from "@mui/material";
 import CustomModal from "../CustomModal";
+import {  Timestamp } from "firebase/firestore";
+import { useAppContext } from "@/contextApi";
 
 interface Column {
-  id:
-    | "client"
-    | "language"
-    | "text"
-    | "category"
-    | "team"
-    | "progress"
-    | "note"
-    | "date"
-    | "action";
+  id: keyof Data | "action";
   label: string;
   minWidth?: number;
   align?: "right" | "center" | "left" | "inherit" | "justify";
   variant?: "body" | "footer" | "head";
   format?: (value: number) => string;
-  // row?: (row: any) => React.ReactNode;
 }
 
 const columns: readonly Column[] = [
@@ -44,7 +40,10 @@ const columns: readonly Column[] = [
 ];
 
 export default function PanelTable() {
-  const [rows, setRows] = React.useState<Array<Data>>(dummyRows);
+  const {
+    state: { clientsRequests },
+  } = useAppContext();
+  // const [rows, setRows] = React.useState<Array<Data>>([]);
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
@@ -61,8 +60,6 @@ export default function PanelTable() {
 
   const [open, setOpen] = React.useState(false);
 
-  React.useEffect(() => {}, [rows]);
-
   return (
     <Paper variant="outlined" sx={{ width: "100%", overflow: "hidden" }}>
       <CustomModal open={open} onClose={() => setOpen((prev) => !prev)}>
@@ -75,7 +72,6 @@ export default function PanelTable() {
           request... check project progress.
         </Typography>
       </CustomModal>
-      {/* <TableContainer sx={{ maxHeight: 440 }}> */}
       <TableContainer sx={{ height: 660 }}>
         <Table stickyHeader aria-label="sticky table">
           <TableHead>
@@ -93,9 +89,9 @@ export default function PanelTable() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {rows
+            {clientsRequests
               .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-              .map((row, rowIndex) => {
+              .map((row) => {
                 return (
                   <TableRow
                     hover
@@ -108,22 +104,18 @@ export default function PanelTable() {
                       return (
                         <TableCell key={column.id} align={column.align}>
                           {column.id === "action" ? (
-                            <>
-                              <Button
-                                fullWidth
-                                variant="contained"
-                                onClick={() => setOpen((prev) => (prev = true))}
-                              >
-                                Open
-                              </Button>
-                            </>
+                            <Button
+                              fullWidth
+                              variant="contained"
+                              onClick={() => setOpen((prev) => (prev = true))}
+                            >
+                              Open
+                            </Button>
                           ) : column.id === "date" ? (
                             <Typography>
-                              {new Intl.DateTimeFormat("en-US", {
-                                year: "numeric",
-                                month: "numeric",
-                                day: "2-digit",
-                              }).format(row.date)}
+                              {new Date(
+                                (value as Timestamp).seconds * 1000
+                              ).toLocaleDateString()}
                             </Typography>
                           ) : column.id === "progress" ? (
                             <Button
@@ -144,7 +136,7 @@ export default function PanelTable() {
                               {row.progress}
                             </Button>
                           ) : (
-                            value
+                            (value as React.ReactNode)
                           )}
                         </TableCell>
                       );
@@ -158,7 +150,7 @@ export default function PanelTable() {
       <TablePagination
         rowsPerPageOptions={[10, 25, 100]}
         component="div"
-        count={rows.length}
+        count={clientsRequests.length}
         rowsPerPage={rowsPerPage}
         page={page}
         onPageChange={handleChangePage}

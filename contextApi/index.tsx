@@ -1,13 +1,16 @@
 "use client";
 import ThemeModeProvider from "@/components/CustomThemeProvider";
 import {
-  DummyCard,
+  Data,
   DummyCards,
   generateDummyCards,
+  PROGRESS,
   shuffleArray,
+  VOICECATEGORY,
 } from "@/const";
-import { app, auth } from "@/firebase";
-import {  onAuthStateChanged, signOut, User } from "firebase/auth";
+import { auth, db } from "@/firebase";
+import { onAuthStateChanged, signOut, User } from "firebase/auth";
+import { collection, doc, onSnapshot, Timestamp } from "firebase/firestore";
 import { createContext, useContext, useEffect, useReducer } from "react";
 
 const LIGHT_DARK = "LIGHT_DARK";
@@ -17,6 +20,8 @@ const RESET_FILTER = "RESET_FILTER";
 const TEAM_VIEWER = "TEAM_VIEWER";
 const SIGN_IN_USER = "SIGN_IN_USER";
 const SIGN_OUT_USER = "SIGN_OUT_USER";
+const REQUESTED_TEXT = "REQUESTED_TEXT";
+const GET_CLIENTS_REQUESTS = "GET_CLIENTS_REQUESTS";
 
 export type ThemeMode = boolean;
 type TTEAM_VIEWER = "team" | "soundCard";
@@ -27,6 +32,20 @@ export type AppState = {
   filteredSoundCards: DummyCards;
   teamViewer: TTEAM_VIEWER;
   user: User | null;
+  requestedText: TRequestedText;
+  clientsRequests: Array<Data>;
+};
+
+export type TRequestedText = {
+  text: string;
+  team: string;
+  theme?: string;
+  progress: PROGRESS;
+  date: Timestamp;
+  note: string;
+  category: VOICECATEGORY;
+  language: string;
+  client: string;
 };
 
 const initialState: AppState = {
@@ -35,6 +54,8 @@ const initialState: AppState = {
   filteredSoundCards: [] as DummyCards,
   teamViewer: "team",
   user: null,
+  requestedText: {} as TRequestedText,
+  clientsRequests: [],
 };
 
 // type Action =
@@ -68,6 +89,10 @@ function reducer(state: AppState, action: any): AppState {
     case SIGN_OUT_USER:
       return { ...state, user: null };
 
+    case REQUESTED_TEXT:
+      return { ...state, requestedText: payload };
+    case GET_CLIENTS_REQUESTS:
+      return { ...state, clientsRequests: payload };
     default:
       return state;
   }
@@ -82,6 +107,8 @@ const AppContext = createContext<{
   setTeamViewer: (payload: TTEAM_VIEWER) => void;
   signInUser: (payload: User) => void;
   signOutUser: () => void;
+  setRequestedText: (payload: TRequestedText) => void;
+  setClientsRequests: (payload: Array<Data>) => void;
 }>({
   state: initialState,
   changeTheme: () => {},
@@ -91,6 +118,8 @@ const AppContext = createContext<{
   setTeamViewer: () => {},
   signInUser: () => {},
   signOutUser: () => {},
+  setRequestedText: () => {},
+  setClientsRequests: () => {},
 });
 
 export function ContextWrapper({ children }: { children: React.ReactNode }) {
@@ -144,10 +173,42 @@ export function ContextWrapper({ children }: { children: React.ReactNode }) {
     });
   }
 
+  function setRequestedText(payload: TRequestedText) {
+    dispatch({
+      type: REQUESTED_TEXT,
+      payload,
+    });
+  }
+
+  function setClientsRequests(payload: Array<Data>) {
+    dispatch({
+      type: GET_CLIENTS_REQUESTS,
+      payload,
+    });
+  }
+
   useEffect(() => {
-    (async () => await genDummyCards())();
-
-
+    (async () => {
+      await genDummyCards();
+      onSnapshot(collection(db, "requests"), (docs) => {
+        let newDocs = [] as Array<Data>
+        docs.forEach((doc) => {
+          const newDock = doc.data() as Data;
+          newDocs.push({
+            category: newDock.category,
+            client: newDock.client,
+            language: newDock.language,
+            note: newDock.note,
+            progress: newDock.progress,
+            team: newDock.team,
+            text: newDock.text,
+            date: newDock.date instanceof Timestamp ? newDock.date : Timestamp.fromDate(new Date(newDock.date)),
+          });
+        });
+        setClientsRequests(newDocs)
+      });
+    })();
+    // Gen Dummy Voice Cards
     onAuthStateChanged(auth, (user) => {
       if (user) {
         signInUser(user);
@@ -166,6 +227,8 @@ export function ContextWrapper({ children }: { children: React.ReactNode }) {
         setTeamViewer,
         signInUser,
         signOutUser,
+        setRequestedText,
+        setClientsRequests,
       }}
     >
       <ThemeModeProvider>{children}</ThemeModeProvider>
