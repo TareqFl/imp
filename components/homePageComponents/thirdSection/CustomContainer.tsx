@@ -1,20 +1,28 @@
 "use client";
-import { Button, Stack } from "@mui/material";
+import { Button, CircularProgress, Stack } from "@mui/material";
 import React from "react";
 import TextSection from "./TextSection";
 import TextInfoSection from "./TextInfoSection";
 import { db } from "@/firebase";
-import { TRequestedText, useAppContext } from "@/contextApi";
+import { useAppContext } from "@/contextApi";
 import { addDoc, collection, Timestamp } from "firebase/firestore";
+import { TRequestedText } from "@/const";
 
 const CustomContainer = () => {
   const {
     state: { requestedText, user },
   } = useAppContext();
   const { theme, text } = requestedText;
+
+  const [isPending, setIsPending] = React.useState<boolean>(false);
+
   const handleRequest = async () => {
+    if (user === null) return alert("please sign in");
+    if (text.length === 0) return alert("Please Add Text");
+    if (theme.length === 0) return alert("Please Explain The Event Type");
+    // if (team === undefined) return alert("PLease Pick A Sound Card");
+    setIsPending(true);
     try {
-      if (user === null) return alert("please sign in");
       const requestsCollectionRef = collection(db, "requests");
       const req_Doc: TRequestedText = {
         team: "Marwa",
@@ -31,6 +39,8 @@ const CustomContainer = () => {
     } catch (error) {
       const err = error as Error;
       alert(err.message);
+    } finally {
+      setIsPending(false);
     }
   };
   return (
@@ -42,7 +52,11 @@ const CustomContainer = () => {
         <TextInfoSection />
       </Stack>
       <Button variant="contained" onClick={handleRequest}>
-        Request VoiceOver
+        {isPending ? (
+          <CircularProgress variant="indeterminate" color="inherit" />
+        ) : (
+          "Request VoiceOver"
+        )}
       </Button>
     </Stack>
   );

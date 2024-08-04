@@ -20,11 +20,10 @@ import {
   ChevronRight as ChevronRightIcon,
   ChevronLeft as ChevronLeftIcon,
   Menu as MenuIcon,
-  AssignmentInd,
-  History,
   People,
-  DoNotDisturb,
   Chat,
+  Assignment,
+  RecentActors,
 } from "@mui/icons-material";
 import { Badge } from "@mui/material";
 import { useRouter } from "next/navigation";
@@ -32,7 +31,7 @@ import ThemeButton from "../ThemeButton";
 
 const drawerItems: {
   text: string;
-  IconComponent: typeof MenuIcon;
+  IconComponent: React.FC;
   gate: string;
 }[] = [
   { text: "Chat", IconComponent: Chat, gate: "/controlPanel/teamChat" },
@@ -41,9 +40,12 @@ const drawerItems: {
     IconComponent: People,
     gate: "/controlPanel/teamManagement",
   },
-  { text: "Request", IconComponent: AssignmentInd, gate: "/controlPanel" },
-  // { text: "Denied", IconComponent: DoNotDisturb, gate: "/controlPanel" },
-  // { text: "History", IconComponent: History, gate: "/controlPanel" },
+  {
+    text: "Clients",
+    IconComponent: RecentActors,
+    gate: "",
+  },
+  { text: "Request", IconComponent: Assignment, gate: "/controlPanel" },
 ];
 
 // const drawerWidth = 240;

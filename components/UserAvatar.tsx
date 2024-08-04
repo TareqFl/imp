@@ -37,10 +37,11 @@ const UserAvatar = () => {
     <Box sx={{ flexGrow: 0 }}>
       <Tooltip title="Open settings">
         <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-          <Avatar
-            alt="Remy Sharp"
-            src={user.photoURL === null ? user.displayName![0] : user.photoURL}
-          />
+          {user.photoURL === null ? (
+            <Avatar>{user.displayName![0] as string}</Avatar>
+          ) : (
+            <Avatar alt={user.displayName as string} src={user.photoURL} />
+          )}
         </IconButton>
       </Tooltip>
       <Menu

@@ -1,12 +1,12 @@
 "use client";
-import { DummyCard } from "@/const";
+import { SOUNDCARD } from "@/const";
 import { CSSObject } from "@emotion/react";
 import { Button, IconButton, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
 import { IoPlay } from "react-icons/io5";
 import Flag from "react-world-flags";
 
-interface SOUNDCARDPROPS extends DummyCard {
+interface SOUNDCARDPROPS extends SOUNDCARD {
   sx?: CSSObject;
   pickVoice?: boolean;
 }

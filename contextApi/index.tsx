@@ -1,16 +1,19 @@
 "use client";
 import ThemeModeProvider from "@/components/CustomThemeProvider";
 import {
+  AppState,
   Data,
-  DummyCards,
   generateDummyCards,
-  PROGRESS,
   shuffleArray,
-  VOICECATEGORY,
+  SOUNDCARDS,
+  TeamMember,
+  ThemeMode,
+  TRequestedText,
+  TTEAM_VIEWER,
 } from "@/const";
 import { auth, db } from "@/firebase";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
-import { collection, doc, onSnapshot, Timestamp } from "firebase/firestore";
+import { collection, onSnapshot, Timestamp } from "firebase/firestore";
 import { createContext, useContext, useEffect, useReducer } from "react";
 
 const LIGHT_DARK = "LIGHT_DARK";
@@ -22,47 +25,27 @@ const SIGN_IN_USER = "SIGN_IN_USER";
 const SIGN_OUT_USER = "SIGN_OUT_USER";
 const REQUESTED_TEXT = "REQUESTED_TEXT";
 const GET_CLIENTS_REQUESTS = "GET_CLIENTS_REQUESTS";
-
-export type ThemeMode = boolean;
-type TTEAM_VIEWER = "team" | "soundCard";
-
-export type AppState = {
-  mode: ThemeMode;
-  initialShuffle: DummyCards;
-  filteredSoundCards: DummyCards;
-  teamViewer: TTEAM_VIEWER;
-  user: User | null;
-  requestedText: TRequestedText;
-  clientsRequests: Array<Data>;
-};
-
-export type TRequestedText = {
-  text: string;
-  team: string;
-  theme?: string;
-  progress: PROGRESS;
-  date: Timestamp;
-  note: string;
-  category: VOICECATEGORY;
-  language: string;
-  client: string;
-};
-
+const TEAM_MEMBER = "TEAM_MEMBER";
 const initialState: AppState = {
   mode: false as ThemeMode,
-  initialShuffle: [] as DummyCards,
-  filteredSoundCards: [] as DummyCards,
+  initialShuffle: [] as SOUNDCARDS,
+  filteredSoundCards: [] as SOUNDCARDS,
   teamViewer: "team",
   user: null,
-  requestedText: {} as TRequestedText,
+  requestedText: {
+    text: "",
+    team: "",
+    theme: "",
+    category: "Happy",
+    client: "",
+    language: "",
+    note: "",
+    progress: "Pending",
+    date: Timestamp.now(),
+  },
   clientsRequests: [],
+  team: [] as Array<TeamMember>,
 };
-
-// type Action =
-//   | { type: typeof LIGHT_DARK }
-//   | { type: typeof GENERATE_SOUNDCARDS; payload: DummyCards }
-//   | { type: typeof FILTER_SOUNDCARDS; payload: DummyCards }
-//   | { type: typeof RESET_FILTER };
 
 function reducer(state: AppState, action: any): AppState {
   const { payload, type } = action;
@@ -93,6 +76,8 @@ function reducer(state: AppState, action: any): AppState {
       return { ...state, requestedText: payload };
     case GET_CLIENTS_REQUESTS:
       return { ...state, clientsRequests: payload };
+    case TEAM_MEMBER:
+      return { ...state, team: payload };
     default:
       return state;
   }
@@ -102,13 +87,14 @@ const AppContext = createContext<{
   state: AppState;
   changeTheme: () => void;
   resetFilter: () => void;
-  genDummyCards: (arg: { value: DummyCards }) => Promise<void>;
-  filterSoundCards: (payload: DummyCards) => void;
+  genDummyCards: (arg: { value: SOUNDCARDS }) => Promise<void>;
+  filterSoundCards: (payload: SOUNDCARDS) => void;
   setTeamViewer: (payload: TTEAM_VIEWER) => void;
   signInUser: (payload: User) => void;
   signOutUser: () => void;
   setRequestedText: (payload: TRequestedText) => void;
   setClientsRequests: (payload: Array<Data>) => void;
+  setTeam: (payload: Array<TeamMember>) => void;
 }>({
   state: initialState,
   changeTheme: () => {},
@@ -120,6 +106,7 @@ const AppContext = createContext<{
   signOutUser: () => {},
   setRequestedText: () => {},
   setClientsRequests: () => {},
+  setTeam: () => {},
 });
 
 export function ContextWrapper({ children }: { children: React.ReactNode }) {
@@ -145,7 +132,7 @@ export function ContextWrapper({ children }: { children: React.ReactNode }) {
       payload: initialShuffle,
     });
   }
-  function filterSoundCards(payload: DummyCards) {
+  function filterSoundCards(payload: SOUNDCARDS) {
     dispatch({
       type: FILTER_SOUNDCARDS,
       payload,
@@ -186,34 +173,52 @@ export function ContextWrapper({ children }: { children: React.ReactNode }) {
       payload,
     });
   }
+  function setTeam(payload: Array<TeamMember>) {
+    dispatch({
+      type: TEAM_MEMBER,
+      payload,
+    });
+  }
 
   useEffect(() => {
     (async () => {
       await genDummyCards();
       onSnapshot(collection(db, "requests"), (docs) => {
-        let newDocs = [] as Array<Data>
+        let newDocs = [] as Array<Data>;
         docs.forEach((doc) => {
           const newDock = doc.data() as Data;
           newDocs.push({
-            category: newDock.category,
             client: newDock.client,
+            category: newDock.category,
             language: newDock.language,
             note: newDock.note,
             progress: newDock.progress,
             team: newDock.team,
             text: newDock.text,
-            date: newDock.date instanceof Timestamp ? newDock.date : Timestamp.fromDate(new Date(newDock.date)),
+            date:
+              newDock.date instanceof Timestamp
+                ? newDock.date
+                : Timestamp.fromDate(new Date(newDock.date)),
           });
         });
-        setClientsRequests(newDocs)
+        setClientsRequests(newDocs);
+      });
+      onSnapshot(collection(db, "team"), (docs) => {
+        let team = [] as Array<TeamMember>;
+        docs.forEach((doc) => {
+          const { email, isAdmin, isTeam, user, sex } =
+            doc.data() as TeamMember;
+          team.push({
+            email,
+            isAdmin,
+            isTeam,
+            user,
+            sex,
+          } as TeamMember);
+        });
+        setTeam(team);
       });
     })();
-    // Gen Dummy Voice Cards
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        signInUser(user);
-      }
-    });
   }, []);
 
   return (
@@ -229,6 +234,7 @@ export function ContextWrapper({ children }: { children: React.ReactNode }) {
         signOutUser,
         setRequestedText,
         setClientsRequests,
+        setTeam,
       }}
     >
       <ThemeModeProvider>{children}</ThemeModeProvider>

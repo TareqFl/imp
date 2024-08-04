@@ -45,12 +45,16 @@ export default function NavBar() {
               >
                 <Services />
                 <UseCases />
-                <Button variant="contained" disableElevation>Pricing</Button>
-                <Button variant="contained" disableElevation>About Us</Button>
+                <Button variant="contained" disableElevation>
+                  Pricing
+                </Button>
+                <Button variant="contained" disableElevation>
+                  About Us
+                </Button>
               </Stack>
-              <Stack flexDirection={"row"}>
-                <NavButton path="/auth" text="Sign in" />
-              </Stack>
+
+              <NavButton path="/auth" text="Sign in" />
+
               <UserAvatar />
             </Stack>
           </Toolbar>

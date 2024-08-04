@@ -1,3 +1,4 @@
+import { User } from "firebase/auth";
 import { Timestamp } from "firebase/firestore";
 
 export type TFilterSex = "All" | "Male" | "Female";
@@ -38,19 +39,19 @@ export const LanguagesCategories: Array<ILang> = [
   { lang: "FR", code: "FR" },
 ];
 
-export interface DummyCard {
-  lang: string;
-  code: string;
-  language: string;
-  sex: Tsex;
-  name: string;
-  category: string;
+export interface SOUNDCARD {
+  lang: string; //  Abriviation
+  code: string; //  Code for the FLAG
+  language: string; // Language of the VOICE
+  sex: Tsex; // MALE or FEMALE
+  name: string; // Name of the TEAM
+  category: string; // Category of the VOICE
 }
-export type DummyCards = Array<DummyCard>;
+export type SOUNDCARDS = Array<SOUNDCARD>;
 // Generate Dummy Cards
-export const generateDummyCards = (): Promise<DummyCards> => {
+export const generateDummyCards = (): Promise<SOUNDCARDS> => {
   return new Promise((resolve) => {
-    const dummyCards: DummyCard[] = [];
+    const dummyCards: SOUNDCARD[] = [];
 
     const getRandomNumber = (min: number, max: number) =>
       Math.floor(Math.random() * (max - min + 1)) + min;
@@ -118,17 +119,63 @@ export interface Data {
   team: string;
   progress: PROGRESS;
   note: string;
-  date:Timestamp;
+  date: Timestamp;
 }
 
+export type ThemeMode = boolean;
+export type TTEAM_VIEWER = "team" | "soundCard";
 
-export const requestText = `freestar Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris auctor dictum lectus egestas varius. Nulla at ipsum gravida, blandit risus quis, ultrices quam. Nam elit neque, vehicula sit amet leo et, pharetra placerat tortor. Phasellus eu pretium enim. Curabitur ac ipsum tincidunt, interdum justo eu, mattis nibh. Nam quis lorem quis nibh fringilla aliquam. Interdum et malesuada fames ac ante ipsum primis in faucibus. Quisque lobortis lectus ac felis posuere vestibulum a at nisi. Aenean fermentum dapibus molestie. Morbi ornare augue sed rutrum blandit. Vivamus non sodales orci, vitae rutrum nisi. Maecenas feugiat placerat enim vel posuere. Donec sed ultrices tellus. Sed non ante sem. Curabitur volutpat aliquam lacus, vel viverra metus semper at.`;
+export type AppState = {
+  mode: ThemeMode;
+  initialShuffle: SOUNDCARDS;
+  filteredSoundCards: SOUNDCARDS;
+  teamViewer: TTEAM_VIEWER;
+  user: User | null;
+  requestedText: TRequestedText;
+  clientsRequests: Array<Data>;
+  team: Array<TeamMember>;
+};
+
+export type TRequestedText = {
+  text: string;
+  team: string;
+  theme: string;
+  progress: PROGRESS;
+  date: Timestamp;
+  note: string;
+  category: VOICECATEGORY;
+  language: string;
+  client: string;
+};
 
 export interface UserType {
   user: string;
   email: string;
-  isAdmin: boolean;
-  isTeam: boolean;
-  isClient: boolean;
+}
+export interface UserProvider {
+  user: string;
+  email: string;
+}
+export interface AddUserType {
+  user: string;
+  email: string;
   password: string;
 }
+
+export interface TeamMember {
+  user: string;
+  email: string;
+  isAdmin: boolean;
+  isTeam: boolean;
+  sex: Tsex;
+}
+export interface AddTeamMember {
+  user: string;
+  email: string;
+  password: string;
+  isAdmin: boolean;
+  isTeam: boolean;
+  sex: Tsex;
+}
+
+export type TeamType = "Admin" | "Team";

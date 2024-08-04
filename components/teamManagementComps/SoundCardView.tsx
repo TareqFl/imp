@@ -1,6 +1,7 @@
-import { Button, Stack, TextField } from "@mui/material";
+import {  Stack, TextField } from "@mui/material";
 import React from "react";
-import SoundCard from "../homePageComponents/secondSection/SoundCard";
+import TeamSoundCard from "./TeamSoundCard";
+import AddSoundCardForm from "./AddSoundCardForm";
 
 const SoundCardView = () => {
   const [open, setOpen] = React.useState(false);
@@ -32,7 +33,7 @@ const SoundCardView = () => {
         sx={{ height: open ? 200 : 0, overflowY: "auto", transition: "0.35s" }}
       >
         {[1, 2, 3, 4].map((el, index) => (
-          <SoundCard
+          <TeamSoundCard
             key={index}
             category="Happy"
             code="LB"
@@ -43,9 +44,7 @@ const SoundCardView = () => {
           />
         ))}
       </Stack>
-      <Button variant="contained" fullWidth>
-        Add New Card
-      </Button>
+    <AddSoundCardForm />
     </Stack>
   );
 };

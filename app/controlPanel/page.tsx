@@ -1,4 +1,4 @@
-import RequestBody from '@/components/drawer/clientDrawerBody/RequestBody'
+import RequestBody from '@/components/adminDrawer/clientDrawerBody/RequestBody'
 import React from 'react'
 
 const ControlPanel = () => <RequestBody />

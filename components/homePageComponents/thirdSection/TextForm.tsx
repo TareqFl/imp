@@ -14,8 +14,8 @@ const TextForm = () => {
   return (
     <Stack gap={1}>
       <TextField
-        placeholder="ex.. for Wedding"
-        label="Event For"
+        placeholder="Wedding, Graduation, Celebration, Ad...etc"
+        label="Event Type"
         fullWidth
         value={value}
         onChange={(e) => setText(e.target.value)}

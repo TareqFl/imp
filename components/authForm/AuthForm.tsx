@@ -14,13 +14,8 @@ import { TfiFacebook } from "react-icons/tfi";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth, db } from "@/firebase";
 import { useAppContext } from "@/contextApi";
-import { doc, getDoc, getDocs, setDoc } from "firebase/firestore";
-import { UserType } from "@/const";
-
-interface FORM {
-  email: string;
-  password: string;
-}
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { AddUserType, UserProvider } from "@/const";
 
 const RepeatedButton = ({
   icon,
@@ -50,8 +45,12 @@ const RepeatedButton = ({
 
 const AuthForm = () => {
   const { signInUser } = useAppContext();
-  const [form, setForm] = useState<FORM>({ email: "", password: "" });
-  const { email, password } = form;
+  const [form, setForm] = useState<AddUserType>({
+    user: "",
+    email: "",
+    password: "",
+  });
+  const { email, password, user } = form;
 
   const router = useRouter();
 
@@ -76,16 +75,12 @@ const AuthForm = () => {
 
         signInUser(user);
         const { displayName, email } = user;
-        const docRef = doc(db, "users", user.email!);
+        const docRef = doc(db, "client", user.email!);
         const docSnap = await getDoc(docRef);
         if (!docSnap.exists()) {
-          const userEntry: UserType = {
+          const userEntry: UserProvider = {
             user: displayName!,
             email: email!,
-            isAdmin: false,
-            isTeam: false,
-            isClient: true,
-            password: "",
           };
           await setDoc(docRef, userEntry);
         }
@@ -103,6 +98,7 @@ const AuthForm = () => {
         const email = error.customData.email;
         // The AuthCredential type that was used.
         const credential = GoogleAuthProvider.credentialFromError(error);
+
         // ...
       });
   };
@@ -130,7 +126,15 @@ const AuthForm = () => {
         <TextField
           name="username"
           value={email}
-          type="email"
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, user: e.target.value }))
+          }
+          label={"Username"}
+          fullWidth
+        />
+        <TextField
+          name="email"
+          value={email}
           onChange={(e) =>
             setForm((prev) => ({ ...prev, email: e.target.value }))
           }

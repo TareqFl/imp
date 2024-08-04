@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ContextWrapper } from "@/contextApi";
-import ControlPanelDrawer from "@/components/drawer/ControlPanelDrawer";
+import ControlPanelDrawer from "@/components/adminDrawer/ControlPanelDrawer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {

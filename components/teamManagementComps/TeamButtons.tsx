@@ -14,16 +14,16 @@ const TeamButtons = () => {
       <Button
         variant={teamViewer === "team" ? "contained" : "outlined"}
         onClick={() => setTeamViewer("team")}
-        sx={{ transition: teamViewer === "team" ? "1s" : "0s"}}
+        sx={{ transition: teamViewer === "team" ? "1s" : "0s" }}
       >
-        Edit Team
+        Team View
       </Button>
       <Button
         variant={teamViewer === "soundCard" ? "contained" : "outlined"}
         onClick={() => setTeamViewer("soundCard")}
-        sx={{ transition: teamViewer === "soundCard" ? "1s" : "0s"}}
+        sx={{ transition: teamViewer === "soundCard" ? "1s" : "0s" }}
       >
-        Edit Voice Card
+        Sound Card View
       </Button>
     </Stack>
   );

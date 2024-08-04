@@ -4,6 +4,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { usePathname } from "next/navigation";
 import React from "react";
 import { useAppContext } from "@/contextApi";
+
 export default function ThemeModeProvider({
   children,
 }: {

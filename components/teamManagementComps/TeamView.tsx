@@ -1,26 +1,42 @@
-import { Button, Stack, TextField } from "@mui/material";
+import { Stack, TextField } from "@mui/material";
 import React from "react";
-import SoundCard from "../homePageComponents/secondSection/SoundCard";
+import AddTeamForm from "./AddTeamForm";
+import { useAppContext } from "@/contextApi";
+import TeamCard from "./TeamCard";
+import { TeamMember } from "@/const";
 
 const TeamView = () => {
+  const { team } = useAppContext().state;
+  const [filterMember, setFilterMember] =
+    React.useState<Array<TeamMember>>(team);
   const [open, setOpen] = React.useState(false);
+
+  const handleFilter = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const {
+      target: { value },
+    } = event;
+    if (value.length === 0) {
+      setFilterMember([]);
+      return setOpen(false);
+    }
+    const newFilter: Array<TeamMember> = [];
+    team.forEach((t) => {
+      t.user.toLocaleLowerCase().includes(value.toLocaleLowerCase()) &&
+        newFilter.push(t);
+    });
+    setFilterMember(newFilter);
+
+    setOpen(true);
+  };
+
   return (
     <Stack gap={2}>
       <TextField
         label="Search Team Member"
         placeholder="Search By Team Name"
-        onChange={(e) => {
-          const {
-            target: { value },
-          } = e;
-          if (value.length === 0) {
-            setOpen(false);
-            console.log(value.length);
-          } else {
-            setOpen(true);
-            console.log(value.length);
-          }
-        }}
+        onChange={handleFilter}
       />
 
       <Stack
@@ -31,21 +47,12 @@ const TeamView = () => {
         gap={4}
         sx={{ height: open ? 200 : 0, overflowY: "auto", transition: "0.35s" }}
       >
-        {[1, 2, 3, 4].map((el, index) => (
-          <SoundCard
-            key={index}
-            category="Happy"
-            code="LB"
-            lang="AR"
-            language="Arabic"
-            name={`Female Voice ${index}`}
-            sex="Female"
-          />
+        {filterMember.map((member, index) => (
+          <TeamCard key={index} member={member} />
         ))}
       </Stack>
-      <Button variant="contained" fullWidth>
-        Add new Member
-      </Button>
+
+      <AddTeamForm />
     </Stack>
   );
 };
