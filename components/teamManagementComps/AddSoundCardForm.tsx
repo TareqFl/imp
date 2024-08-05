@@ -1,5 +1,5 @@
 import { AddTeamMember, SOUNDCARD, TeamMember, UserType } from "@/const";
-import { db } from "@/firebase";
+import { db, storage } from "@/firebase";
 import { Female } from "@mui/icons-material";
 import {
   Box,
@@ -11,45 +11,60 @@ import {
   Stack,
   TextField,
 } from "@mui/material";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { addDoc, collection } from "firebase/firestore";
+import { ref, uploadBytes } from "firebase/storage";
 import React from "react";
 
-const initialState: SOUNDCARD = {
+interface UPLOAD_SOUNDCARD extends SOUNDCARD {
+  file: File | null;
+}
+
+const initialState: UPLOAD_SOUNDCARD = {
   category: "",
   code: "",
   lang: "",
   language: "",
   name: "",
   sex: "Female",
+  file: null,
 };
+
 const AddSoundCardForm = () => {
+  const fileRef = React.useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = React.useState(false);
-  const [form, setForm] = React.useState<SOUNDCARD>(initialState);
-  const { category, code, lang, language, name, sex } = form;
+  const [form, setForm] = React.useState<UPLOAD_SOUNDCARD>(initialState);
+  const { category, code, lang, language, name, sex, file } = form;
 
   const handleSubmit = async () => {
     try {
-      if (
-        name === "" ||
-        language === "" ||
-        lang === "" ||
-        code === "" ||
-        category === ""
-      )
-        return alert("Empty Fields");
+      // if (
+      //   name === "" ||
+      //   language === "" ||
+      //   lang === "" ||
+      //   code === "" ||
+      //   category === ""
+      //   // || file === null
+      // )
+      //   console.log(form);
+      // return alert("Empty Fields");
 
       setIsLoading(true);
-      const docRef = doc(db, "soundCards", name);
-      const docSnap = await getDoc(docRef);
+      const docRef = collection(db, "soundCards");
 
-      if (!docSnap.exists()) {
-        await setDoc(docRef, form);
-        setIsLoading(false);
-        return setForm(initialState);
-      } else {
-        setIsLoading(false);
-        return alert("Email already used");
+      const doc = await addDoc(docRef, form);
+
+      const audio_storage_ref = ref(storage, `audio/${doc.id}`);
+      const file = fileRef.current?.files?.[0];
+      if (!file) {
+        alert("No file selected");
+        return;
       }
+
+      const snapshot = await uploadBytes(audio_storage_ref, file);
+      console.log(snapshot.metadata);
+      setIsLoading(false);
+      // return setForm(initialState);
+      fileRef.current.value = "";
     } catch (error) {
       setIsLoading(false);
       const err = error as Error;
@@ -60,6 +75,11 @@ const AddSoundCardForm = () => {
   return (
     <Stack flex={1} gap={1}>
       <TextField
+        label="Member Name"
+        value={name}
+        onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
+      />
+      <TextField
         label="Category"
         value={category}
         onChange={(e) =>
@@ -67,7 +87,7 @@ const AddSoundCardForm = () => {
         }
       />
       <TextField
-        label="Code"
+        label="Country Code LB-US-CA"
         value={code}
         onChange={(e) => setForm((prev) => ({ ...prev, code: e.target.value }))}
       />
@@ -75,15 +95,13 @@ const AddSoundCardForm = () => {
         label="Language"
         value={language}
         onChange={(e) =>
-          setForm((prev) => ({ ...prev, email: e.target.value }))
+          setForm((prev) => ({ ...prev, language: e.target.value }))
         }
       />
       <TextField
-        label="Lang"
+        label="Lang AR-EN-FR"
         value={lang}
-        onChange={(e) =>
-          setForm((prev) => ({ ...prev, email: e.target.value }))
-        }
+        onChange={(e) => setForm((prev) => ({ ...prev, lang: e.target.value }))}
       />
       <Stack flexDirection={"row"} alignItems={"center"} gap={2}>
         <Box>Team Type</Box>
@@ -107,11 +125,11 @@ const AddSoundCardForm = () => {
           />
         </FormGroup>
       </Stack>
-      <TextField type="file" />
+      <TextField type="file" inputRef={fileRef} />
       <Button
         variant="contained"
         fullWidth
-        // onClick={handleSubmit}
+        onClick={handleSubmit}
         disabled={isLoading}
       >
         {isLoading ? <CircularProgress /> : "Submit"}
