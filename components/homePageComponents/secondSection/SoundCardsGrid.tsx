@@ -1,13 +1,11 @@
 import { Stack } from "@mui/material";
 import React from "react";
 import SoundCard from "./SoundCard";
-import { SOUNDCARDS } from "@/const";
 
-const SoundCardsGrid = ({
-  soundsCardsArray,
-}: {
-  soundsCardsArray: SOUNDCARDS;
-}) => {
+import { useAppSelector } from "@/redux/hooks";
+
+const SoundCardsGrid = () => {
+  const { filteredSoundCards } = useAppSelector((state) => state.soundCards);
   return (
     <Stack
       flexDirection={"row"}
@@ -17,7 +15,7 @@ const SoundCardsGrid = ({
       gap={1}
       padding={2}
     >
-      {soundsCardsArray.map((e, i) => (
+      {filteredSoundCards.map((e, i) => (
         <SoundCard {...e} key={i} />
       ))}
     </Stack>

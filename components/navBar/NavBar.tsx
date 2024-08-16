@@ -1,3 +1,4 @@
+
 import * as React from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
@@ -6,12 +7,10 @@ import Typography from "@mui/material/Typography";
 import { GraphicEqRounded } from "@mui/icons-material";
 import { Button, Container, Stack } from "@mui/material";
 import NavButton from "./NavButton";
-// import UserAvatar from "../UserAvatar";
+import UserAvatar from "../UserAvatar";
 import Services from "../menuButtons/Services";
 import UseCases from "../menuButtons/UseCases";
-import dynamic from "next/dynamic";
 
-const UserAvatar = dynamic(() => import("../UserAvatar"), { ssr: false });
 export default function NavBar() {
   return (
     <Box sx={{ flexGrow: 1 }}>

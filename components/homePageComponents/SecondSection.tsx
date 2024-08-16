@@ -1,10 +1,9 @@
 
 import React from "react";
 
-import dynamic from "next/dynamic";
 
+import CustomTable from "./secondSection/CustomTable";
 
-const CustomTable = dynamic(()=>import('./secondSection/CustomTable'), {ssr:false})
 const SecondSection = () => <CustomTable />;
 
 export default SecondSection;

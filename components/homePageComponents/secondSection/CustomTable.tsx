@@ -6,24 +6,14 @@ import SoundCardsGrid from "./SoundCardsGrid";
 import CustomRadioButton from "./CustomRadioButton";
 import FilterButton from "@/components/menuButtons/FilterButton";
 import LanguageButton from "@/components/menuButtons/LanguageButton";
-import { ILang, TFilterSex, TVoiceCategories } from "@/const";
+import { IFilter, ILang, TFilterSex, TVoiceCategories } from "@/const";
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { filterSoundCards, resetFilter } from "@/redux/reducers";
 
 const CustomTable = () => {
-
   const dispatch = useAppDispatch();
-  const { filteredSoundCards, initialShuffle } = useAppSelector(
-    (state) => state.soundCards
-  );
-
-  interface IFilter {
-    filterSex: TFilterSex;
-    filterLanguage: ILang;
-    filterCategories: TVoiceCategories;
-    resetAllFilters: boolean;
-  }
+  const { initialShuffle } = useAppSelector((state) => state.soundCards);
 
   const initialState: IFilter = {
     filterSex: "All",
@@ -162,7 +152,7 @@ const CustomTable = () => {
 
         {/* Sound Cards Grid */}
         <Box sx={{ height: 400, overflowY: "auto", flex: 1 }}>
-          <SoundCardsGrid soundsCardsArray={filteredSoundCards} />
+          <SoundCardsGrid />
         </Box>
       </Paper>
     </Container>

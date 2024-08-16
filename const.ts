@@ -168,3 +168,11 @@ export interface AddTeamMember {
 }
 
 export type TeamType = "Admin" | "Team";
+
+
+export interface IFilter {
+  filterSex: TFilterSex;
+  filterLanguage: ILang;
+  filterCategories: TVoiceCategories;
+  resetAllFilters: boolean;
+}
