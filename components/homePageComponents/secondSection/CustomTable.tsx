@@ -12,6 +12,7 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { filterSoundCards, resetFilter } from "@/redux/reducers";
 
 const CustomTable = () => {
+
   const dispatch = useAppDispatch();
   const { filteredSoundCards, initialShuffle } = useAppSelector(
     (state) => state.soundCards

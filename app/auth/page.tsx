@@ -1,6 +1,10 @@
-import Authenticate from '@/pages/Authenticate'
-import React from 'react'
+import dynamic from "next/dynamic";
+import React from "react";
 
-const AuthPage = () => <Authenticate/>;
+const Authenticate = dynamic(() => import("@/pages/Authenticate"), {
+  ssr: false,
+});
 
-export default AuthPage
+const AuthPage = () => <Authenticate />;
+
+export default AuthPage;

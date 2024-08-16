@@ -1,7 +1,8 @@
 // IF SOMEONE SAID
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { ContextWrapper } from "@/contextApi";
+import ShawarmaWrap from "@/redux/ShawarmaWrap";
+
 import ControlPanelDrawer from "@/components/adminDrawer/ControlPanelDrawer";
 const inter = Inter({ subsets: ["latin"] });
 
@@ -16,12 +17,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ContextWrapper>
-      <html lang="en">
-        <body className={inter.className}>
+    <html lang="en">
+      <body className={inter.className}>
+        <ShawarmaWrap>
           <ControlPanelDrawer>{children}</ControlPanelDrawer>
-        </body>
-      </html>
-    </ContextWrapper>
+        </ShawarmaWrap>
+      </body>
+    </html>
   );
 }

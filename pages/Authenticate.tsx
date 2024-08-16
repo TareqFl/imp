@@ -1,9 +1,11 @@
-import AuthForm from "@/components/authForm/AuthForm";
 import { logoColor } from "@/theme";
 import { GraphicEqRounded } from "@mui/icons-material";
 import { Box, Paper, Stack, Typography, Link } from "@mui/material";
+import dynamic from "next/dynamic";
 import React from "react";
-
+const AuthForm = dynamic(() => import("@/components/authForm/AuthForm"), {
+  ssr: false,
+});
 const Logo = () => (
   <Stack
     flexDirection={"row"}

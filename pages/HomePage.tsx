@@ -1,10 +1,27 @@
 import Spacer from "@/components/Spacer";
-import FirstSection from "@/components/homePageComponents/FirstSection";
-import SecondSection from "@/components/homePageComponents/SecondSection";
-import ThirdSection from "@/components/homePageComponents/ThirdSection";
-import NavBar from "@/components/navBar/NavBar";
+// import FirstSection from "@/components/homePageComponents/FirstSection";
+// import SecondSection from "@/components/homePageComponents/SecondSection";
+// import ThirdSection from "@/components/homePageComponents/ThirdSection";
+// import NavBar from "@/components/navBar/NavBar";
 import { Container } from "@mui/material";
+import dynamic from "next/dynamic";
 import React from "react";
+
+const FirstSection = dynamic(
+  () => import("@/components/homePageComponents/FirstSection"),
+  { ssr: false }
+);
+const SecondSection = dynamic(
+  () => import("@/components/homePageComponents/SecondSection"),
+  { ssr: false }
+);
+const ThirdSection = dynamic(
+  () => import("@/components/homePageComponents/ThirdSection"),
+  { ssr: false }
+);
+const NavBar = dynamic(() => import("@/components/navBar/NavBar"), {
+  ssr: false,
+});
 
 const HomePage = () => {
   return (
