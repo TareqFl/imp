@@ -4,14 +4,15 @@ import React from "react";
 import TextSection from "./TextSection";
 import TextInfoSection from "./TextInfoSection";
 import { db } from "@/firebase";
-import { useAppContext } from "@/contextApi";
+
 import { addDoc, collection, Timestamp } from "firebase/firestore";
 import { TRequestedText } from "@/const";
+import { useAppSelector } from "@/redux/hooks";
+import { User } from "firebase/auth";
 
 const CustomContainer = () => {
-  const {
-    state: { requestedText, user },
-  } = useAppContext();
+  const requestedText = useAppSelector((state) => state.requestedText);
+  const user = useAppSelector((state) => state.user);
   const { theme, text } = requestedText;
 
   const [isPending, setIsPending] = React.useState<boolean>(false);
@@ -27,15 +28,18 @@ const CustomContainer = () => {
       const req_Doc: TRequestedText = {
         team: "Marwa",
         theme: theme ? theme : "",
-        client: user.email!,
-        date: Timestamp.now(),
+        client: (JSON.parse(user) as User).email!,
+        date: JSON.stringify(Timestamp.now()),
         category: "Happy",
         language: "Arabic",
         note: "blablabal",
         progress: "Pending",
         text: "asdasda",
       };
-      await addDoc(requestsCollectionRef, { ...req_Doc });
+      await addDoc(requestsCollectionRef, {
+        ...req_Doc,
+        date: JSON.parse(req_Doc.date),
+      });
     } catch (error) {
       const err = error as Error;
       alert(err.message);

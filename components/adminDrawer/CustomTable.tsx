@@ -16,7 +16,8 @@ import {
 } from "@mui/material";
 import CustomModal from "../CustomModal";
 import {  Timestamp } from "firebase/firestore";
-import { useAppContext } from "@/contextApi";
+import { useAppSelector } from "@/redux/hooks";
+
 
 interface Column {
   id: keyof Data | "action";
@@ -40,9 +41,8 @@ const columns: readonly Column[] = [
 ];
 
 export default function PanelTable() {
-  const {
-    state: { clientsRequests },
-  } = useAppContext();
+const clientsRequests = useAppSelector(state=>state.clientsRequests)
+
   // const [rows, setRows] = React.useState<Array<Data>>([]);
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);

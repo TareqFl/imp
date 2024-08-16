@@ -1,30 +1,29 @@
 "use client";
 
-import { useAppContext } from "@/contextApi";
+
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { setRequestedText } from "@/redux/reducers";
 import { TextareaAutosize } from "@mui/material";
 import React from "react";
 
 const TextSection = () => {
-  const {
-    state: { requestedText },
-    setRequestedText,
-  } = useAppContext();
-  const { text, theme } = requestedText;
-  const [value, setValue] = React.useState("");
-
-  React.useEffect(() => {
-    setValue(text);
-  }, [text]);
+  const dispatch = useAppDispatch();
+  const requestedText = useAppSelector((state) => state.requestedText);
+  const { text } = requestedText;
 
   return (
     <TextareaAutosize
       style={{ flex: 1, height: 200 }}
-      // value={value}
-      // onChange={(event) => setValue((prev) => (prev = event.target.value))}
+      value={text}
+      onChange={(event) => {
+        const {
+          currentTarget: { value },
+        } = event;
+        dispatch(setRequestedText({ ...requestedText, text: value }));
+      }}
       maxRows={10}
       placeholder="Insert Text"
-      onBlur={() => setRequestedText({ ...requestedText, theme, text: value })}
-      name=""
+
     />
   );
 };

@@ -1,7 +1,7 @@
 // IF SOMEONE SAID
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { ContextWrapper } from "@/contextApi";
+import ShawarmaWrap from "@/redux/ShawarmaWrap";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -15,10 +15,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ContextWrapper>
-      <html lang="en">
-        <body className={inter.className}>{children}</body>
-      </html>
-    </ContextWrapper>
+    <html lang="en">
+      <body className={inter.className}>
+        <ShawarmaWrap>{children}</ShawarmaWrap>
+      </body>
+    </html>
   );
 }

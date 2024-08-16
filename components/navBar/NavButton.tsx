@@ -2,17 +2,12 @@
 import { Button } from "@mui/material";
 import React from "react";
 import { useRouter } from "next/navigation";
-import { useAppContext } from "@/contextApi";
+import { useAppSelector } from "@/redux/hooks";
 
 const NavButton = ({ path, text }: { path: string; text: string }) => {
-  const {
-    state: { user },
-  } = useAppContext();
+  const user = useAppSelector((state) => state.user);
   const router = useRouter();
 
-
-
-  
   if (user !== null) {
     return <></>;
   }

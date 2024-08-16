@@ -1,0 +1,134 @@
+import {
+  Data,
+  SOUNDCARDS,
+  TeamMember,
+  TRequestedText,
+  TTEAM_VIEWER,
+} from "@/const";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { User } from "firebase/auth";
+import { Timestamp } from "firebase/firestore";
+
+const soundCardsSlice = createSlice({
+  name: "SoundCards",
+  initialState: {
+    initialShuffle: [] as SOUNDCARDS,
+    filteredSoundCards: [] as SOUNDCARDS,
+  },
+  reducers: {
+    GenSoundCards: (state, action: PayloadAction<SOUNDCARDS>) => {
+      const initialShuffle = action.payload;
+      state = { ...state, initialShuffle };
+      return state;
+    },
+
+    filterSoundCards: (state, action: PayloadAction<SOUNDCARDS>) => {
+      const filteredSoundCards = action.payload;
+      state = { ...state, filteredSoundCards };
+      return state;
+    },
+    resetFilter: (state) => {
+      const { initialShuffle } = state;
+      state = { ...state, filteredSoundCards: initialShuffle };
+      return state;
+    },
+  },
+});
+export const { GenSoundCards, filterSoundCards, resetFilter } =
+  soundCardsSlice.actions;
+export const soundCards = soundCardsSlice.reducer;
+
+const teamSlice = createSlice({
+  name: "Team",
+  initialState: [] as Array<TeamMember>,
+  reducers: {
+    setTeam: (state, action: PayloadAction<Array<TeamMember>>) => {
+      state = action.payload;
+      return state;
+    },
+  },
+});
+export const { setTeam } = teamSlice.actions;
+export const team = teamSlice.reducer;
+
+const clientsRequestsSlice = createSlice({
+  name: "ClientsRequests",
+  initialState: [] as Array<Data>,
+  reducers: {
+    setClientsRequests: (state, action: PayloadAction<Array<Data>>) => {
+      state = action.payload;
+      return state;
+    },
+  },
+});
+
+export const { setClientsRequests } = clientsRequestsSlice.actions;
+export const clientsRequests = clientsRequestsSlice.reducer;
+
+const requestedTextSlice = createSlice({
+  name: "RequestedText",
+  initialState: {
+    text: "",
+    team: "",
+    theme: "",
+    category: "Happy",
+    client: "",
+    language: "",
+    note: "",
+    progress: "Pending",
+    // date: Timestamp.now(),
+    date: "",
+  } as TRequestedText,
+  reducers: {
+    setRequestedText: (state, action: PayloadAction<TRequestedText>) => {
+      state = action.payload;
+      return state;
+    },
+  },
+});
+export const { setRequestedText } = requestedTextSlice.actions;
+export const requestedText = requestedTextSlice.reducer;
+
+const userSlice = createSlice({
+  name: "User",
+  initialState: null as null | string,
+  reducers: {
+    signInUser: (state, action: PayloadAction<string>) => {
+      state = JSON.stringify(action.payload) as string;
+      return state;
+    },
+    signOutUser: (state) => {
+      state = null;
+      return state;
+    },
+  },
+});
+export const { signInUser, signOutUser } = userSlice.actions;
+export const user = userSlice.reducer;
+
+const modeSlice = createSlice({
+  name: "Mode",
+  initialState: false,
+  reducers: {
+    changeTheme: (state) => {
+      state = !state;
+      return state;
+    },
+  },
+});
+export const { changeTheme } = modeSlice.actions;
+export const mode = modeSlice.reducer;
+
+const teamViewerSlice = createSlice({
+  name: "teamViewer",
+  initialState: "team" as TTEAM_VIEWER,
+  reducers: {
+    setTeamViewer: (state, action: PayloadAction<TTEAM_VIEWER>) => {
+      state = action.payload;
+      return state;
+    },
+  },
+});
+
+export const { setTeamViewer } = teamViewerSlice.actions;
+export const teamViewer = teamViewerSlice.reducer;

@@ -1,15 +1,14 @@
 "use client";
 import React from "react";
 import TeamButtons from "./TeamButtons";
-import { useAppContext } from "@/contextApi";
+
 import SoundCardView from "./SoundCardView";
 import TeamView from "./TeamView";
 import { Stack } from "@mui/material";
+import { useAppSelector } from "@/redux/hooks";
 
 const TeamManagement = () => {
-  const {
-    state: { teamViewer },
-  } = useAppContext();
+  const teamViewer = useAppSelector((state) => state.teamViewer);
 
   if (teamViewer === "soundCard") {
     return (
@@ -22,7 +21,7 @@ const TeamManagement = () => {
     return (
       <Stack gap={2}>
         <TeamButtons />
-       <TeamView/>
+        <TeamView />
       </Stack>
     );
   }

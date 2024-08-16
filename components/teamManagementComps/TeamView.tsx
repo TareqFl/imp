@@ -1,12 +1,13 @@
 import { Stack, TextField } from "@mui/material";
 import React from "react";
 import AddTeamForm from "./AddTeamForm";
-import { useAppContext } from "@/contextApi";
+
 import TeamCard from "./TeamCard";
 import { TeamMember } from "@/const";
+import { useAppSelector } from "@/redux/hooks";
 
 const TeamView = () => {
-  const { team } = useAppContext().state;
+  const team = useAppSelector((state) => state.team);
   const [filterMember, setFilterMember] =
     React.useState<Array<TeamMember>>(team);
   const [open, setOpen] = React.useState(false);

@@ -7,14 +7,15 @@ import CustomRadioButton from "./CustomRadioButton";
 import FilterButton from "@/components/menuButtons/FilterButton";
 import LanguageButton from "@/components/menuButtons/LanguageButton";
 import { ILang, TFilterSex, TVoiceCategories } from "@/const";
-import { useAppContext } from "@/contextApi";
+
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { filterSoundCards, resetFilter } from "@/redux/reducers";
 
 const CustomTable = () => {
-  const {
-    filterSoundCards,
-    resetFilter,
-    state: { filteredSoundCards, initialShuffle },
-  } = useAppContext();
+  const dispatch = useAppDispatch();
+  const { filteredSoundCards, initialShuffle } = useAppSelector(
+    (state) => state.soundCards
+  );
 
   interface IFilter {
     filterSex: TFilterSex;
@@ -39,7 +40,7 @@ const CustomTable = () => {
   } = filtering;
 
   const handleResetFilter = () => {
-    resetFilter();
+    dispatch(resetFilter());
     setFiltering({
       filterSex: "All",
       filterLanguage: { lang: "All", code: "All Languages" },
@@ -58,7 +59,7 @@ const CustomTable = () => {
 
   useEffect(() => {
     if (filterSex === "All" && lang === "All" && filterCategories === "All") {
-      return resetFilter();
+      dispatch(resetFilter());
     } else {
       const newCardsFilter = initialShuffle.filter((card) => {
         if (
@@ -93,76 +94,76 @@ const CustomTable = () => {
           );
         }
       });
-      filterSoundCards(newCardsFilter);
+      dispatch(filterSoundCards(newCardsFilter));
     }
   }, [filtering, initialShuffle, filterSex, lang, filterCategories]);
 
   return (
-    <Container maxWidth={'md'}>
-    <Paper
-      variant="outlined"
-      sx={{
-        padding: 2,
-        border: "1px solid rgba(0,0,0,0.1)",
-        borderRadius: 4,
-        backgroundColor: "rgb(249,249,249)",
-      }}
-    >
-      <Stack
-        flexDirection={"row"}
-        alignItems={"center"}
-        justifyContent={"space-between"}
-        gap={1}
+    <Container maxWidth={"md"}>
+      <Paper
+        variant="outlined"
+        sx={{
+          padding: 2,
+          border: "1px solid rgba(0,0,0,0.1)",
+          borderRadius: 4,
+          backgroundColor: "rgb(249,249,249)",
+        }}
       >
         <Stack
           flexDirection={"row"}
           alignItems={"center"}
-          justifyContent={"center"}
+          justifyContent={"space-between"}
+          gap={1}
         >
-          <CustomRadioButton
-            name="All"
-            text="All"
-            onClick={handleSexFilter}
-            selectedValue={filterSex}
+          <Stack
+            flexDirection={"row"}
+            alignItems={"center"}
+            justifyContent={"center"}
+          >
+            <CustomRadioButton
+              name="All"
+              text="All"
+              onClick={handleSexFilter}
+              selectedValue={filterSex}
+            />
+            <CustomRadioButton
+              name="Male"
+              text="Male"
+              onClick={handleSexFilter}
+              selectedValue={filterSex}
+            />
+            <CustomRadioButton
+              name="Female"
+              text="Female"
+              onClick={handleSexFilter}
+              selectedValue={filterSex}
+            />
+            <LanguageButton
+              filterLanguage={{ lang, code }}
+              languagePicker={(filterLanguage: ILang) =>
+                setFiltering((prev) => ({ ...prev, filterLanguage }))
+              }
+            />
+          </Stack>
+          <FilterButton
+            onFiltering={handleCategoriesFilter}
+            resetAllFilters={resetAllFilters}
           />
-          <CustomRadioButton
-            name="Male"
-            text="Male"
-            onClick={handleSexFilter}
-            selectedValue={filterSex}
-          />
-          <CustomRadioButton
-            name="Female"
-            text="Female"
-            onClick={handleSexFilter}
-            selectedValue={filterSex}
-          />
-          <LanguageButton
-            filterLanguage={{ lang, code }}
-            languagePicker={(filterLanguage: ILang) =>
-              setFiltering((prev) => ({ ...prev, filterLanguage }))
-            }
-          />
+          <Button
+            variant="outlined"
+            startIcon={<RestartAlt />}
+            onClick={handleResetFilter}
+          >
+            Reset Filter
+          </Button>
         </Stack>
-        <FilterButton
-          onFiltering={handleCategoriesFilter}
-          resetAllFilters={resetAllFilters}
-        />
-        <Button
-          variant="outlined"
-          startIcon={<RestartAlt />}
-          onClick={handleResetFilter}
-        >
-          Reset Filter
-        </Button>
-      </Stack>
-      {/* End of Filtering Buttons */}
+        {/* End of Filtering Buttons */}
 
-      {/* Sound Cards Grid */}
-      <Box sx={{ height: 400, overflowY: "auto", flex: 1 }}>
-        <SoundCardsGrid soundsCardsArray={filteredSoundCards} />
-      </Box>
-    </Paper>
+        {/* Sound Cards Grid */}
+        <Box sx={{ height: 400, overflowY: "auto", flex: 1 }}>
+          <SoundCardsGrid soundsCardsArray={filteredSoundCards} />
+        </Box>
+      </Paper>
     </Container>
   );
 };

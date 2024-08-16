@@ -1,4 +1,3 @@
-import { User } from "firebase/auth";
 import { Timestamp } from "firebase/firestore";
 
 export type TFilterSex = "All" | "Male" | "Female";
@@ -125,23 +124,13 @@ export interface Data {
 export type ThemeMode = boolean;
 export type TTEAM_VIEWER = "team" | "soundCard";
 
-export type AppState = {
-  mode: ThemeMode;
-  initialShuffle: SOUNDCARDS;
-  filteredSoundCards: SOUNDCARDS;
-  teamViewer: TTEAM_VIEWER;
-  user: User | null;
-  requestedText: TRequestedText;
-  clientsRequests: Array<Data>;
-  team: Array<TeamMember>;
-};
-
 export type TRequestedText = {
   text: string;
   team: string;
   theme: string;
   progress: PROGRESS;
-  date: Timestamp;
+  // date: Timestamp;
+  date: string;
   note: string;
   category: VOICECATEGORY;
   language: string;

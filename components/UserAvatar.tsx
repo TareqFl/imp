@@ -1,5 +1,7 @@
 "use client";
-import { useAppContext } from "@/contextApi";
+
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { signOutUser } from "@/redux/reducers";
 import {
   Avatar,
   Box,
@@ -9,13 +11,12 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
+import { User } from "firebase/auth";
 import React from "react";
 
 const UserAvatar = () => {
-  const {
-    state: { user },
-    signOutUser,
-  } = useAppContext();
+  const dispatch = useAppDispatch();
+  const userString = useAppSelector((state) => state.user);
 
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(
     null
@@ -29,10 +30,11 @@ const UserAvatar = () => {
     setAnchorElUser(null);
   };
   const settings = ["Logout"];
-  if (user === null) {
+  if (userString === null) {
     return <></>;
   }
 
+  const user = JSON.parse(userString ? userString : "") as User;
   return (
     <Box sx={{ flexGrow: 0 }}>
       <Tooltip title="Open settings">
@@ -64,7 +66,7 @@ const UserAvatar = () => {
           <MenuItem
             key={setting}
             onClick={handleCloseUserMenu}
-            onClickCapture={() => signOutUser()}
+            onClickCapture={() => dispatch(signOutUser())}
           >
             <Typography textAlign="center">{setting}</Typography>
           </MenuItem>
