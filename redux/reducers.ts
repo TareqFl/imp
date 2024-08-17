@@ -1,13 +1,13 @@
 import {
   Data,
+  SNackBar,
   SOUNDCARDS,
   TeamMember,
   TRequestedText,
   TTEAM_VIEWER,
 } from "@/const";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { User } from "firebase/auth";
-import { Timestamp } from "firebase/firestore";
+import { Bounce, toast, ToastOptions } from "react-toastify";
 
 const soundCardsSlice = createSlice({
   name: "SoundCards",
@@ -132,3 +132,23 @@ const teamViewerSlice = createSlice({
 
 export const { setTeamViewer } = teamViewerSlice.actions;
 export const teamViewer = teamViewerSlice.reducer;
+
+const snackBarSlice = createSlice({
+  name: "SnackBar",
+  initialState: {
+    message: "",
+  } as SNackBar,
+  reducers: {
+    setSnackBar: (state, action: PayloadAction<SNackBar>) => {
+      const { payload } = action;
+      const { message, ...rest } = payload;
+      state = payload;
+
+      toast(message, rest);
+
+      return state;
+    },
+  },
+});
+export const { setSnackBar } = snackBarSlice.actions;
+export const snackBarReducer = snackBarSlice.reducer;

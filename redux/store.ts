@@ -4,6 +4,7 @@ import {
   clientsRequests,
   mode,
   requestedText,
+  snackBarReducer,
   soundCards,
   team,
   teamViewer,
@@ -14,6 +15,7 @@ export const store = configureStore({
   reducer: {
     soundCards,
     requestedText,
+    snackBarReducer,
     team,
     clientsRequests,
     user,

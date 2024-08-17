@@ -17,7 +17,7 @@ import { auth, db } from "@/firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { AddUserType, UserProvider } from "@/const";
 import { useAppDispatch } from "@/redux/hooks";
-import { signInUser } from "@/redux/reducers";
+import { setSnackBar, signInUser } from "@/redux/reducers";
 
 const RepeatedButton = ({
   icon,
@@ -52,7 +52,7 @@ const AuthForm = () => {
     email: "",
     password: "",
   });
-  const { email } = form;
+  const { email, password, user } = form;
 
   const router = useRouter();
 
@@ -86,11 +86,22 @@ const AuthForm = () => {
         };
         await setDoc(docRef, userEntry);
       }
-      if (docSnap.exists()) {
-        alert(docSnap.get("user"));
-      }
 
       router.replace("/");
+      dispatch(
+        setSnackBar({
+          message: `Welcome\n ${displayName}`,
+          position: "bottom-left",
+          hideProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
+          draggable: true,
+          theme: "colored",
+          type: "info",
+          delay: 1000,
+          autoClose: 2000,
+        })
+      );
     } catch (err) {
       const error = err as any;
       // Handle Errors here.
@@ -101,6 +112,27 @@ const AuthForm = () => {
       // The AuthCredential type that was used.
       const credential = GoogleAuthProvider.credentialFromError(error);
     }
+  };
+
+  const handleEmailAndPassword = async () => {
+    try {
+      dispatch(signInUser(JSON.stringify({ displayName: email, email })));
+      router.push("/client");
+      dispatch(
+        setSnackBar({
+          message: `Welcome \n ${email}`,
+          position: "bottom-left",
+          hideProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
+          draggable: true,
+          theme: "colored",
+          type: "info",
+          delay: 1000,
+          autoClose: 1000,
+        })
+      );
+    } catch (error) {}
   };
 
   return (
@@ -124,21 +156,22 @@ const AuthForm = () => {
       </Divider>
       <Stack gap={1}>
         <TextField
-          name="username"
-          value={email}
-          onChange={(e) =>
-            setForm((prev) => ({ ...prev, user: e.target.value }))
-          }
-          label={"Username"}
-          fullWidth
-        />
-        <TextField
           name="email"
           value={email}
           onChange={(e) =>
             setForm((prev) => ({ ...prev, email: e.target.value }))
           }
           label={"Email"}
+          fullWidth
+        />
+        <TextField
+          name="password"
+          value={password}
+          // type="password"
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, password: e.target.value }))
+          }
+          label={"Password"}
           fullWidth
         />
         <Stack
@@ -151,7 +184,7 @@ const AuthForm = () => {
             Remember Me
           </Typography>
         </Stack>
-        <Button variant="contained" onClick={() => router.push("/client")}>
+        <Button variant="contained" onClick={handleEmailAndPassword}>
           Continue
         </Button>
       </Stack>

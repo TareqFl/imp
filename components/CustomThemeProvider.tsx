@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import React from "react";
 
 import {
-
   Data,
   generateDummyCards,
   shuffleArray,
@@ -18,6 +17,7 @@ import { collection, onSnapshot, Timestamp } from "firebase/firestore";
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { GenSoundCards, setClientsRequests, setTeam } from "@/redux/reducers";
+import CustomSnackBar from "./snackBars/CustomSnackBar";
 export default function ThemeModeProvider({
   children,
 }: {
@@ -32,7 +32,6 @@ export default function ThemeModeProvider({
       mode: pathname === "/" ? "light" : mode ? "dark" : "light",
     },
   });
-
 
   async function genDummyCards() {
     const genNewCards = await generateDummyCards();
@@ -84,6 +83,7 @@ export default function ThemeModeProvider({
   return (
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />
+      <CustomSnackBar />
       {children}
     </ThemeProvider>
   );

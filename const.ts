@@ -1,4 +1,5 @@
 import { Timestamp } from "firebase/firestore";
+import {  ToastOptions } from "react-toastify";
 
 export type TFilterSex = "All" | "Male" | "Female";
 export type Tsex = "Female" | "Male";
@@ -169,10 +170,13 @@ export interface AddTeamMember {
 
 export type TeamType = "Admin" | "Team";
 
-
 export interface IFilter {
   filterSex: TFilterSex;
   filterLanguage: ILang;
   filterCategories: TVoiceCategories;
   resetAllFilters: boolean;
+}
+
+export interface SNackBar extends ToastOptions {
+  message: string;
 }

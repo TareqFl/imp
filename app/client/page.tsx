@@ -1,4 +1,4 @@
-import ClientBase from '@/components/clientComponents/ClientBase'
-const ClientPage = () => ClientBase();
+import ClientBase from "@/components/clientComponents/ClientBase";
+const ClientPage = () => <ClientBase />;
 
-export default ClientPage
+export default ClientPage;
