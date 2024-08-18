@@ -75,7 +75,6 @@ const AuthForm = () => {
       // IdP data available using getAdditionalUserInfo(result)
       // ...
 
-      dispatch(signInUser(JSON.stringify(user)));
       const { displayName, email } = user;
       const docRef = doc(db, "client", user.email!);
       const docSnap = await getDoc(docRef);

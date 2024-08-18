@@ -1,9 +1,8 @@
 "use client";
 
-
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setRequestedText } from "@/redux/reducers";
-import { TextareaAutosize } from "@mui/material";
+import { TextareaAutosize, TextField } from "@mui/material";
 import React from "react";
 
 const TextSection = () => {
@@ -12,8 +11,8 @@ const TextSection = () => {
   const { text } = requestedText;
 
   return (
-    <TextareaAutosize
-      style={{ flex: 1, height: 200 }}
+    <TextField
+      style={{ flex: 1 }}
       value={text}
       onChange={(event) => {
         const {
@@ -21,9 +20,10 @@ const TextSection = () => {
         } = event;
         dispatch(setRequestedText({ ...requestedText, text: value }));
       }}
-      maxRows={10}
+      rows={12}
+      maxRows={100}
       placeholder="Insert Text"
-
+      multiline
     />
   );
 };

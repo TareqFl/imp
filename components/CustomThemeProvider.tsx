@@ -6,8 +6,10 @@ import React from "react";
 import { generateDummyCards, shuffleArray } from "@/const";
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { GenSoundCards } from "@/redux/reducers";
+import { GenSoundCards, signInUser, signOutUser } from "@/redux/reducers";
 import CustomSnackBar from "./snackBars/CustomSnackBar";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "@/firebase";
 export default function ThemeModeProvider({
   children,
 }: {
@@ -32,6 +34,10 @@ export default function ThemeModeProvider({
   useEffect(() => {
     (async () => {
       await genDummyCards();
+      onAuthStateChanged(auth, (user) => {
+        if (user) return dispatch(signInUser(JSON.stringify(user)));
+        dispatch(signOutUser());
+      });
     })();
   }, []);
 

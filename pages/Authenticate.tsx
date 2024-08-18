@@ -1,3 +1,4 @@
+import Logo from "@/components/Logo";
 import { logoColor } from "@/theme";
 import { GraphicEqRounded } from "@mui/icons-material";
 import { Box, Paper, Stack, Typography, Link } from "@mui/material";
@@ -6,23 +7,7 @@ import React from "react";
 const AuthForm = dynamic(() => import("@/components/authForm/AuthForm"), {
   ssr: false,
 });
-const Logo = () => (
-  <Stack
-    flexDirection={"row"}
-    alignItems={"center"}
-    justifyContent={"center"}
-    gap={1}
-  >
-    <GraphicEqRounded fontSize="large" sx={{ fill: logoColor, fontSize: 40 }} />
-    <Typography
-      variant="h4"
-      component="div"
-      sx={{ color: logoColor, fontWeight: "bold" }}
-    >
-      I.M.P Studio
-    </Typography>
-  </Stack>
-);
+
 
 const Authenticate = () => {
   return (

@@ -4,20 +4,34 @@ import {
   FormGroup,
   FormLabel,
   Stack,
+  TextField,
 } from "@mui/material";
 import React from "react";
-import SoundCard from "../secondSection/SoundCard";
-import TextForm from "./TextForm";
+
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setRequestedText } from "@/redux/reducers";
+import LanguagePicker from "./LanguagePicker";
 
 const TextInfoSection = () => {
   const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedText);
-  const { human } = requestedText;
+  const { human, theme, note } = requestedText;
   return (
     <Stack flexDirection={"column"} width={400} height={"100%"} gap={2}>
-      <TextForm />
+      <TextField
+        required
+        placeholder="For a wedding, graduation, celebration, advertise...."
+        label="Event Type"
+        fullWidth
+        value={theme}
+        onChange={(e) => {
+          const {
+            currentTarget: { value },
+          } = e;
+
+          dispatch(setRequestedText({ ...requestedText, theme: value }));
+        }}
+      />
       <FormGroup>
         <FormLabel component="legend">Assign voice type:</FormLabel>
         <Stack flexDirection={"row"} alignItems={"center"}>
@@ -51,6 +65,22 @@ const TextInfoSection = () => {
           />
         </Stack>
       </FormGroup>
+      <TextField
+        placeholder="Add special requests Note"
+        label="Special Note (optional)"
+        fullWidth
+        value={note}
+        onChange={(e) => {
+          const {
+            currentTarget: { value },
+          } = e;
+
+          dispatch(setRequestedText({ ...requestedText, note: value }));
+        }}
+        multiline
+        maxRows={5}
+      />
+      <LanguagePicker />
     </Stack>
   );
 };

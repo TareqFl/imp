@@ -15,21 +15,13 @@ const CustomContainer = () => {
   const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedText);
   const user = useAppSelector((state) => state.user);
-  const { theme, text, human } = requestedText;
+  const { theme, text, human, language, note } = requestedText;
 
   const [isPending, setIsPending] = React.useState<boolean>(false);
 
   const handleRequest = async () => {
     if (user === null)
       return toast("Please sign in to make a request", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-        autoClose: 1500,
-        hideProgressBar: true,
-      });
-    if (human === null)
-      return toast("Please choose voice type to make a request", {
         position: "bottom-left",
         theme: "colored",
         type: "error",
@@ -52,6 +44,23 @@ const CustomContainer = () => {
         autoClose: 1500,
         hideProgressBar: true,
       });
+
+    if (human === null)
+      return toast("Please choose voice type to make a request", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+        autoClose: 1500,
+        hideProgressBar: true,
+      });
+    if (!language)
+      return toast("Please pick a language before you submit", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+        autoClose: 1500,
+        hideProgressBar: true,
+      });
     // if (team === undefined) return alert("PLease Pick A Sound Card");
     setIsPending(true);
 
@@ -64,6 +73,7 @@ const CustomContainer = () => {
         ...requestedText,
         client: email!,
         date: Timestamp.now(),
+        assignedTo: "Not Assigned",
       });
       toast("Request Sent Sccussfully", {
         position: "bottom-left",

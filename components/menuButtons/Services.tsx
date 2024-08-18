@@ -141,6 +141,7 @@ export default function FilterButton() {
         variant="contained"
         disableElevation
         onClick={handleClick}
+        onMouseOver={handleClick}
         endIcon={<KeyboardArrowDownIcon />}
         fullWidth
       >
@@ -154,6 +155,7 @@ export default function FilterButton() {
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
+        sx={{ marginTop: 2 }}
       >
         <Stack flexDirection={"row"} width={"100%"} gap={1}>
           <Box

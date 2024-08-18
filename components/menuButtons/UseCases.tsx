@@ -2,7 +2,14 @@
 import * as React from "react";
 import { styled, alpha } from "@mui/material/styles";
 import Menu, { MenuProps } from "@mui/material/Menu";
-import { MenuItem, Divider, Button, Stack, Box, Typography } from "@mui/material";
+import {
+  MenuItem,
+  Divider,
+  Button,
+  Stack,
+  Box,
+  Typography,
+} from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import {
   Archive,
@@ -82,9 +89,7 @@ const RepeatedMenu = ({
         {<Icon />}
         {title}
       </Stack>
-     <Typography variant="caption">
-     {subtitle}
-     </Typography>
+      <Typography variant="caption">{subtitle}</Typography>
     </MenuItem>
   );
 };
@@ -109,6 +114,7 @@ export default function UseCases() {
         variant="contained"
         disableElevation
         onClick={handleClick}
+        onMouseOver={handleClick}
         endIcon={<KeyboardArrowDownIcon />}
         fullWidth
       >
@@ -122,6 +128,7 @@ export default function UseCases() {
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
+        sx={{ marginTop: 2 }}
       >
         <Stack flexDirection={"row"} width={"100%"}>
           <Box
@@ -132,6 +139,7 @@ export default function UseCases() {
           >
             Picture
           </Box>
+          {/* <Divider orientation="vertical" variant="middle" flexItem /> */}
           <Stack
             flexDirection={"row"}
             alignItems={"center"}

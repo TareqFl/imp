@@ -112,14 +112,18 @@ export type VOICECATEGORY =
 
 export type PROGRESS = "Done" | "Pending" | "In Progress" | "Denied";
 export interface Data {
-  client: string;
-  language: string;
   text: string;
-  category: VOICECATEGORY;
-  team: string;
+  human: THuman;
+  theme: string;
   progress: PROGRESS;
+  date: string;
   note: string;
-  date: Timestamp;
+  language: string;
+  client: string;
+}
+export interface RecieveRequestedText extends Data {
+  id: string;
+  assignedTo: string;
 }
 
 export type ThemeMode = boolean;
@@ -132,8 +136,7 @@ export type TRequestedText = {
   progress: PROGRESS;
   date: string;
   note: string;
-  category: VOICECATEGORY | null;
-  language: string;
+  language: string | null;
   client: string;
 };
 

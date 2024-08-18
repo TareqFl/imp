@@ -1,5 +1,5 @@
 "use client";
-import { Data, TeamMember } from "@/const";
+import { Data, RecieveRequestedText, TeamMember } from "@/const";
 import { db } from "@/firebase";
 import { useAppDispatch } from "@/redux/hooks";
 import { setClientsRequests, setTeam } from "@/redux/reducers";
@@ -12,21 +12,21 @@ const AdminWrapper = ({ children }: { children: React.ReactNode }) => {
     (async () => {
       // Collection SnapShot
       onSnapshot(collection(db, "requests"), (docs) => {
-        let newDocs = [] as Array<Data>;
+        let newDocs = [] as Array<RecieveRequestedText>;
         docs.forEach((doc) => {
-          const newDock = doc.data() as Data;
+          const newDock = doc.data() as RecieveRequestedText;
+          const docDate = newDock.date as unknown as Timestamp;
           newDocs.push({
+            id: doc.id,
             client: newDock.client,
-            category: newDock.category,
             language: newDock.language,
             note: newDock.note,
             progress: newDock.progress,
-            team: newDock.team,
+            human: newDock.human,
+            theme: newDock.theme,
             text: newDock.text,
-            date:
-              newDock.date instanceof Timestamp
-                ? newDock.date
-                : Timestamp.fromDate(new Date(newDock.date)),
+            date: new Date(docDate.seconds * 1000).toLocaleDateString(),
+            assignedTo: newDock.assignedTo,
           });
         });
         dispatch(setClientsRequests(newDocs));
