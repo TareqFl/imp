@@ -6,40 +6,73 @@ import TextInfoSection from "./TextInfoSection";
 import { db } from "@/firebase";
 
 import { addDoc, collection, Timestamp } from "firebase/firestore";
-import { TRequestedText } from "@/const";
-import { useAppSelector } from "@/redux/hooks";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { User } from "firebase/auth";
+import { toast } from "react-toastify";
+import { resetRequestedText } from "@/redux/reducers";
 
 const CustomContainer = () => {
+  const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedText);
   const user = useAppSelector((state) => state.user);
-  const { theme, text } = requestedText;
+  const { theme, text, human } = requestedText;
 
   const [isPending, setIsPending] = React.useState<boolean>(false);
 
   const handleRequest = async () => {
-    if (user === null) return alert("please sign in");
-    if (text.length === 0) return alert("Please Add Text");
-    if (theme.length === 0) return alert("Please Explain The Event Type");
+    if (user === null)
+      return toast("Please sign in to make a request", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+        autoClose: 1500,
+        hideProgressBar: true,
+      });
+    if (human === null)
+      return toast("Please choose voice type to make a request", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+        autoClose: 1500,
+        hideProgressBar: true,
+      });
+    if (text.length === 0)
+      return toast("Please add text before you submit", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+        autoClose: 1500,
+        hideProgressBar: true,
+      });
+    if (theme.length === 0)
+      return toast("Please add event type before you submit", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+        autoClose: 1500,
+        hideProgressBar: true,
+      });
     // if (team === undefined) return alert("PLease Pick A Sound Card");
     setIsPending(true);
+
+    const { email } = JSON.parse(user) as User;
+
     try {
       const requestsCollectionRef = collection(db, "requests");
-      const req_Doc: TRequestedText = {
-        team: "Marwa",
-        theme: theme ? theme : "",
-        client: (JSON.parse(user) as User).email!,
-        date: JSON.stringify(Timestamp.now()),
-        category: "Happy",
-        language: "Arabic",
-        note: "blablabal",
-        progress: "Pending",
-        text: "asdasda",
-      };
+
       await addDoc(requestsCollectionRef, {
-        ...req_Doc,
-        date: JSON.parse(req_Doc.date),
+        ...requestedText,
+        client: email!,
+        date: Timestamp.now(),
       });
+      toast("Request Sent Sccussfully", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "success",
+        autoClose: 1500,
+        hideProgressBar: true,
+      });
+      dispatch(resetRequestedText());
     } catch (error) {
       const err = error as Error;
       alert(err.message);

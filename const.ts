@@ -1,8 +1,8 @@
 import { Timestamp } from "firebase/firestore";
-import {  ToastOptions } from "react-toastify";
+import { ToastOptions } from "react-toastify";
 
 export type TFilterSex = "All" | "Male" | "Female";
-export type Tsex = "Female" | "Male";
+export type THuman = "Female" | "Male";
 export type TVoiceCategories =
   | "All"
   | "Happy"
@@ -43,7 +43,7 @@ export interface SOUNDCARD {
   lang: string; //  Abriviation
   code: string; //  Code for the FLAG
   language: string; // Language of the VOICE
-  sex: Tsex; // MALE or FEMALE
+  sex: THuman; // MALE or FEMALE
   name: string; // Name of the TEAM
   category: string; // Category of the VOICE
 }
@@ -127,13 +127,12 @@ export type TTEAM_VIEWER = "team" | "soundCard";
 
 export type TRequestedText = {
   text: string;
-  team: string;
+  human: THuman | null;
   theme: string;
   progress: PROGRESS;
-  // date: Timestamp;
   date: string;
   note: string;
-  category: VOICECATEGORY;
+  category: VOICECATEGORY | null;
   language: string;
   client: string;
 };
@@ -157,7 +156,7 @@ export interface TeamMember {
   email: string;
   isAdmin: boolean;
   isTeam: boolean;
-  sex: Tsex;
+  human: THuman;
 }
 export interface AddTeamMember {
   user: string;
@@ -165,7 +164,7 @@ export interface AddTeamMember {
   password: string;
   isAdmin: boolean;
   isTeam: boolean;
-  sex: Tsex;
+  human: THuman;
 }
 
 export type TeamType = "Admin" | "Team";

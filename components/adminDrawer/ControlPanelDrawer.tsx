@@ -15,6 +15,7 @@ import {
   Divider,
   List,
   Button,
+  Badge,
 } from "@mui/material";
 import {
   ChevronRight as ChevronRightIcon,
@@ -25,7 +26,7 @@ import {
   Assignment,
   RecentActors,
 } from "@mui/icons-material";
-import { Badge } from "@mui/material";
+
 import { useRouter } from "next/navigation";
 import ThemeButton from "../ThemeButton";
 
@@ -282,6 +283,7 @@ export default function ControlPanelDrawer({
       <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
         <DrawerHeader />
         {children}
+        
       </Box>
     </Box>
   );

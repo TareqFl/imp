@@ -13,15 +13,17 @@ const TextForm = () => {
   return (
     <Stack gap={1}>
       <TextField
-        placeholder="Wedding, Graduation, Celebration, Ad...etc"
+        placeholder="For a wedding, graduation, celebration, advertise...."
         label="Event Type"
         fullWidth
         value={theme}
-        onChange={(e) =>
-          dispatch(
-            setRequestedText({ ...requestedText, theme: e.currentTarget.value })
-          )
-        }
+        onChange={(e) => {
+          const {
+            currentTarget: { value },
+          } = e;
+
+          dispatch(setRequestedText({ ...requestedText, theme: value }));
+        }}
       />
     </Stack>
   );

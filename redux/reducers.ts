@@ -68,15 +68,14 @@ export const clientsRequests = clientsRequestsSlice.reducer;
 const requestedTextSlice = createSlice({
   name: "RequestedText",
   initialState: {
-    text: "",
-    team: "",
-    theme: "",
-    category: "Happy",
     client: "",
+    text: "",
+    human: null,
+    category: null,
     language: "",
     note: "",
+    theme: "",
     progress: "Pending",
-    // date: Timestamp.now(),
     date: "",
   } as TRequestedText,
   reducers: {
@@ -84,9 +83,24 @@ const requestedTextSlice = createSlice({
       state = action.payload;
       return state;
     },
+    resetRequestedText: (state) => {
+      state = {
+        client: "",
+        text: "",
+        human: null,
+        category: null,
+        language: "",
+        note: "",
+        theme: "",
+        progress: "Pending",
+        date: "",
+      };
+      return state;
+    },
   },
 });
-export const { setRequestedText } = requestedTextSlice.actions;
+export const { setRequestedText, resetRequestedText } =
+  requestedTextSlice.actions;
 export const requestedText = requestedTextSlice.reducer;
 
 const userSlice = createSlice({
@@ -94,7 +108,7 @@ const userSlice = createSlice({
   initialState: null as null | string,
   reducers: {
     signInUser: (state, action: PayloadAction<string>) => {
-      state = JSON.stringify(action.payload) as string;
+      state = action.payload as string;
       return state;
     },
     signOutUser: (state) => {

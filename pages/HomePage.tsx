@@ -1,10 +1,10 @@
+import Footer from "@/components/Footer";
 import Spacer from "@/components/Spacer";
 import FirstSection from "@/components/homePageComponents/FirstSection";
 
 import { Container } from "@mui/material";
 import dynamic from "next/dynamic";
 import React from "react";
-
 
 const SecondSection = dynamic(
   () => import("@/components/homePageComponents/SecondSection"),
@@ -34,6 +34,7 @@ const HomePage = () => {
         <FirstSection />
         <SecondSection />
         <ThirdSection />
+        <Footer />
       </Container>
     </div>
   );

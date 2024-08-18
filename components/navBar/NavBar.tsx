@@ -67,7 +67,7 @@ export default function NavBar() {
                 onClick={() =>
                   dispatch(
                     setSnackBar({
-                      message: 'Wow so easy!',
+                      message: "Wow so easy!",
                       position: "bottom-left",
                       hideProgressBar: false,
                       closeOnClick: false,
@@ -75,9 +75,7 @@ export default function NavBar() {
                       draggable: true,
                       progress: undefined,
                       theme: "colored",
-                      type:'error'
-
-
+                      type: "error",
                     })
                   )
                 }

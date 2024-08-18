@@ -1,6 +1,7 @@
-import RequestBody from '@/components/adminDrawer/clientDrawerBody/RequestBody'
-import React from 'react'
+import RequestBody from "@/components/adminDrawer/clientDrawerBody/RequestBody";
 
-const ControlPanel = () => <RequestBody />
+import React from "react";
 
-export default ControlPanel
+const ControlPanel = () => <RequestBody />;
+
+export default ControlPanel;

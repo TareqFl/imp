@@ -5,7 +5,7 @@ import { IconType } from "react-icons";
 import { FaFemale, FaMale } from "react-icons/fa";
 
 const TeamCard = ({ member }: { member: TeamMember }) => {
-  const { email, isAdmin, user, sex } = member;
+  const { email, isAdmin, user, human } = member;
 
   const RepeatedRow = ({
     title1,
@@ -44,7 +44,7 @@ const TeamCard = ({ member }: { member: TeamMember }) => {
         title1="Username"
         title2={user}
         Icon={
-          sex === "Male" ? (
+          human === "Male" ? (
             <FaMale size={24} color="#1E90FF " />
           ) : (
             <FaFemale size={24} color="#FF69B4" />

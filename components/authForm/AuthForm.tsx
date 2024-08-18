@@ -90,15 +90,15 @@ const AuthForm = () => {
       router.replace("/");
       dispatch(
         setSnackBar({
-          message: `Welcome\n ${displayName}`,
+          message: `Welcome ${displayName} 🎉🎊`,
           position: "bottom-left",
           hideProgressBar: false,
           closeOnClick: false,
           pauseOnHover: true,
           draggable: true,
           theme: "colored",
-          type: "info",
-          delay: 1000,
+          type: "default",
+          delay: 1500,
           autoClose: 2000,
         })
       );
