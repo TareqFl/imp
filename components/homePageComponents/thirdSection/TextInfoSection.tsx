@@ -19,6 +19,8 @@ const TextInfoSection = () => {
   return (
     <Stack flexDirection={"column"} width={400} height={"100%"} gap={2}>
       <TextField
+        autoComplete="off"
+        autoCapitalize="off"
         required
         placeholder="For a wedding, graduation, celebration, advertise...."
         label="Event Type"
@@ -66,6 +68,8 @@ const TextInfoSection = () => {
         </Stack>
       </FormGroup>
       <TextField
+        autoComplete="off"
+        autoCapitalize="off"
         placeholder="Add special requests Note"
         label="Special Note (optional)"
         fullWidth

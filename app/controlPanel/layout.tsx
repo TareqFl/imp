@@ -4,16 +4,15 @@ import { Inter } from "next/font/google";
 import ShawarmaWrap from "@/redux/ShawarmaWrap";
 import dynamic from "next/dynamic";
 
-import ControlPanelDrawer from "@/components/adminDrawer/ControlPanelDrawer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "IMP Studio Control Panel",
-  description: "Voice over service",
+  description: "Control Panel",
 };
 
-const AdminWrapper = dynamic(
-  () => import("@/components/adminDrawer/AdminWrapper"),
+const ControlPanelDrawer = dynamic(
+  () => import("@/components/adminDrawer/ControlPanelDrawer"),
   { ssr: false }
 );
 
@@ -26,9 +25,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <ShawarmaWrap>
-          <AdminWrapper>
-            <ControlPanelDrawer>{children}</ControlPanelDrawer>
-          </AdminWrapper>
+          <ControlPanelDrawer>{children}</ControlPanelDrawer>
         </ShawarmaWrap>
       </body>
     </html>

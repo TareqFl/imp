@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { RecieveRequestedText } from "@/const";
+import { Column, RecieveRequestedText, TDocKeyView } from "@/const";
 import {
   Button,
   IconButton,
@@ -13,10 +13,9 @@ import {
   TableHead,
   TablePagination,
   TableRow,
-  TextField,
   Typography,
 } from "@mui/material";
-import CustomModal from "../CustomModal";
+import CustomModal from "../../CustomModal";
 
 import { useAppSelector } from "@/redux/hooks";
 import { FaEye } from "react-icons/fa";
@@ -25,18 +24,7 @@ import { FaDeleteLeft } from "react-icons/fa6";
 import { deleteDoc, doc } from "firebase/firestore";
 import { db } from "@/firebase";
 import { toast } from "react-toastify";
-import TableMenu from "../menuButtons/TableMenu";
-
-interface Column {
-  id: keyof RecieveRequestedText | "action";
-  label: string;
-  minWidth?: number;
-  width?: number;
-  align?: "right" | "center" | "left" | "inherit" | "justify";
-  variant?: "body" | "footer" | "head";
-  format?: (value: number) => string;
-  sortable?: boolean;
-}
+import ParentDocKeyViewer from "./ParentDocKeyViewer";
 
 const columns: readonly Column[] = [
   { id: "client", label: "Client" },
@@ -54,7 +42,6 @@ const columns: readonly Column[] = [
 export default function PanelTable() {
   const clientsRequests = useAppSelector((state) => state.clientsRequests);
 
-  // const [rows, setRows] = React.useState<Array<Data>>([]);
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
@@ -69,7 +56,26 @@ export default function PanelTable() {
     setPage(0);
   };
 
+  // to view document information
   const [open, setOpen] = React.useState(false);
+  // which key of the document to view
+  const [docKeyView, setDocKeyView] = React.useState<TDocKeyView>("TextView");
+
+  // to view the data of selected Key from Table
+  const [viewedTableDoc, setViewedTableDoc] =
+    React.useState<RecieveRequestedText>({
+      assignedTo: "",
+      client: "",
+      id: "",
+      date: "",
+      human: "Male",
+      language: "",
+      note: "",
+      progress: "Pending",
+      text: "",
+      theme: "",
+    });
+  // modal to delete a document
   const [delete_, setDelete] = React.useState({
     toDelete: false,
     deleteId: "",
@@ -93,6 +99,7 @@ export default function PanelTable() {
   };
   return (
     <Paper variant="outlined" sx={{ width: "100%", overflow: "hidden" }}>
+      {/* Document delete Dialog Modal */}
       <CustomModal
         open={delete_.toDelete}
         onClose={() => setDelete((prev) => ({ ...delete_, toDelete: !prev }))}
@@ -120,15 +127,12 @@ export default function PanelTable() {
           </Button>
         </Stack>
       </CustomModal>
+      {/* Tabel doc keys Viewer Modal */}
       <CustomModal open={open} onClose={() => setOpen((prev) => !prev)}>
-        <Typography id="transition-modal-title" variant="h6" component="h2">
-          You can change assigned team member for this request and edit the
-          whole request through this panel.
-        </Typography>
-        <Typography id="transition-modal-description" sx={{ mt: 2 }}>
-          change team Marwa, Sara, Ahmad, Khalid...etc accept, deny client
-          request... check project progress.
-        </Typography>
+        <ParentDocKeyViewer
+          docKeyView={docKeyView}
+          viewedTableDoc={viewedTableDoc}
+        />
       </CustomModal>
       <TableContainer sx={{ height: 660 }}>
         <Table stickyHeader aria-label="sticky table">
@@ -167,6 +171,11 @@ export default function PanelTable() {
                         <TableCell key={column.id} align={column.align}>
                           {column.id === "text" ? (
                             <Button
+                              onClick={() => {
+                                setViewedTableDoc((prev) => (prev = typedRow));
+                                setDocKeyView("TextView");
+                                setOpen(true);
+                              }}
                               variant="text"
                               fullWidth
                               sx={{ justifyContent: "start", padding: 0 }}
@@ -175,6 +184,11 @@ export default function PanelTable() {
                             </Button>
                           ) : column.id === "note" ? (
                             <Button
+                              onClick={() => {
+                                setViewedTableDoc((prev) => (prev = typedRow));
+                                setDocKeyView("NoteView");
+                                setOpen(true);
+                              }}
                               variant="text"
                               fullWidth
                               sx={{ justifyContent: "start", padding: 0 }}
@@ -183,6 +197,11 @@ export default function PanelTable() {
                             </Button>
                           ) : column.id === "theme" ? (
                             <Button
+                              onClick={() => {
+                                setViewedTableDoc((prev) => (prev = typedRow));
+                                setDocKeyView("EventTypeView");
+                                setOpen(true);
+                              }}
                               variant="text"
                               fullWidth
                               sx={{ justifyContent: "start", padding: 0 }}
@@ -191,6 +210,11 @@ export default function PanelTable() {
                             </Button>
                           ) : column.id === "assignedTo" ? (
                             <Button
+                              onClick={() => {
+                                setViewedTableDoc((prev) => (prev = typedRow));
+                                setDocKeyView("AssignedToView");
+                                setOpen(true);
+                              }}
                               variant="text"
                               fullWidth
                               sx={{ justifyContent: "start", padding: 0 }}
@@ -200,7 +224,13 @@ export default function PanelTable() {
                           ) : column.id === "action" ? (
                             <Stack direction={"row"} alignItems={"center"}>
                               <IconButton
-                                onClick={() => setOpen((prev) => (prev = true))}
+                                onClick={() => {
+                                  setViewedTableDoc(
+                                    (prev) => (prev = typedRow)
+                                  );
+                                  setDocKeyView("AllDocViewer");
+                                  setOpen(true);
+                                }}
                               >
                                 <FaEye color={logoColor} />
                               </IconButton>
@@ -235,12 +265,12 @@ export default function PanelTable() {
                             >
                               {value}
                             </Button>
+                          ) : (
                             // <TableMenu
                             //   title={row.progress}
                             //   docId={typedRow.id}
                             //   originalDoc={typedRow}
                             // />
-                          ) : (
                             (value as React.ReactNode)
                           )}
                         </TableCell>

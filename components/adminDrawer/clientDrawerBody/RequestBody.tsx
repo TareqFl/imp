@@ -1,6 +1,6 @@
 import { Container } from "@mui/material";
 import React from "react";
-import PanelTable from "../CustomTable";
+import PanelTable from "../tableComponents/CustomTable";
 
 const RequestBody = () => {
   return (

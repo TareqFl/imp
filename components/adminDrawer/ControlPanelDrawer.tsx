@@ -26,7 +26,11 @@ import {
   Assignment,
   RecentActors,
 } from "@mui/icons-material";
-
+import {  RecieveRequestedText, TeamMember } from "@/const";
+import { db } from "@/firebase";
+import { useAppDispatch } from "@/redux/hooks";
+import { setClientsRequests, setTeam } from "@/redux/reducers";
+import { collection, onSnapshot, Timestamp } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import ThemeButton from "../ThemeButton";
 
@@ -139,6 +143,62 @@ export default function ControlPanelDrawer({
   };
 
   const navigator = useRouter();
+
+
+
+
+  const dispatch = useAppDispatch();
+  React.useEffect(() => {
+    (async () => {
+      // Collection SnapShot
+      onSnapshot(collection(db, "requests"), (docs) => {
+        let newDocs = [] as Array<RecieveRequestedText>;
+        docs.forEach((doc) => {
+          const newDock = doc.data() as RecieveRequestedText;
+          const docDate = newDock.date as unknown as Timestamp;
+          const {
+            client,
+            language,
+            note,
+            progress,
+            human,
+            theme,
+            text,
+            assignedTo,
+          } = newDock;
+          newDocs.push({
+            id: doc.id,
+            client,
+            language,
+            note,
+            progress,
+            human,
+            theme,
+            text,
+            assignedTo,
+            date: new Date(docDate.seconds * 1000).toLocaleDateString(),
+          });
+        });
+        dispatch(setClientsRequests(newDocs));
+      });
+      // Team Snapshot
+      onSnapshot(collection(db, "team"), (docs) => {
+        let team = [] as Array<TeamMember>;
+        docs.forEach((doc) => {
+          const { email, isAdmin, isTeam, user, human } =
+            doc.data() as TeamMember;
+          team.push({
+            email,
+            isAdmin,
+            isTeam,
+            user,
+            human,
+          } as TeamMember);
+        });
+        dispatch(setTeam(team));
+      });
+    })();
+  }, []);
 
   return (
     <Box sx={{ display: "flex" }}>

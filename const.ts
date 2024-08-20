@@ -125,7 +125,16 @@ export interface RecieveRequestedText extends Data {
   id: string;
   assignedTo: string;
 }
-
+export interface Column {
+  id: keyof RecieveRequestedText | "action";
+  label: string;
+  minWidth?: number;
+  width?: number;
+  align?: "right" | "center" | "left" | "inherit" | "justify";
+  variant?: "body" | "footer" | "head";
+  format?: (value: number) => string;
+  sortable?: boolean;
+}
 export type ThemeMode = boolean;
 export type TTEAM_VIEWER = "team" | "soundCard";
 
@@ -182,3 +191,9 @@ export interface IFilter {
 export interface SNackBar extends ToastOptions {
   message: string;
 }
+
+export type TDocKeyView =
+  | "TextView"
+  | "EventTypeView"
+  | "AssignedToView"
+  | "NoteView"|"AllDocViewer";

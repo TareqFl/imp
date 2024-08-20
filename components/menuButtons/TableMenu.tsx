@@ -101,7 +101,7 @@ export default function TableMenu({
   };
 
   return (
-    <div>
+    <React.Fragment>
       <Button
         id="demo-customized-button"
         aria-controls={open ? "demo-customized-menu" : undefined}
@@ -189,6 +189,6 @@ export default function TableMenu({
           Deny
         </MenuItem>
       </StyledMenu>
-    </div>
+    </React.Fragment>
   );
 }
