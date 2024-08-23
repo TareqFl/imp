@@ -1,4 +1,4 @@
-import {  Stack, TextField } from "@mui/material";
+import { Stack, TextField } from "@mui/material";
 import React from "react";
 import TeamSoundCard from "./TeamSoundCard";
 import AddSoundCardForm from "./AddSoundCardForm";
@@ -40,11 +40,12 @@ const SoundCardView = () => {
             lang="AR"
             language="Arabic"
             name={`Female Voice ${index}`}
-            sex="Female"
+            human="Female"
+            audio=""
           />
         ))}
       </Stack>
-    <AddSoundCardForm />
+      <AddSoundCardForm />
     </Stack>
   );
 };

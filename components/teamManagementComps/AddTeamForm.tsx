@@ -18,13 +18,15 @@ const initialState: AddTeamMember = {
   email: "",
   password: "",
   isAdmin: false,
-  isTeam: false,
+  isTeam: true,
   human: "Male",
 };
 const AddTeamForm = () => {
   const [isLoading, setIsLoading] = React.useState(false);
   const [form, setForm] = React.useState<AddTeamMember>(initialState);
   const { email, isAdmin, isTeam, user, password, human } = form;
+
+  React.useEffect(() => {}, [form]);
 
   const handleSubmit = async () => {
     try {
@@ -84,19 +86,23 @@ const AddTeamForm = () => {
           <FormControlLabel
             control={<Checkbox />}
             label="Admin"
-            value={isAdmin}
-            onChange={(e, v) => setForm((prev) => ({ ...prev, isAdmin: v }))}
+            checked={isAdmin}
+            onChange={(e, v) =>
+              setForm((prev) => ({ ...prev, isAdmin: v, isTeam: !v }))
+            }
           />
           <FormControlLabel
             control={<Checkbox />}
             label="Team"
-            value={isTeam}
-            onChange={(e, v) => setForm((prev) => ({ ...prev, isTeam: v }))}
+            checked={isTeam}
+            onChange={(e, v) =>
+              setForm((prev) => ({ ...prev, isTeam: v, isAdmin: !v }))
+            }
           />
           <FormControlLabel
             control={<Checkbox />}
             label="Male"
-            value={human === "Male"}
+            checked={human === "Male"}
             onChange={(e, v) =>
               setForm((prev) => ({ ...prev, human: v ? "Male" : "Female" }))
             }
@@ -104,7 +110,7 @@ const AddTeamForm = () => {
           <FormControlLabel
             control={<Checkbox />}
             label="Female"
-            value={human === "Female"}
+            checked={human === "Female"}
             onChange={(e, v) =>
               setForm((prev) => ({ ...prev, human: v ? "Female" : "Male" }))
             }

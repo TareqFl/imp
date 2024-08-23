@@ -9,10 +9,12 @@ import {
   team,
   teamViewer,
   user,
+  clients,
 } from "./reducers";
 
 export const store = configureStore({
   reducer: {
+    clients,
     soundCards,
     requestedText,
     snackBarReducer,

@@ -1,9 +1,12 @@
 "use client";
 import { SOUNDCARD } from "@/const";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { setRequestedText } from "@/redux/reducers";
 import { CSSObject } from "@emotion/react";
 import { Button, IconButton, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
-import { IoPlay } from "react-icons/io5";
+import { GiCheckMark } from "react-icons/gi";
+import { IoPlay, IoPause } from "react-icons/io5";
 import Flag from "react-world-flags";
 
 interface SOUNDCARDPROPS extends SOUNDCARD {
@@ -17,12 +20,37 @@ const SoundCard = ({
   lang,
   language,
   name,
-  sex,
+  human,
   sx,
   pickVoice,
+  audio,
+  id,
 }: SOUNDCARDPROPS) => {
+  const dispatch = useAppDispatch();
+  const requestText = useAppSelector((state) => state.requestedText);
   const [hovered, setHovered] = React.useState(false);
+  const [isPlaying, setIsPlaying] = React.useState(false);
+  const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
+  const handlePlayPause = () => {
+    if (!audioRef.current) {
+      audioRef.current = new Audio(audio);
+    }
+
+    if (isPlaying) {
+      audioRef.current.pause();
+    } else if (requestText.audioId !== id) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play();
+    }
+
+    setIsPlaying(!isPlaying);
+  };
+
+  const handleSelectVoice = () => {
+    dispatch(setRequestedText({ ...requestText, audioId: id, audio }));
+  };
   return (
     <Paper
       elevation={hovered ? 4 : 0}
@@ -60,7 +88,7 @@ const SoundCard = ({
             fontSize: 10,
           }}
         >
-          {sex}
+          {human}
         </Paper>
         <Stack flex={1} flexDirection={"column"}>
           <Typography ml={1}>{name}</Typography>
@@ -90,29 +118,52 @@ const SoundCard = ({
                 <Typography fontSize={10} fontWeight={0}>
                   {language} {lang}
                 </Typography>
-
                 <Flag code={code} height={10} width={10} />
               </Stack>
             </Paper>
           </Stack>
         </Stack>
-        <IconButton size="small">
-          <IoPlay fill="#303030" />
+        <IconButton size="small" onClick={handlePlayPause}>
+          {isPlaying ? <IoPause fill="#303030" /> : <IoPlay fill="#303030" />}
         </IconButton>
       </Stack>
-      <Button
-        variant="contained"
-        fullWidth
-        sx={{
-          marginTop: "auto",
-          borderRadius: 0,
-          height: 20,
-          textTransform: "none",
-          display: pickVoice === undefined ? "flex" : "none",
-        }}
-      >
-        Pick Voice
-      </Button>
+      {/* Match Audio id with the voice Card Id */}
+      {requestText.audioId === id ? (
+        <Button
+          variant="contained"
+          fullWidth
+          color="success"
+          sx={{
+            marginTop: "auto",
+            borderRadius: 0,
+            height: 20,
+            textTransform: "none",
+            display: pickVoice === undefined ? "flex" : "none",
+            backgroundColor: "#06bc0b",
+            ":hover": {
+              backgroundColor: "#06bc0b",
+            },
+          }}
+          endIcon={<GiCheckMark />}
+        >
+          Picked
+        </Button>
+      ) : (
+        <Button
+          variant="contained"
+          fullWidth
+          sx={{
+            marginTop: "auto",
+            borderRadius: 0,
+            height: 20,
+            textTransform: "none",
+            display: pickVoice === undefined ? "flex" : "none",
+          }}
+          onClick={handleSelectVoice}
+        >
+          Pick Voice
+        </Button>
+      )}
     </Paper>
   );
 };

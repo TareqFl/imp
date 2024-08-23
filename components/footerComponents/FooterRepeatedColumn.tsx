@@ -15,8 +15,8 @@ const FooterRepeatedColumn = ({
       </Typography>
       <Divider sx={{ width: 200, mt: 2 }} />
       <Stack gap={2}>
-        {items.map((e) => (
-          <Typography key={e}>{e}</Typography>
+        {items.map((e,i) => (
+          <Typography key={i}>{e}</Typography>
         ))}
       </Stack>
     </Stack>

@@ -6,7 +6,7 @@ import SoundCardsGrid from "./SoundCardsGrid";
 import CustomRadioButton from "./CustomRadioButton";
 import FilterButton from "@/components/menuButtons/FilterButton";
 import LanguageButton from "@/components/menuButtons/LanguageButton";
-import { IFilter, ILang, TFilterSex, TVoiceCategories } from "@/const";
+import { IFilter, ILang, TFilterHuman, TVoiceCategories } from "@/const";
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { filterSoundCards, resetFilter } from "@/redux/reducers";
@@ -40,7 +40,7 @@ const CustomTable = () => {
     });
   };
 
-  const handleSexFilter = (filterSex: TFilterSex) => {
+  const handleSexFilter = (filterSex: TFilterHuman) => {
     setFiltering((prev) => ({ ...prev, filterSex }));
   };
 
@@ -73,13 +73,13 @@ const CustomTable = () => {
           return card.lang === lang;
         } else if (filterSex === "Female") {
           return (
-            card.sex === "Female" &&
+            card.human === "Female" &&
             (lang === "All" || card.lang === lang) &&
             (filterCategories === "All" || card.category === filterCategories)
           );
         } else if (filterSex === "Male") {
           return (
-            card.sex === "Male" &&
+            card.human === "Male" &&
             (lang === "All" || card.lang === lang) &&
             (filterCategories === "All" || card.category === filterCategories)
           );

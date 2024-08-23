@@ -1,5 +1,6 @@
 import {
   Data,
+  ICLIENTS,
   SNackBar,
   SOUNDCARDS,
   TeamMember,
@@ -7,7 +8,7 @@ import {
   TTEAM_VIEWER,
 } from "@/const";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { Bounce, toast, ToastOptions } from "react-toastify";
+import { toast } from "react-toastify";
 
 const soundCardsSlice = createSlice({
   name: "SoundCards",
@@ -75,6 +76,8 @@ const requestedTextSlice = createSlice({
     note: "",
     theme: "",
     progress: "Pending",
+    audio: "",
+    audioId: "",
     date: "",
   } as TRequestedText,
   reducers: {
@@ -92,6 +95,8 @@ const requestedTextSlice = createSlice({
         theme: "",
         progress: "Pending",
         date: "",
+        audio: "",
+        audioId: "",
       };
       return state;
     },
@@ -164,3 +169,18 @@ const snackBarSlice = createSlice({
 });
 export const { setSnackBar } = snackBarSlice.actions;
 export const snackBarReducer = snackBarSlice.reducer;
+
+const allClientsSlice = createSlice({
+  name: "Clients",
+  initialState: [] as Array<ICLIENTS>,
+  reducers: {
+    setClients: (state, action: PayloadAction<Array<ICLIENTS>>) => {
+      const { payload } = action;
+      state = payload;
+      return state;
+    },
+  },
+});
+
+export const { setClients } = allClientsSlice.actions;
+export const clients = allClientsSlice.reducer;

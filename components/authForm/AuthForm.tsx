@@ -76,7 +76,7 @@ const AuthForm = () => {
       // ...
 
       const { displayName, email } = user;
-      const docRef = doc(db, "client", user.email!);
+      const docRef = doc(db, "clients", user.email!);
       const docSnap = await getDoc(docRef);
       if (!docSnap.exists()) {
         const userEntry: UserProvider = {
@@ -113,6 +113,8 @@ const AuthForm = () => {
     }
   };
 
+  // TODO
+  // Register in firebase not finished
   const handleEmailAndPassword = async () => {
     try {
       dispatch(signInUser(JSON.stringify({ displayName: email, email })));

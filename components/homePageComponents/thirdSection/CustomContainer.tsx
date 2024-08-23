@@ -91,7 +91,7 @@ const CustomContainer = () => {
     }
   };
   return (
-    <Stack flex={1} gap={1}>
+    <Stack flex={1} gap={4}>
       <Stack width={"100%"} flexDirection={"row"} gap={1}>
         {/* Text for Voice over */}
         <TextSection />

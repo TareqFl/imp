@@ -1,7 +1,6 @@
-import { Timestamp } from "firebase/firestore";
 import { ToastOptions } from "react-toastify";
 
-export type TFilterSex = "All" | "Male" | "Female";
+export type TFilterHuman = "All" | "Male" | "Female";
 export type THuman = "Female" | "Male";
 export type TVoiceCategories =
   | "All"
@@ -43,9 +42,11 @@ export interface SOUNDCARD {
   lang: string; //  Abriviation
   code: string; //  Code for the FLAG
   language: string; // Language of the VOICE
-  sex: THuman; // MALE or FEMALE
+  human: THuman; // MALE or FEMALE
   name: string; // Name of the TEAM
   category: string; // Category of the VOICE
+  audio: string;
+  id: string;
 }
 export type SOUNDCARDS = Array<SOUNDCARD>;
 // Generate Dummy Cards
@@ -65,7 +66,7 @@ export const generateDummyCards = (): Promise<SOUNDCARDS> => {
     (async () => {
       for (const { lang, code } of LanguagesCategories) {
         for (const category of VoiceOverCategories) {
-          for (const sex of ["Male", "Female"] as const) {
+          for (const human of ["Male", "Female"] as const) {
             const count = getRandomNumber(1, 5);
             for (let i = 0; i < count; i++) {
               // Simulate an asynchronous operation with a delay
@@ -74,9 +75,11 @@ export const generateDummyCards = (): Promise<SOUNDCARDS> => {
                 lang,
                 code,
                 language: languageMap[lang],
-                sex,
-                name: `${sex} Voice ${i + 1}`,
+                human,
+                name: `${human} Voice ${i + 1}`,
                 category,
+                audio: "",
+                id: "",
               });
             }
           }
@@ -147,6 +150,8 @@ export type TRequestedText = {
   note: string;
   language: string | null;
   client: string;
+  audio: string;
+  audioId: string;
 };
 
 export interface UserType {
@@ -182,7 +187,7 @@ export interface AddTeamMember {
 export type TeamType = "Admin" | "Team";
 
 export interface IFilter {
-  filterSex: TFilterSex;
+  filterSex: TFilterHuman;
   filterLanguage: ILang;
   filterCategories: TVoiceCategories;
   resetAllFilters: boolean;
@@ -196,4 +201,10 @@ export type TDocKeyView =
   | "TextView"
   | "EventTypeView"
   | "AssignedToView"
-  | "NoteView"|"AllDocViewer";
+  | "NoteView"
+  | "AllDocViewer";
+
+export interface ICLIENTS {
+  email: string;
+  user: string;
+}

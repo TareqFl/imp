@@ -26,10 +26,10 @@ import {
   Assignment,
   RecentActors,
 } from "@mui/icons-material";
-import {  RecieveRequestedText, TeamMember } from "@/const";
+import { ICLIENTS, RecieveRequestedText, TeamMember } from "@/const";
 import { db } from "@/firebase";
 import { useAppDispatch } from "@/redux/hooks";
-import { setClientsRequests, setTeam } from "@/redux/reducers";
+import { setClients, setClientsRequests, setTeam } from "@/redux/reducers";
 import { collection, onSnapshot, Timestamp } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import ThemeButton from "../ThemeButton";
@@ -144,9 +144,6 @@ export default function ControlPanelDrawer({
 
   const navigator = useRouter();
 
-
-
-
   const dispatch = useAppDispatch();
   React.useEffect(() => {
     (async () => {
@@ -196,6 +193,19 @@ export default function ControlPanelDrawer({
           } as TeamMember);
         });
         dispatch(setTeam(team));
+      });
+      // Clients Snapshot
+      onSnapshot(collection(db, "clients"), (docs) => {
+        let clients = [] as Array<ICLIENTS>;
+        docs.forEach((doc) => {
+          const { email, user } = doc.data() as ICLIENTS;
+          clients.push({
+            email,
+            user,
+          } as TeamMember);
+        });
+        console.log(clients);
+        dispatch(setClients(clients));
       });
     })();
   }, []);
@@ -343,7 +353,6 @@ export default function ControlPanelDrawer({
       <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
         <DrawerHeader />
         {children}
-        
       </Box>
     </Box>
   );

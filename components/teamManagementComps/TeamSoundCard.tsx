@@ -17,7 +17,7 @@ const TeamSoundCard = ({
   lang,
   language,
   name,
-  sex,
+  human,
   sx,
   pickVoice,
 }: SOUNDCARDPROPS) => {
@@ -60,7 +60,7 @@ const TeamSoundCard = ({
             fontSize: 10,
           }}
         >
-          {sex}
+          {human}
         </Paper>
         <Stack flex={1} flexDirection={"column"}>
           <Typography ml={1}>{name}</Typography>
@@ -100,34 +100,34 @@ const TeamSoundCard = ({
           <IoPlay fill="#303030" />
         </IconButton>
       </Stack>
-      <Stack direction={'row'} gap={1}>
-      <Button
-        variant="contained"
-        fullWidth
-        sx={{
-          marginTop: "auto",
-          borderRadius: 0,
-          height: 20,
-          textTransform: "none",
-          display: pickVoice === undefined ? "flex" : "none",
-        }}
-      >
-        Edit
-      </Button>
-      <Button
-        variant="contained"
-        fullWidth
-        sx={{
-          marginTop: "auto",
-          borderRadius: 0,
-          height: 20,
-          textTransform: "none",
-          display: pickVoice === undefined ? "flex" : "none",
-        }}
-        color="error"
-      >
-        Delete
-      </Button>
+      <Stack direction={"row"} gap={1}>
+        <Button
+          variant="contained"
+          fullWidth
+          sx={{
+            marginTop: "auto",
+            borderRadius: 0,
+            height: 20,
+            textTransform: "none",
+            display: pickVoice === undefined ? "flex" : "none",
+          }}
+        >
+          Edit
+        </Button>
+        <Button
+          variant="contained"
+          fullWidth
+          sx={{
+            marginTop: "auto",
+            borderRadius: 0,
+            height: 20,
+            textTransform: "none",
+            display: pickVoice === undefined ? "flex" : "none",
+          }}
+          color="error"
+        >
+          Delete
+        </Button>
       </Stack>
     </Paper>
   );

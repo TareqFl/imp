@@ -1,13 +1,10 @@
 import Logo from "@/components/Logo";
-import { logoColor } from "@/theme";
-import { GraphicEqRounded } from "@mui/icons-material";
 import { Box, Paper, Stack, Typography, Link } from "@mui/material";
 import dynamic from "next/dynamic";
 import React from "react";
 const AuthForm = dynamic(() => import("@/components/authForm/AuthForm"), {
   ssr: false,
 });
-
 
 const Authenticate = () => {
   return (
@@ -16,8 +13,8 @@ const Authenticate = () => {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        height: "100vh", // Ensure it takes full viewport height
-        backgroundColor: "#f5f5f5", // Optional background color
+        height: "100vh",
+        backgroundColor: "#f5f5f5",
       }}
     >
       <Stack alignItems={"center"} justifyContent={"center"} gap={4}>

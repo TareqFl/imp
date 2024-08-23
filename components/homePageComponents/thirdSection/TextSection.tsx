@@ -20,8 +20,7 @@ const TextSection = () => {
         } = event;
         dispatch(setRequestedText({ ...requestedText, text: value }));
       }}
-      rows={12}
-      maxRows={100}
+      rows={15}
       placeholder="Insert Text"
       multiline
     />

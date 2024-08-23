@@ -11,13 +11,20 @@ import React from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setRequestedText } from "@/redux/reducers";
 import LanguagePicker from "./LanguagePicker";
+import RequestedSoundCard from "@/components/soundCards/RequestedSoundCard";
 
 const TextInfoSection = () => {
   const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedText);
-  const { human, theme, note } = requestedText;
+  const { human, theme, note,audio } = requestedText;
   return (
     <Stack flexDirection={"column"} width={400} height={"100%"} gap={2}>
+
+
+    <RequestedSoundCard />
+
+
+
       <TextField
         autoComplete="off"
         autoCapitalize="off"

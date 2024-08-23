@@ -1,6 +1,5 @@
-import { AddTeamMember, SOUNDCARD, TeamMember, UserType } from "@/const";
+import { THuman } from "@/const";
 import { db, storage } from "@/firebase";
-import { Female } from "@mui/icons-material";
 import {
   Box,
   Button,
@@ -14,54 +13,62 @@ import {
 import { addDoc, collection } from "firebase/firestore";
 import { ref, uploadBytes } from "firebase/storage";
 import React from "react";
+import { toast } from "react-toastify";
 
-interface UPLOAD_SOUNDCARD extends SOUNDCARD {
-  file: File | null;
+interface UPLOAD_SOUNDCARD {
+  category: string;
+  code: string;
+  lang: string;
+  language: string;
+  name: string;
+  human: THuman;
 }
 
 const initialState: UPLOAD_SOUNDCARD = {
   category: "",
   code: "",
+
+  human: "Female",
   lang: "",
   language: "",
   name: "",
-  sex: "Female",
-  file: null,
 };
 
 const AddSoundCardForm = () => {
   const fileRef = React.useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = React.useState(false);
   const [form, setForm] = React.useState<UPLOAD_SOUNDCARD>(initialState);
-  const { category, code, lang, language, name, sex, file } = form;
+  const { category, code, lang, language, name, human } = form;
 
   const handleSubmit = async () => {
+    const file = fileRef.current?.files?.[0];
+
     try {
-      // if (
-      //   name === "" ||
-      //   language === "" ||
-      //   lang === "" ||
-      //   code === "" ||
-      //   category === ""
-      //   // || file === null
-      // )
-      //   console.log(form);
-      // return alert("Empty Fields");
+      if (
+        name === "" ||
+        language === "" ||
+        lang === "" ||
+        code === "" ||
+        category === "" ||
+        !file
+      ) {
+        return toast("Empty Fields", {
+          theme: "colored",
+          type: "error",
+          position: "bottom-left",
+        });
+      }
 
       setIsLoading(true);
       const docRef = collection(db, "soundCards");
 
-      const doc = await addDoc(docRef, form);
+      const doc = await addDoc(docRef, { ...form });
 
       const audio_storage_ref = ref(storage, `audio/${doc.id}`);
-      const file = fileRef.current?.files?.[0];
-      if (!file) {
-        alert("No file selected");
-        return;
-      }
 
       const snapshot = await uploadBytes(audio_storage_ref, file);
       console.log(snapshot.metadata);
+
       setIsLoading(false);
       // return setForm(initialState);
       fileRef.current.value = "";
@@ -110,17 +117,15 @@ const AddSoundCardForm = () => {
           <FormControlLabel
             control={<Checkbox />}
             label="Male"
-            value={sex === "Male"}
-            onChange={(e, v) =>
-              setForm((prev) => ({ ...prev, sex: v ? "Male" : "Female" }))
-            }
+            checked={human === "Male" ? true : false}
+            onChange={(e, v) => setForm((prev) => ({ ...prev, human: "Male" }))}
           />
           <FormControlLabel
             control={<Checkbox />}
             label="Female"
-            value={sex === "Female"}
+            checked={human === "Female" ? true : false}
             onChange={(e, v) =>
-              setForm((prev) => ({ ...prev, sex: v ? "Female" : "Male" }))
+              setForm((prev) => ({ ...prev, human: v ? "Female" : "Male" }))
             }
           />
         </FormGroup>
