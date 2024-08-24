@@ -28,17 +28,17 @@ import {
 } from "@mui/icons-material";
 import { ICLIENTS, RecieveRequestedText, TeamMember } from "@/const";
 import { db } from "@/firebase";
-import { useAppDispatch } from "@/redux/hooks";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setClients, setClientsRequests, setTeam } from "@/redux/reducers";
 import { collection, onSnapshot, Timestamp } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import ThemeButton from "../ThemeButton";
 
-const drawerItems: {
+const drawerItems: Array<{
   text: string;
   IconComponent: React.FC;
   gate: string;
-}[] = [
+}> = [
   { text: "Chat", IconComponent: Chat, gate: "/controlPanel/teamChat" },
   {
     text: "Team Management",
@@ -134,6 +134,8 @@ export default function ControlPanelDrawer({
   const theme = useTheme();
   const [open, setOpen] = React.useState(false);
 
+  const [pendingRequests, setPendingRequests] = React.useState(0);
+  const clients = useAppSelector((state) => state.clients);
   const handleDrawerOpen = () => {
     setOpen(true);
   };
@@ -150,9 +152,13 @@ export default function ControlPanelDrawer({
       // Collection SnapShot
       onSnapshot(collection(db, "requests"), (docs) => {
         let newDocs = [] as Array<RecieveRequestedText>;
+        let pending = 0;
         docs.forEach((doc) => {
           const newDock = doc.data() as RecieveRequestedText;
           const docDate = newDock.date as unknown as Timestamp;
+          if (newDock.progress === "Pending") {
+            pending = pending + 1;
+          }
           const {
             client,
             language,
@@ -162,6 +168,7 @@ export default function ControlPanelDrawer({
             theme,
             text,
             assignedTo,
+            category,
           } = newDock;
           newDocs.push({
             id: doc.id,
@@ -173,9 +180,12 @@ export default function ControlPanelDrawer({
             theme,
             text,
             assignedTo,
+            category,
             date: new Date(docDate.seconds * 1000).toLocaleDateString(),
           });
         });
+        setPendingRequests((prev) => (prev = pending));
+        console.log(pending);
         dispatch(setClientsRequests(newDocs));
       });
       // Team Snapshot
@@ -204,7 +214,7 @@ export default function ControlPanelDrawer({
             user,
           } as TeamMember);
         });
-        console.log(clients);
+
         dispatch(setClients(clients));
       });
     })();
@@ -274,7 +284,10 @@ export default function ControlPanelDrawer({
                         px: 2.5,
                       }}
                     >
-                      <Badge badgeContent={open ? 0 : index + 1} color="error">
+                      <Badge
+                        badgeContent={open ? 0 : clients.length.toString()}
+                        color="error"
+                      >
                         <ListItemIcon
                           sx={{
                             minWidth: 0,
@@ -296,7 +309,9 @@ export default function ControlPanelDrawer({
                         >
                           <Typography>{text}</Typography>
                           <Badge
-                            badgeContent={`New ${open ? index + 1 : 0}`}
+                            badgeContent={`Total ${
+                              open ? clients.length.toString() : 0
+                            }`}
                             color="error"
                           ></Badge>
                         </Box>
@@ -305,18 +320,67 @@ export default function ControlPanelDrawer({
                   </ListItem>
                 </React.Fragment>
               );
-            } else {
+            } else if (index === 3) {
               return (
-                <ListItem key={text} disablePadding sx={{ display: "block" }}>
-                  <ListItemButton
-                    onClick={() => navigate.replace(el.gate)}
-                    sx={{
-                      minHeight: 48,
-                      justifyContent: open ? "initial" : "center",
-                      px: 2.5,
-                    }}
-                  >
-                    <Badge badgeContent={open ? 0 : index + 1} color="error">
+                <React.Fragment key={text}>
+                  <ListItem disablePadding sx={{ display: "block" }}>
+                    <ListItemButton
+                      onClick={() => navigate.replace(el.gate)}
+                      sx={{
+                        minHeight: 48,
+                        justifyContent: open ? "initial" : "center",
+                        px: 2.5,
+                      }}
+                    >
+                      <Badge
+                        badgeContent={open ? 0 : pendingRequests.toString()}
+                        color="error"
+                      >
+                        <ListItemIcon
+                          sx={{
+                            minWidth: 0,
+                            mr: open ? 3 : "auto",
+                            justifyContent: "center",
+                          }}
+                        >
+                          {<IconComponent />}
+                        </ListItemIcon>
+                      </Badge>
+
+                      <ListItemText sx={{ opacity: open ? 1 : 0 }}>
+                        <Box
+                          display={"flex"}
+                          flexDirection={"row"}
+                          alignItems={"center"}
+                          justifyContent={"space-between"}
+                          paddingRight={2}
+                        >
+                          <Typography>{text}</Typography>
+                          <Badge
+                            badgeContent={`New ${
+                              open ? pendingRequests.toLocaleString() : 0
+                            }`}
+                            color="error"
+                          ></Badge>
+                        </Box>
+                      </ListItemText>
+                    </ListItemButton>
+                  </ListItem>
+                </React.Fragment>
+              );
+            } else if (index == 1) {
+              return (
+                <React.Fragment key={text}>
+                  <ListItem disablePadding sx={{ display: "block" }}>
+                    <ListItemButton
+                      onClick={() => navigate.replace(el.gate)}
+                      sx={{
+                        minHeight: 48,
+                        justifyContent: open ? "initial" : "center",
+                        px: 2.5,
+                      }}
+                    >
+                      {/* <Badge badgeContent={open ? 0 : index + 1} color="error"> */}
                       <ListItemIcon
                         sx={{
                           minWidth: 0,
@@ -326,25 +390,63 @@ export default function ControlPanelDrawer({
                       >
                         {<IconComponent />}
                       </ListItemIcon>
-                    </Badge>
+                      {/* </Badge> */}
 
-                    <ListItemText sx={{ opacity: open ? 1 : 0 }}>
-                      <Box
-                        display={"flex"}
-                        flexDirection={"row"}
-                        alignItems={"center"}
-                        justifyContent={"space-between"}
-                        paddingRight={2}
+                      <ListItemText sx={{ opacity: open ? 1 : 0 }}>
+                        <Box
+                          display={"flex"}
+                          flexDirection={"row"}
+                          alignItems={"center"}
+                          justifyContent={"space-between"}
+                          paddingRight={2}
+                        >
+                          <Typography>{text}</Typography>
+                          {/* <Badge
+                        badgeContent={`New ${open ? index + 1 : 0}`}
+                        color="error"
+                      ></Badge> */}
+                        </Box>
+                      </ListItemText>
+                    </ListItemButton>
+                  </ListItem>
+                </React.Fragment>
+              );
+            } else {
+              return (
+                <React.Fragment key={text}>
+                  <ListItem disablePadding sx={{ display: "block" }}>
+                    <ListItemButton
+                      onClick={() => navigate.replace(el.gate)}
+                      sx={{
+                        minHeight: 48,
+                        justifyContent: open ? "initial" : "center",
+                        px: 2.5,
+                      }}
+                    >
+                      <ListItemIcon
+                        sx={{
+                          minWidth: 0,
+                          mr: open ? 3 : "auto",
+                          justifyContent: "center",
+                        }}
                       >
-                        <Typography>{text}</Typography>
-                        <Badge
-                          badgeContent={`New ${open ? index + 1 : 0}`}
-                          color="error"
-                        ></Badge>
-                      </Box>
-                    </ListItemText>
-                  </ListItemButton>
-                </ListItem>
+                        {<IconComponent />}
+                      </ListItemIcon>
+
+                      <ListItemText sx={{ opacity: open ? 1 : 0 }}>
+                        <Box
+                          display={"flex"}
+                          flexDirection={"row"}
+                          alignItems={"center"}
+                          justifyContent={"space-between"}
+                          paddingRight={2}
+                        >
+                          <Typography>{text}</Typography>
+                        </Box>
+                      </ListItemText>
+                    </ListItemButton>
+                  </ListItem>
+                </React.Fragment>
               );
             }
           })}

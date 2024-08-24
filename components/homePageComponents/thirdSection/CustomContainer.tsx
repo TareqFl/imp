@@ -14,8 +14,11 @@ import { resetRequestedText } from "@/redux/reducers";
 const CustomContainer = () => {
   const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedText);
+  const allSoundCards = useAppSelector(
+    (state) => state.soundCards.initialShuffle
+  );
   const user = useAppSelector((state) => state.user);
-  const { theme, text, human, language, note } = requestedText;
+  const { theme, text, note, audioId } = requestedText;
 
   const [isPending, setIsPending] = React.useState<boolean>(false);
 
@@ -36,6 +39,14 @@ const CustomContainer = () => {
         autoClose: 1500,
         hideProgressBar: true,
       });
+    if (audioId.length === 0)
+      return toast("Please Pick Voice Card before you submit", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+        autoClose: 1500,
+        hideProgressBar: true,
+      });
     if (theme.length === 0)
       return toast("Please add event type before you submit", {
         position: "bottom-left",
@@ -45,35 +56,43 @@ const CustomContainer = () => {
         hideProgressBar: true,
       });
 
-    if (human === null)
-      return toast("Please choose voice type to make a request", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-        autoClose: 1500,
-        hideProgressBar: true,
-      });
-    if (!language)
-      return toast("Please pick a language before you submit", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-        autoClose: 1500,
-        hideProgressBar: true,
-      });
-    // if (team === undefined) return alert("PLease Pick A Sound Card");
+    // if (!language)
+    //   return toast("Please pick a language before you submit", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //     autoClose: 1500,
+    //     hideProgressBar: true,
+    //   });
+
     setIsPending(true);
 
     const { email } = JSON.parse(user) as User;
 
     try {
       const requestsCollectionRef = collection(db, "requests");
+      let assignedTo = "";
+      let category = "";
+      let human = "";
+      let language = "";
+      for (const soundCard of allSoundCards) {
+        if (soundCard.id === audioId) {
+          assignedTo = soundCard.name;
+          category = soundCard.category;
+          human = soundCard.human;
+          language = soundCard.language;
+          break;
+        }
+      }
 
       await addDoc(requestsCollectionRef, {
         ...requestedText,
+        assignedTo,
+        category,
+        human,
+        language,
         client: email!,
         date: Timestamp.now(),
-        assignedTo: "Not Assigned",
       });
       toast("Request Sent Sccussfully", {
         position: "bottom-left",
@@ -82,6 +101,7 @@ const CustomContainer = () => {
         autoClose: 1500,
         hideProgressBar: true,
       });
+      89;
       dispatch(resetRequestedText());
     } catch (error) {
       const err = error as Error;

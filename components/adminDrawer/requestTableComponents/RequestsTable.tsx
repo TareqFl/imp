@@ -31,7 +31,7 @@ const columns: readonly Column[] = [
   { id: "language", label: "Language" },
   { id: "text", label: "Text" },
   { id: "theme", label: "Event Type" },
-  { id: "human", label: "Voice Type" },
+  { id: "category", label: "Category" },
   { id: "assignedTo", label: "Assigned To" },
   { id: "progress", label: "Progress" },
   { id: "note", label: "Note" },
@@ -39,7 +39,7 @@ const columns: readonly Column[] = [
   { id: "action", label: "Action" },
 ];
 
-export default function PanelTable() {
+export default function RequestsTable() {
   const clientsRequests = useAppSelector((state) => state.clientsRequests);
 
   const [page, setPage] = React.useState(0);
@@ -74,6 +74,7 @@ export default function PanelTable() {
       progress: "Pending",
       text: "",
       theme: "",
+      category: "",
     });
   // modal to delete a document
   const [delete_, setDelete] = React.useState({
@@ -265,12 +266,15 @@ export default function PanelTable() {
                             >
                               {value}
                             </Button>
+                          ) : column.id === "category" ? (
+                            <Button
+                              variant="text"
+                              fullWidth
+                              sx={{ justifyContent: "start", padding: 0 }}
+                            >
+                              {value}
+                            </Button>
                           ) : (
-                            // <TableMenu
-                            //   title={row.progress}
-                            //   docId={typedRow.id}
-                            //   originalDoc={typedRow}
-                            // />
                             (value as React.ReactNode)
                           )}
                         </TableCell>

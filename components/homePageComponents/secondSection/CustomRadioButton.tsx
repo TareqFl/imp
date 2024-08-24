@@ -1,11 +1,11 @@
-import { TFilterSex } from "@/const";
+import { TFilterHuman } from "@/const";
 import { RadioButtonChecked, RadioButtonUnchecked } from "@mui/icons-material";
 import { Button } from "@mui/material";
 
 const CustomRadioButton: React.FC<{
   text: string;
   selectedValue: string;
-  name: TFilterSex;
+  name: TFilterHuman;
   onClick: Function;
 }> = ({ text, name, onClick, selectedValue }) => {
   return (

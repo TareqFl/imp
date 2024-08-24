@@ -119,6 +119,7 @@ export interface Data {
   human: THuman;
   theme: string;
   progress: PROGRESS;
+  category: string;
   date: string;
   note: string;
   language: string;
@@ -143,12 +144,12 @@ export type TTEAM_VIEWER = "team" | "soundCard";
 
 export type TRequestedText = {
   text: string;
-  human: THuman | null;
+  // human: THuman | null;
   theme: string;
   progress: PROGRESS;
   date: string;
   note: string;
-  language: string | null;
+  // language: string | null;
   client: string;
   audio: string;
   audioId: string;

@@ -16,14 +16,10 @@ import RequestedSoundCard from "@/components/soundCards/RequestedSoundCard";
 const TextInfoSection = () => {
   const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedText);
-  const { human, theme, note,audio } = requestedText;
+  const { theme, note } = requestedText;
   return (
     <Stack flexDirection={"column"} width={400} height={"100%"} gap={2}>
-
-
-    <RequestedSoundCard />
-
-
+      <RequestedSoundCard />
 
       <TextField
         autoComplete="off"
@@ -41,7 +37,7 @@ const TextInfoSection = () => {
           dispatch(setRequestedText({ ...requestedText, theme: value }));
         }}
       />
-      <FormGroup>
+      {/* <FormGroup>
         <FormLabel component="legend">Assign voice type:</FormLabel>
         <Stack flexDirection={"row"} alignItems={"center"}>
           <FormControlLabel
@@ -73,7 +69,7 @@ const TextInfoSection = () => {
             label="Female"
           />
         </Stack>
-      </FormGroup>
+      </FormGroup> */}
       <TextField
         autoComplete="off"
         autoCapitalize="off"
@@ -89,9 +85,9 @@ const TextInfoSection = () => {
           dispatch(setRequestedText({ ...requestedText, note: value }));
         }}
         multiline
-        maxRows={5}
+        rows={6.5}
       />
-      <LanguagePicker />
+      {/* <LanguagePicker /> */}
     </Stack>
   );
 };

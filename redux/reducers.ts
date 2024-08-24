@@ -71,8 +71,8 @@ const requestedTextSlice = createSlice({
   initialState: {
     client: "",
     text: "",
-    human: null,
-    language: null,
+    // human: null,
+    // language: null,
     note: "",
     theme: "",
     progress: "Pending",
@@ -89,8 +89,8 @@ const requestedTextSlice = createSlice({
       state = {
         client: "",
         text: "",
-        human: null,
-        language: null,
+        // human: null,
+        // language: null,
         note: "",
         theme: "",
         progress: "Pending",
@@ -184,3 +184,5 @@ const allClientsSlice = createSlice({
 
 export const { setClients } = allClientsSlice.actions;
 export const clients = allClientsSlice.reducer;
+
+

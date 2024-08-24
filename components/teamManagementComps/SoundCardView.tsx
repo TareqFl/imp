@@ -42,6 +42,7 @@ const SoundCardView = () => {
             name={`Female Voice ${index}`}
             human="Female"
             audio=""
+            id=""
           />
         ))}
       </Stack>

@@ -49,7 +49,7 @@ const SoundCard = ({
   };
 
   const handleSelectVoice = () => {
-    dispatch(setRequestedText({ ...requestText, audioId: id, audio }));
+    dispatch(setRequestedText({ ...requestText, audioId: id, audio, }));
   };
   return (
     <Paper

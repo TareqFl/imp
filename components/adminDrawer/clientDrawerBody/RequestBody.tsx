@@ -1,11 +1,11 @@
 import { Container } from "@mui/material";
 import React from "react";
-import PanelTable from "../tableComponents/CustomTable";
+import RequestsTable from "../requestTableComponents/RequestsTable";
 
 const RequestBody = () => {
   return (
     <Container maxWidth="xl">
-      <PanelTable />
+      <RequestsTable />
     </Container>
   );
 };
