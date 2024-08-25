@@ -17,13 +17,13 @@ const ParentDocKeyViewer = ({
 
   let componentToRender;
   if (docKeyView === "AssignedToView") {
-    componentToRender = <AssignedTableViewer assignedTo={assignedTo} />;
+    componentToRender = <AssignedTableViewer assignedTo={assignedTo} requestId={id}/>;
   } else if (docKeyView === "EventTypeView") {
-    componentToRender = <EventTableViewer eventType={theme} />;
+    componentToRender = <EventTableViewer eventType={theme} requestId={id}/>;
   } else if (docKeyView === "NoteView") {
-    componentToRender = <NoteTableViewer note={note} />;
+    componentToRender = <NoteTableViewer originalText={note} requestId={id}/>;
   } else if (docKeyView === "TextView") {
-    componentToRender = <TextTableViewer text={text} />;
+    componentToRender = <TextTableViewer originalText={text} requestId={id}/>;
   } else {
     componentToRender = <AllDocViewer viewedTableDoc={viewedTableDoc} />;
   }

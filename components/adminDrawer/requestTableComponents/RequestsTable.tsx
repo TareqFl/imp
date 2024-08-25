@@ -1,7 +1,7 @@
-//If Someone Said 
+//If Someone Said
 "use client";
 import * as React from "react";
-import { Column, RecieveRequestedText, TDocKeyView } from "@/const";
+import { Column, RecieveRequestedText, TApprove, TDocKeyView } from "@/const";
 import {
   Button,
   IconButton,
@@ -19,13 +19,17 @@ import {
 import CustomModal from "../../CustomModal";
 
 import { useAppSelector } from "@/redux/hooks";
-import { FaEye } from "react-icons/fa";
-import { logoColor } from "@/theme";
+
 import { FaDeleteLeft } from "react-icons/fa6";
 import { deleteDoc, doc } from "firebase/firestore";
 import { db } from "@/firebase";
 import { toast } from "react-toastify";
 import ParentDocKeyViewer from "./ParentDocKeyViewer";
+import { MdOutlinePendingActions } from "react-icons/md";
+import { RiProgress5Line } from "react-icons/ri";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
+import { ImCancelCircle } from "react-icons/im";
+import ApproveMenu from "@/components/menuButtons/ApproveMenu";
 
 const columns: readonly Column[] = [
   { id: "client", label: "Client" },
@@ -76,6 +80,7 @@ export default function RequestsTable() {
       text: "",
       theme: "",
       category: "",
+      approved: "Denied",
     });
   // modal to delete a document
   const [delete_, setDelete] = React.useState({
@@ -182,7 +187,7 @@ export default function RequestsTable() {
                               fullWidth
                               sx={{ justifyContent: "start", padding: 0 }}
                             >
-                              {value.substring(0, 8)}...
+                              {(value as string).substring(0, 8)}...
                             </Button>
                           ) : column.id === "note" ? (
                             <Button
@@ -195,7 +200,7 @@ export default function RequestsTable() {
                               fullWidth
                               sx={{ justifyContent: "start", padding: 0 }}
                             >
-                              {value.substring(0, 8)}...
+                              {(value as string).substring(0, 8)}...
                             </Button>
                           ) : column.id === "theme" ? (
                             <Button
@@ -208,7 +213,7 @@ export default function RequestsTable() {
                               fullWidth
                               sx={{ justifyContent: "start", padding: 0 }}
                             >
-                              {value.substring(0, 8)}...
+                              {(value as string).substring(0, 8)}...
                             </Button>
                           ) : column.id === "assignedTo" ? (
                             <Button
@@ -225,17 +230,10 @@ export default function RequestsTable() {
                             </Button>
                           ) : column.id === "action" ? (
                             <Stack direction={"row"} alignItems={"center"}>
-                              <IconButton
-                                onClick={() => {
-                                  setViewedTableDoc(
-                                    (prev) => (prev = typedRow)
-                                  );
-                                  setDocKeyView("AllDocViewer");
-                                  setOpen(true);
-                                }}
-                              >
-                                <FaEye color={logoColor} />
-                              </IconButton>
+                              <ApproveMenu
+                                requestId={typedRow.id}
+                                approved={typedRow.approved}
+                              />
                               <IconButton
                                 onClick={() =>
                                   setDelete({
@@ -264,17 +262,24 @@ export default function RequestsTable() {
                                   ? "info"
                                   : "primary"
                               }
+                              endIcon={
+                                row.progress === "Denied" ? (
+                                  <ImCancelCircle />
+                                ) : row.progress === "Done" ? (
+                                  <IoMdCheckmarkCircleOutline />
+                                ) : row.progress === "In Progress" ? (
+                                  <RiProgress5Line />
+                                ) : row.progress === "Pending" ? (
+                                  <MdOutlinePendingActions />
+                                ) : (
+                                  "primary"
+                                )
+                              }
                             >
                               {value}
                             </Button>
                           ) : column.id === "category" ? (
-                            <Button
-                              variant="text"
-                              fullWidth
-                              sx={{ justifyContent: "start", padding: 0 }}
-                            >
-                              {value}
-                            </Button>
+                            <Typography>{value}</Typography>
                           ) : (
                             (value as React.ReactNode)
                           )}

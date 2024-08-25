@@ -55,8 +55,8 @@ const clientsRequestsSlice = createSlice({
   name: "ClientsRequests",
   initialState: [] as Array<Data>,
   reducers: {
-    setClientsRequests: (state, action: PayloadAction<Array<Data>>) => {
-      state = action.payload;
+    setClientsRequests: (_state, action: PayloadAction<Array<Data>>) => {
+      return action.payload;
     },
   },
 });

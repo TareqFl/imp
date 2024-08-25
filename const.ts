@@ -114,6 +114,7 @@ export type VOICECATEGORY =
   | "Neutral";
 
 export type PROGRESS = "Done" | "Pending" | "In Progress" | "Denied";
+export type TApprove = "Approved" | "Denied";
 export interface Data {
   text: string;
   human: THuman;
@@ -124,6 +125,7 @@ export interface Data {
   note: string;
   language: string;
   client: string;
+  approved: TApprove;
 }
 export interface RecieveRequestedText extends Data {
   id: string;

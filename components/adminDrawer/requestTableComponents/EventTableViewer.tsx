@@ -1,6 +1,12 @@
 import React from "react";
 
-const EventTableViewer = ({ eventType }: { eventType: string }) => {
+const EventTableViewer = ({
+  eventType,
+  requestId,
+}: {
+  eventType: string;
+  requestId: string;
+}) => {
   return <div>{eventType}</div>;
 };
 

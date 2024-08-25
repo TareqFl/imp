@@ -169,6 +169,7 @@ export default function ControlPanelDrawer({
             text,
             assignedTo,
             category,
+            approved,
           } = newDock;
           newDocs.push({
             id: doc.id,
@@ -181,6 +182,7 @@ export default function ControlPanelDrawer({
             text,
             assignedTo,
             category,
+            approved,
             date: new Date(docDate.seconds * 1000).toLocaleDateString(),
           });
         });

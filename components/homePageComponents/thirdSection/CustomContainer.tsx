@@ -54,15 +54,6 @@ const CustomContainer = () => {
         hideProgressBar: true,
       });
 
-    // if (!language)
-    //   return toast("Please pick a language before you submit", {
-    //     position: "bottom-left",
-    //     theme: "colored",
-    //     type: "error",
-    //     autoClose: 1500,
-    //     hideProgressBar: true,
-    //   });
-
     setIsPending(true);
 
     const { email } = user;
@@ -91,6 +82,7 @@ const CustomContainer = () => {
         language,
         client: email!,
         date: Timestamp.now(),
+        approved: false,
       });
       toast("Request Sent Sccussfully", {
         position: "bottom-left",

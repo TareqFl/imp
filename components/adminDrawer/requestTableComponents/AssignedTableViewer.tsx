@@ -4,7 +4,13 @@ import { useAppSelector } from "@/redux/hooks";
 import { Stack, TextField } from "@mui/material";
 import React from "react";
 
-const AssignedTableViewer = ({ assignedTo }: { assignedTo: string }) => {
+const AssignedTableViewer = ({
+  assignedTo,
+  requestId,
+}: {
+  assignedTo: string;
+  requestId: string;
+}) => {
   const team = useAppSelector((state) => state.team);
   const [filterMember, setFilterMember] =
     React.useState<Array<TeamMember>>(team);
