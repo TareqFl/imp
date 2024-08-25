@@ -14,25 +14,22 @@ import { toast } from "react-toastify";
 const soundCardsSlice = createSlice({
   name: "SoundCards",
   initialState: {
-    initialShuffle: [] as SOUNDCARDS,
+    allCards: [] as SOUNDCARDS,
     filteredSoundCards: [] as SOUNDCARDS,
   },
   reducers: {
     GenSoundCards: (state, action: PayloadAction<SOUNDCARDS>) => {
-      const initialShuffle = action.payload;
-      state = { ...state, initialShuffle };
-      return state;
+      const { payload } = action;
+      state.allCards = payload;
     },
 
     filterSoundCards: (state, action: PayloadAction<SOUNDCARDS>) => {
-      const filteredSoundCards = action.payload;
-      state = { ...state, filteredSoundCards };
-      return state;
+      const { payload } = action;
+      state.filteredSoundCards = payload;
     },
     resetFilter: (state) => {
-      const { initialShuffle } = state;
-      state = { ...state, filteredSoundCards: initialShuffle };
-      return state;
+      const { allCards } = state;
+      state.allCards = allCards;
     },
   },
 });
@@ -192,7 +189,7 @@ const audioPlayerSlice = createSlice({
     audioId: "",
     audioLink: "",
     isPlaying: false,
-    isLoading: true,
+    isLoading: false,
   },
   reducers: {
     setAudioId: (state, action: PayloadAction<string>) => {

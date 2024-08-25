@@ -1,7 +1,8 @@
 "use client";
 
+import { auth } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { signOutUser } from "@/redux/reducers";
+
 import {
   Avatar,
   Box,
@@ -11,6 +12,7 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
+import { signOut } from "firebase/auth";
 
 import React from "react";
 
@@ -32,8 +34,8 @@ const UserAvatar = () => {
   const settings = ["Logout"];
   if (userUI === null) {
     return <></>;
-  } else{
-    const {email,photoURL,user} = userUI
+  } else {
+    const { email, photoURL, user } = userUI;
     return (
       <Box sx={{ flexGrow: 0 }}>
         <Tooltip title="Open settings">
@@ -65,7 +67,7 @@ const UserAvatar = () => {
             <MenuItem
               key={setting}
               onClick={handleCloseUserMenu}
-              onClickCapture={() => dispatch(signOutUser())}
+              onClickCapture={() => signOut(auth)}
             >
               <Typography textAlign="center">{setting}</Typography>
             </MenuItem>
@@ -74,8 +76,6 @@ const UserAvatar = () => {
       </Box>
     );
   }
-
-
 };
 
 export default UserAvatar;

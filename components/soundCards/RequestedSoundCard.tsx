@@ -1,8 +1,19 @@
 "use client";
 import { SOUNDCARD } from "@/const";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { setAudioId, setAudioLink, setIsPlaying } from "@/redux/reducers";
-import { IconButton, Paper, Stack, Typography } from "@mui/material";
+import {
+  setAudioId,
+  setAudioLink,
+  setIsLoading,
+  setIsPlaying,
+} from "@/redux/reducers";
+import {
+  CircularProgress,
+  IconButton,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
 import React from "react";
 import { IoPlay, IoPause } from "react-icons/io5";
 import Flag from "react-world-flags";
@@ -12,7 +23,7 @@ type SC = SOUNDCARD | undefined;
 const RequestedSoundCard = () => {
   const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedText);
-  const allCards = useAppSelector((state) => state.soundCards.initialShuffle);
+  const { allCards } = useAppSelector((state) => state.soundCards);
   const audioPlayer = useAppSelector((state) => state.audioPlayer);
   const [soundCard, setSoundCard] = React.useState<SC>({
     category: "",
@@ -26,7 +37,7 @@ const RequestedSoundCard = () => {
   });
 
   const { audio, audioId } = requestedText;
-  const { isPlaying } = audioPlayer;
+  const { isPlaying, isLoading } = audioPlayer;
 
   React.useEffect(() => {
     const foundCardIndex = allCards.findIndex((c) => c.id === audioId);
@@ -36,9 +47,10 @@ const RequestedSoundCard = () => {
 
   const handlePlayPause = () => {
     if (audioId !== audioPlayer.audioId) {
+      dispatch(setIsLoading(true));
+      dispatch(setIsPlaying(false));
       dispatch(setAudioId(audioId));
       dispatch(setAudioLink(audio));
-      dispatch(setIsPlaying(true));
     } else {
       dispatch(setIsPlaying(!isPlaying));
     }
@@ -105,7 +117,9 @@ const RequestedSoundCard = () => {
             </Stack>
           </Stack>
           <IconButton size="small" onClick={handlePlayPause}>
-            {isPlaying && audioId === audioPlayer.audioId ? (
+            {audioId === audioPlayer.audioId && isLoading ? (
+              <CircularProgress size={14} />
+            ) : audioId === audioPlayer.audioId && isPlaying ? (
               <IoPause fill="#303030" />
             ) : (
               <IoPlay fill="#303030" />

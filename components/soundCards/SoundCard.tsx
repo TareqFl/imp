@@ -4,11 +4,19 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   setAudioId,
   setAudioLink,
+  setIsLoading,
   setIsPlaying,
   setRequestedText,
 } from "@/redux/reducers";
 import { CSSObject } from "@emotion/react";
-import { Button, IconButton, Paper, Stack, Typography } from "@mui/material";
+import {
+  Button,
+  CircularProgress,
+  IconButton,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
 import React from "react";
 import { GiCheckMark } from "react-icons/gi";
 import { IoPlay, IoPause } from "react-icons/io5";
@@ -33,14 +41,17 @@ const SoundCard = ({
 }: SOUNDCARDPROPS) => {
   const dispatch = useAppDispatch();
   const requestText = useAppSelector((state) => state.requestedText);
-  const { isPlaying, audioId } = useAppSelector((state) => state.audioPlayer);
+  const { isPlaying, audioId, isLoading } = useAppSelector(
+    (state) => state.audioPlayer
+  );
   const [hovered, setHovered] = React.useState(false);
 
   const handlePlayPause = () => {
     if (audioId !== id) {
+      dispatch(setIsLoading(true));
+      dispatch(setIsPlaying(false));
       dispatch(setAudioId(id));
       dispatch(setAudioLink(audio));
-      dispatch(setIsPlaying(true));
     } else {
       dispatch(setIsPlaying(!isPlaying));
     }
@@ -124,7 +135,9 @@ const SoundCard = ({
           </Stack>
         </Stack>
         <IconButton size="small" onClick={handlePlayPause}>
-          {isPlaying && audioId === id ? (
+          {audioId === id && isLoading ? (
+            <CircularProgress size={14} />
+          ) : audioId === id && isPlaying ? (
             <IoPause fill="#303030" />
           ) : (
             <IoPlay fill="#303030" />

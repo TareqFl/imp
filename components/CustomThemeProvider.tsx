@@ -31,11 +31,14 @@ export default function ThemeModeProvider({
   useEffect(() => {
     (async () => {
       onAuthStateChanged(auth, (user) => {
+        if (!user) {
+          return dispatch(signOutUser());
+        }
         const { displayName, email, photoURL } = user as User;
         const signedInUser = { email, photoURL, user: displayName } as UserType;
-        if (user) return dispatch(signInUser(signedInUser));
-        dispatch(signOutUser());
+        dispatch(signInUser(signedInUser));
       });
+      // SoundCards Collection
       onSnapshot(collection(db, "soundCards"), async (docs) => {
         let soundCards = [] as SOUNDCARDS;
 

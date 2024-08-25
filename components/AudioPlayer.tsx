@@ -1,21 +1,40 @@
 "use client";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { setIsPlaying } from "@/redux/reducers";
+import {
+  setAudioId,
+  setAudioLink,
+  setIsLoading,
+  setIsPlaying,
+} from "@/redux/reducers";
 import React from "react";
 
 const AudioPlayer = () => {
   const dispatch = useAppDispatch();
-  const { audioLink, isLoading, isPlaying } = useAppSelector(
-    (state) => state.audioPlayer
-  );
+  const { audioLink, isPlaying } = useAppSelector((state) => state.audioPlayer);
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   React.useEffect(() => {
     if (audioRef.current) {
+      dispatch(setIsPlaying(false));
+
+      dispatch(setAudioId(""));
+      dispatch(setAudioLink(""));
+    }
+  }, []);
+
+  React.useEffect(() => {
+    const handleCanPlay = () => {
+      dispatch(setIsPlaying(true));
+      dispatch(setIsLoading(false));
+    };
+    if (audioRef.current) {
       audioRef.current.src = audioLink;
+      audioRef.current.addEventListener("canplay", handleCanPlay);
     }
     return () => {
+      audioRef.current?.removeEventListener("canplay", handleCanPlay);
       audioRef.current?.pause();
+
       dispatch(setIsPlaying(false));
     };
   }, [audioLink]);
@@ -30,10 +49,6 @@ const AudioPlayer = () => {
         audioRef.current.pause();
       }
     }
-
-    return () => {
-      audioRef.current?.pause();
-    };
   }, [isPlaying]);
 
   return <audio ref={audioRef} />;

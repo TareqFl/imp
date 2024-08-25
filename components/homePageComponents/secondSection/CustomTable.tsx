@@ -13,7 +13,7 @@ import { filterSoundCards, resetFilter } from "@/redux/reducers";
 
 const CustomTable = () => {
   const dispatch = useAppDispatch();
-  const { initialShuffle } = useAppSelector((state) => state.soundCards);
+  const { allCards } = useAppSelector((state) => state.soundCards);
 
   const initialState: IFilter = {
     filterSex: "All",
@@ -52,7 +52,7 @@ const CustomTable = () => {
     if (filterSex === "All" && lang === "All" && filterCategories === "All") {
       dispatch(resetFilter());
     } else {
-      const newCardsFilter = initialShuffle.filter((card) => {
+      const newCardsFilter = allCards.filter((card) => {
         if (
           filterSex === "All" &&
           lang !== "All" &&
@@ -87,7 +87,7 @@ const CustomTable = () => {
       });
       dispatch(filterSoundCards(newCardsFilter));
     }
-  }, [filtering, initialShuffle, filterSex, lang, filterCategories]);
+  }, [filtering, allCards, filterSex, lang, filterCategories]);
 
   return (
     <Container maxWidth={"md"}>

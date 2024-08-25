@@ -14,9 +14,7 @@ import { resetRequestedText } from "@/redux/reducers";
 const CustomContainer = () => {
   const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedText);
-  const allSoundCards = useAppSelector(
-    (state) => state.soundCards.initialShuffle
-  );
+  const allSoundCards = useAppSelector((state) => state.soundCards.allCards);
   const user = useAppSelector((state) => state.user);
   const { theme, text, note, audioId } = requestedText;
 
