@@ -21,6 +21,7 @@ const soundCardsSlice = createSlice({
     GenSoundCards: (state, action: PayloadAction<SOUNDCARDS>) => {
       const { payload } = action;
       state.allCards = payload;
+      state.filteredSoundCards = payload;
     },
 
     filterSoundCards: (state, action: PayloadAction<SOUNDCARDS>) => {
@@ -29,7 +30,7 @@ const soundCardsSlice = createSlice({
     },
     resetFilter: (state) => {
       const { allCards } = state;
-      state.allCards = allCards;
+      state.filteredSoundCards = allCards;
     },
   },
 });
@@ -56,7 +57,6 @@ const clientsRequestsSlice = createSlice({
   reducers: {
     setClientsRequests: (state, action: PayloadAction<Array<Data>>) => {
       state = action.payload;
-      return state;
     },
   },
 });
@@ -69,8 +69,7 @@ const requestedTextSlice = createSlice({
   initialState: {
     client: "",
     text: "",
-    // human: null,
-    // language: null,
+
     note: "",
     theme: "",
     progress: "Pending",
