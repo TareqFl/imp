@@ -1,20 +1,37 @@
-import { logoColor } from "@/theme";
-import { GraphicEqRounded } from "@mui/icons-material";
-import { Stack, Typography } from "@mui/material";
-import React from "react";
+"use client";
 
-const Logo = () => (
+import { Stack, SxProps, Theme, Typography } from "@mui/material";
+import React from "react";
+import { Bars } from "react-loader-spinner";
+
+const Logo = ({
+  sx,
+  color,
+  component,
+}: {
+  sx: SxProps<Theme>;
+  color: string;
+  component: "a" | "div";
+}) => (
   <Stack
     flexDirection={"row"}
     alignItems={"center"}
     justifyContent={"center"}
     gap={1}
   >
-    <GraphicEqRounded fontSize="large" sx={{ fill: logoColor, fontSize: 40 }} />
+    <Bars
+      height="40"
+      width="20"
+      color={color}
+      ariaLabel="bars-loading"
+      wrapperStyle={{}}
+      visible={true}
+    />
     <Typography
       variant="h4"
-      component="div"
-      sx={{ color: logoColor, fontWeight: "bold" }}
+      component={component}
+      href="/controlPanel"
+      sx={{ ...sx, textDecoration: "none" }}
     >
       I.M.P Studio
     </Typography>

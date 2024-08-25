@@ -7,7 +7,7 @@ import { db } from "@/firebase";
 
 import { addDoc, collection, Timestamp } from "firebase/firestore";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { User } from "firebase/auth";
+
 import { toast } from "react-toastify";
 import { resetRequestedText } from "@/redux/reducers";
 
@@ -67,7 +67,7 @@ const CustomContainer = () => {
 
     setIsPending(true);
 
-    const { email } = JSON.parse(user) as User;
+    const { email } = user;
 
     try {
       const requestsCollectionRef = collection(db, "requests");

@@ -11,12 +11,12 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import { User } from "firebase/auth";
+
 import React from "react";
 
 const UserAvatar = () => {
   const dispatch = useAppDispatch();
-  const userString = useAppSelector((state) => state.user);
+  const userUI = useAppSelector((state) => state.user);
 
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(
     null
@@ -30,50 +30,52 @@ const UserAvatar = () => {
     setAnchorElUser(null);
   };
   const settings = ["Logout"];
-  if (userString === null) {
+  if (userUI === null) {
     return <></>;
+  } else{
+    const {email,photoURL,user} = userUI
+    return (
+      <Box sx={{ flexGrow: 0 }}>
+        <Tooltip title="Open settings">
+          <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+            {photoURL === null ? (
+              <Avatar>{user![0] as string}</Avatar>
+            ) : (
+              <Avatar alt={user as string} src={photoURL} />
+            )}
+          </IconButton>
+        </Tooltip>
+        <Menu
+          sx={{ mt: "45px" }}
+          id="menu-appbar"
+          anchorEl={anchorElUser}
+          anchorOrigin={{
+            vertical: "top",
+            horizontal: "right",
+          }}
+          keepMounted
+          transformOrigin={{
+            vertical: "top",
+            horizontal: "right",
+          }}
+          open={Boolean(anchorElUser)}
+          onClose={handleCloseUserMenu}
+        >
+          {settings.map((setting) => (
+            <MenuItem
+              key={setting}
+              onClick={handleCloseUserMenu}
+              onClickCapture={() => dispatch(signOutUser())}
+            >
+              <Typography textAlign="center">{setting}</Typography>
+            </MenuItem>
+          ))}
+        </Menu>
+      </Box>
+    );
   }
 
-  const user = JSON.parse(userString ? userString : "") as User;
-  return (
-    <Box sx={{ flexGrow: 0 }}>
-      <Tooltip title="Open settings">
-        <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-          {user.photoURL === null ? (
-            <Avatar>{user.displayName![0] as string}</Avatar>
-          ) : (
-            <Avatar alt={user.displayName as string} src={user.photoURL} />
-          )}
-        </IconButton>
-      </Tooltip>
-      <Menu
-        sx={{ mt: "45px" }}
-        id="menu-appbar"
-        anchorEl={anchorElUser}
-        anchorOrigin={{
-          vertical: "top",
-          horizontal: "right",
-        }}
-        keepMounted
-        transformOrigin={{
-          vertical: "top",
-          horizontal: "right",
-        }}
-        open={Boolean(anchorElUser)}
-        onClose={handleCloseUserMenu}
-      >
-        {settings.map((setting) => (
-          <MenuItem
-            key={setting}
-            onClick={handleCloseUserMenu}
-            onClickCapture={() => dispatch(signOutUser())}
-          >
-            <Typography textAlign="center">{setting}</Typography>
-          </MenuItem>
-        ))}
-      </Menu>
-    </Box>
-  );
+
 };
 
 export default UserAvatar;

@@ -10,7 +10,7 @@ import { BsLinkedin } from "react-icons/bs";
 const FooterLeft = () => {
   return (
     <Stack gap={2} alignItems={"start"}>
-      <Logo />
+      <Logo sx={{ color: logoColor, fontWeight: "bold" }} color={logoColor} component="div"/>
       <Stack gap={0.5}>
         <Typography>hellp@imp.com</Typography>
         <Typography>

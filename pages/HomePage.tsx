@@ -17,10 +17,14 @@ const ThirdSection = dynamic(
 const NavBar = dynamic(() => import("@/components/navBar/NavBar"), {
   ssr: false,
 });
+const AudioPlayer = dynamic(() => import("@/components/AudioPlayer"), {
+  ssr: false,
+});
 
 const HomePage = () => {
   return (
     <div>
+      <AudioPlayer />
       <NavBar />
       <Spacer sx={{ height: 64, flex: 1 }} />
       <Container

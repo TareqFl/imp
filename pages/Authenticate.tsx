@@ -1,4 +1,5 @@
 import Logo from "@/components/Logo";
+import { logoColor } from "@/theme";
 import { Box, Paper, Stack, Typography, Link } from "@mui/material";
 import dynamic from "next/dynamic";
 import React from "react";
@@ -18,7 +19,11 @@ const Authenticate = () => {
       }}
     >
       <Stack alignItems={"center"} justifyContent={"center"} gap={4}>
-        <Logo />
+        <Logo
+          color={logoColor}
+          sx={{ fontWeight: "bold", color: logoColor }}
+          component="div"
+        />
 
         <Paper elevation={4} sx={{ borderRadius: 4 }}>
           <Box

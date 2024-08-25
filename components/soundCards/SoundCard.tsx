@@ -1,7 +1,12 @@
 "use client";
 import { SOUNDCARD } from "@/const";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { setRequestedText } from "@/redux/reducers";
+import {
+  setAudioId,
+  setAudioLink,
+  setIsPlaying,
+  setRequestedText,
+} from "@/redux/reducers";
 import { CSSObject } from "@emotion/react";
 import { Button, IconButton, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
@@ -28,29 +33,24 @@ const SoundCard = ({
 }: SOUNDCARDPROPS) => {
   const dispatch = useAppDispatch();
   const requestText = useAppSelector((state) => state.requestedText);
+  const { isPlaying, audioId } = useAppSelector((state) => state.audioPlayer);
   const [hovered, setHovered] = React.useState(false);
-  const [isPlaying, setIsPlaying] = React.useState(false);
-  const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   const handlePlayPause = () => {
-    if (!audioRef.current) {
-      audioRef.current = new Audio(audio);
-    }
-
-    if (isPlaying) {
-      audioRef.current.pause();
-    } else if (requestText.audioId !== id) {
-      audioRef.current.pause();
+    if (audioId !== id) {
+      dispatch(setAudioId(id));
+      dispatch(setAudioLink(audio));
+      dispatch(setIsPlaying(true));
     } else {
-      audioRef.current.play();
+      dispatch(setIsPlaying(!isPlaying));
     }
-
-    setIsPlaying(!isPlaying);
   };
 
+  // Select Voice Card for Client Requested Text
   const handleSelectVoice = () => {
-    dispatch(setRequestedText({ ...requestText, audioId: id, audio, }));
+    dispatch(setRequestedText({ ...requestText, audioId: id, audio }));
   };
+
   return (
     <Paper
       elevation={hovered ? 4 : 0}
@@ -124,7 +124,11 @@ const SoundCard = ({
           </Stack>
         </Stack>
         <IconButton size="small" onClick={handlePlayPause}>
-          {isPlaying ? <IoPause fill="#303030" /> : <IoPlay fill="#303030" />}
+          {isPlaying && audioId === id ? (
+            <IoPause fill="#303030" />
+          ) : (
+            <IoPlay fill="#303030" />
+          )}
         </IconButton>
       </Stack>
       {/* Match Audio id with the voice Card Id */}

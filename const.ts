@@ -154,11 +154,14 @@ export type TRequestedText = {
   audio: string;
   audioId: string;
 };
-
+// to use in UI
 export interface UserType {
   user: string;
   email: string;
+  photoURL: string;
 }
+
+// to register on db
 export interface UserProvider {
   user: string;
   email: string;

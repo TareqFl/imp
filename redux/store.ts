@@ -10,10 +10,12 @@ import {
   teamViewer,
   user,
   clients,
+  audioPlayer,
 } from "./reducers";
 
 export const store = configureStore({
   reducer: {
+    audioPlayer,
     clients,
     soundCards,
     requestedText,

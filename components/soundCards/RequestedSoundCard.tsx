@@ -1,6 +1,7 @@
 "use client";
 import { SOUNDCARD } from "@/const";
-import { useAppSelector } from "@/redux/hooks";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { setAudioId, setAudioLink, setIsPlaying } from "@/redux/reducers";
 import { IconButton, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
 import { IoPlay, IoPause } from "react-icons/io5";
@@ -9,10 +10,10 @@ import Flag from "react-world-flags";
 type SC = SOUNDCARD | undefined;
 
 const RequestedSoundCard = () => {
+  const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedText);
   const allCards = useAppSelector((state) => state.soundCards.initialShuffle);
-  const { audio, audioId } = requestedText;
-
+  const audioPlayer = useAppSelector((state) => state.audioPlayer);
   const [soundCard, setSoundCard] = React.useState<SC>({
     category: "",
     code: "",
@@ -24,31 +25,23 @@ const RequestedSoundCard = () => {
     id: "",
   });
 
-  const [hovered, setHovered] = React.useState(false);
-  const [isPlaying, setIsPlaying] = React.useState(false);
-  const audioRef = React.useRef<HTMLAudioElement | null>(null);
+  const { audio, audioId } = requestedText;
+  const { isPlaying } = audioPlayer;
 
   React.useEffect(() => {
     const foundCardIndex = allCards.findIndex((c) => c.id === audioId);
     const foundCard = allCards[foundCardIndex];
     setSoundCard((prev) => (prev = foundCard));
-
-    audioRef.current = null;
-    audioRef.current = new Audio(audio);
   }, [audio]);
 
-  const handlePlayPause = async () => {
-    if (!audioRef.current) {
-      audioRef.current = new Audio(audio);
-    }
-
-    if (isPlaying) {
-      audioRef.current.pause();
+  const handlePlayPause = () => {
+    if (audioId !== audioPlayer.audioId) {
+      dispatch(setAudioId(audioId));
+      dispatch(setAudioLink(audio));
+      dispatch(setIsPlaying(true));
     } else {
-      audioRef.current.play();
+      dispatch(setIsPlaying(!isPlaying));
     }
-
-    setIsPlaying(!isPlaying);
   };
 
   const RequestedCardContents = (soundCard: SC) => {
@@ -112,7 +105,11 @@ const RequestedSoundCard = () => {
             </Stack>
           </Stack>
           <IconButton size="small" onClick={handlePlayPause}>
-            {isPlaying ? <IoPause fill="#303030" /> : <IoPlay fill="#303030" />}
+            {isPlaying && audioId === audioPlayer.audioId ? (
+              <IoPause fill="#303030" />
+            ) : (
+              <IoPlay fill="#303030" />
+            )}
           </IconButton>
         </Stack>
       </>
@@ -121,7 +118,6 @@ const RequestedSoundCard = () => {
 
   return (
     <Paper
-      // elevation={hovered ? 4 : 0}
       variant="outlined"
       sx={{
         height: 100,
@@ -139,8 +135,6 @@ const RequestedSoundCard = () => {
           marginBottom: "auto",
         },
       }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
     >
       {soundCard ? (
         <RequestedCardContents {...soundCard} />

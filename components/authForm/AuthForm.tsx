@@ -117,7 +117,7 @@ const AuthForm = () => {
   // Register in firebase not finished
   const handleEmailAndPassword = async () => {
     try {
-      dispatch(signInUser(JSON.stringify({ displayName: email, email })));
+      dispatch(signInUser({ user: email, email, photoURL: user[0] }));
       router.push("/client");
       dispatch(
         setSnackBar({

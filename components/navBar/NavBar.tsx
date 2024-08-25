@@ -9,6 +9,7 @@ import NavButton from "./NavButton";
 import UserAvatar from "../UserAvatar";
 import Services from "../menuButtons/Services";
 import UseCases from "../menuButtons/UseCases";
+import Logo from "../Logo";
 
 export default function NavBar() {
   return (
@@ -16,26 +17,11 @@ export default function NavBar() {
       <AppBar position="static">
         <Container maxWidth={"xl"}>
           <Toolbar>
-            <Stack
-              flexDirection={"row"}
-              alignItems={"center"}
-              justifyContent={"center"}
-              gap={1}
-            >
-              <GraphicEqRounded fontSize="large" />
-
-              <Typography
-                variant="h4"
-                component="a"
-                href="/controlPanel"
-                style={{
-                  textDecoration: "none",
-                  color: "white",
-                }}
-              >
-                I.M.P Studio
-              </Typography>
-            </Stack>
+            <Logo
+              sx={{ color: "white", fontWeight: "bold" }}
+              color="#fff"
+              component="a"
+            />
             <Stack flex={1} flexDirection={"row"}>
               <Stack
                 flex={1}

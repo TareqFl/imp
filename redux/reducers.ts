@@ -6,6 +6,7 @@ import {
   TeamMember,
   TRequestedText,
   TTEAM_VIEWER,
+  UserType,
 } from "@/const";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { toast } from "react-toastify";
@@ -108,10 +109,10 @@ export const requestedText = requestedTextSlice.reducer;
 
 const userSlice = createSlice({
   name: "User",
-  initialState: null as null | string,
+  initialState: null as null | UserType,
   reducers: {
-    signInUser: (state, action: PayloadAction<string>) => {
-      state = action.payload as string;
+    signInUser: (state, action: PayloadAction<UserType | null>) => {
+      state = action.payload;
       return state;
     },
     signOutUser: (state) => {
@@ -185,4 +186,34 @@ const allClientsSlice = createSlice({
 export const { setClients } = allClientsSlice.actions;
 export const clients = allClientsSlice.reducer;
 
+const audioPlayerSlice = createSlice({
+  name: "audioPlayer",
+  initialState: {
+    audioId: "",
+    audioLink: "",
+    isPlaying: false,
+    isLoading: true,
+  },
+  reducers: {
+    setAudioId: (state, action: PayloadAction<string>) => {
+      const { payload } = action;
+      state.audioId = payload;
+    },
+    setAudioLink: (state, action: PayloadAction<string>) => {
+      const { payload } = action;
+      state.audioLink = payload;
+    },
+    setIsPlaying: (state, action: PayloadAction<boolean>) => {
+      const { payload } = action;
+      state.isPlaying = payload;
+    },
+    setIsLoading: (state, action: PayloadAction<boolean>) => {
+      const { payload } = action;
+      state.isLoading = payload;
+    },
+  },
+});
 
+export const { setAudioLink, setIsLoading, setIsPlaying, setAudioId } =
+  audioPlayerSlice.actions;
+export const audioPlayer = audioPlayerSlice.reducer;
