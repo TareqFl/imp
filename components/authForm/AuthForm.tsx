@@ -1,9 +1,12 @@
-// "If Someone Said";
+// If Someone Said
 "use client";
 import {
   Button,
   Checkbox,
   Divider,
+  IconButton,
+  InputAdornment,
+  OutlinedInput,
   Stack,
   TextField,
   Typography,
@@ -23,6 +26,7 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { AddUserType } from "@/const";
 
 import { toast } from "react-toastify";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 
 const RepeatedButton = ({
   icon,
@@ -52,9 +56,10 @@ const RepeatedButton = ({
 
 const AuthForm = () => {
   const router = useRouter();
+  const [showPassword, setShowPassword] = React.useState(false);
   const [authFormType, setAuthFormType] = React.useState<
-    "Sign In" | "Create Account"
-  >("Create Account");
+    "Sign In" | "Register Account"
+  >("Register Account");
   const [form, setForm] = useState<AddUserType>({
     user: "tareq",
     email: "tareq.fleyfel@gmail.com",
@@ -79,33 +84,88 @@ const AuthForm = () => {
       }
       // const token = credential.accessToken;
       // The signed-in user info.
-      const user = result.user;
+      const userProivder = result.user;
       // IdP data available using getAdditionalUserInfo(result)
       // ...
 
-      const { displayName, email } = user;
-      const docRef = doc(db, "members", user.email!);
+      const { displayName, email } = userProivder;
+      const docRef = doc(db, "members", userProivder.email!);
       const docSnap = await getDoc(docRef);
-      if (!docSnap.exists()) {
+
+      // if snap exists check if client or not
+      if (docSnap.exists()) {
+        const { isAdmin, isTeam, user } = docSnap.data() as {
+          user: string;
+          email: string;
+          isAdmin: boolean;
+          isTeam: boolean;
+          isClient: boolean;
+        };
+
+        if (isAdmin) {
+          router.replace("/controlPanel/");
+          return toast(`Welcome ${user} 🎉🎊`, {
+            position: "bottom-left",
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            theme: "colored",
+            type: "default",
+            delay: 1500,
+            autoClose: 2000,
+          });
+        } else if (isTeam) {
+          router.replace("/controlPanel/team");
+          return toast(`Welcome ${user} 🎉🎊`, {
+            position: "bottom-left",
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            theme: "colored",
+            type: "default",
+            delay: 1500,
+            autoClose: 2000,
+          });
+        } else if (isClient) {
+          router.replace("/");
+          return toast(`Welcome ${user} 🎉🎊`, {
+            position: "bottom-left",
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            theme: "colored",
+            type: "default",
+            delay: 1500,
+            autoClose: 2000,
+          });
+        }
+      } else {
         const userEntry = {
           user: displayName!,
           email: email!,
           isClient: true,
+          isAdmin: false,
+          isTeam: false,
         };
         await setDoc(docRef, userEntry);
+        router.replace("/");
       }
-
-      router.replace("/");
     } catch (err) {
       const error = err as any;
-      // Handle Errors here.
-      const errorCode = error.code;
-      const errorMessage = error.message;
-      toast(errorMessage);
-      // The email of the user's account used.
-      const email = error.customData.email;
-      // The AuthCredential type that was used.
-      const credential = GoogleAuthProvider.credentialFromError(error);
+      // toast(`Something Went Wrong please try again ${error.message}`, {
+      toast(`${error.message}`, {
+        position: "bottom-left",
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "colored",
+        type: "error",
+        autoClose: 3000,
+      });
     }
   };
 
@@ -115,7 +175,7 @@ const AuthForm = () => {
       const docRef = doc(db, "members", email);
       const docSnap = await getDoc(docRef);
 
-      if (authFormType === "Create Account" && !docSnap.exists()) {
+      if (authFormType === "Register Account" && !docSnap.exists()) {
         await createUserWithEmailAndPassword(auth, email, password);
         const userEntry = {
           user,
@@ -123,6 +183,7 @@ const AuthForm = () => {
           isClient,
         };
         await setDoc(docRef, userEntry);
+        router.replace("/");
         return toast(`Welcome ${user} 🎉🎊`, {
           position: "bottom-left",
           hideProgressBar: false,
@@ -135,35 +196,17 @@ const AuthForm = () => {
           autoClose: 2000,
         });
       }
-      if (authFormType === "Create Account" && docSnap.exists()) {
+      if (authFormType === "Register Account" && docSnap.exists()) {
         return toast("Email is already Registered", {
           position: "bottom-left",
           theme: "colored",
           type: "error",
         });
       }
-      // if (authFormType === "Sign In" && !docSnap.exists()) {
-      //   await signInWithEmailAndPassword(auth, email, password);
 
-      //   const userEntry = {
-      //     email,
-      //     isClient,
-      //   };
-      //   await setDoc(docRef, userEntry);
-      //   return toast(`Welcome ${email} 🎉🎊`, {
-      //     position: "bottom-left",
-      //     hideProgressBar: false,
-      //     closeOnClick: false,
-      //     pauseOnHover: true,
-      //     draggable: true,
-      //     theme: "colored",
-      //     type: "default",
-      //     delay: 1500,
-      //     autoClose: 2000,
-      //   });
-      // }
       if (authFormType === "Sign In" && docSnap.exists()) {
         await signInWithEmailAndPassword(auth, email, password);
+        router.replace("/");
         return toast(`Welcome ${docSnap.data().user} 🎉🎊`, {
           position: "bottom-left",
           hideProgressBar: false,
@@ -188,11 +231,17 @@ const AuthForm = () => {
 
   const handleChangeFormType = () => {
     if (authFormType === "Sign In") {
-      setAuthFormType((prev) => (prev = "Create Account"));
+      setAuthFormType((prev) => (prev = "Register Account"));
     } else {
       setAuthFormType((prev) => (prev = "Sign In"));
     }
   };
+  const handleMouseDownPassword = (
+    event: React.MouseEvent<HTMLButtonElement>
+  ) => {
+    event.preventDefault();
+  };
+
   return (
     <React.Fragment>
       <Stack gap={1}>
@@ -227,6 +276,7 @@ const AuthForm = () => {
         />
         <TextField
           name="email"
+          type="email"
           value={email}
           onChange={(e) =>
             setForm((prev) => ({ ...prev, email: e.target.value }))
@@ -234,16 +284,34 @@ const AuthForm = () => {
           label={"Email"}
           fullWidth
         />
-        <TextField
-          name="password"
-          value={password}
-          // type="password"
-          onChange={(e) =>
-            setForm((prev) => ({ ...prev, password: e.target.value }))
-          }
-          label={"Password"}
-          fullWidth
-        />
+        <Stack
+          direction={"row"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
+        >
+          <OutlinedInput
+            id="outlined-adornment-password"
+            type={showPassword ? "text" : "password"}
+            label="Password"
+            fullWidth
+            endAdornment={
+              <InputAdornment position="end">
+                <IconButton
+                  aria-label="toggle password visibility"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  onMouseDown={handleMouseDownPassword}
+                  edge="end"
+                >
+                  {showPassword ? <Visibility /> : <VisibilityOff />}
+                </IconButton>
+              </InputAdornment>
+            }
+            value={password}
+            onChange={(e) =>
+              setForm((prev) => ({ ...prev, password: e.target.value }))
+            }
+          />
+        </Stack>
         <Stack
           flexDirection={"row"}
           alignItems={"center"}
@@ -263,7 +331,7 @@ const AuthForm = () => {
           alignItems={"center"}
           justifyContent={"center"}
         >
-          {authFormType === "Create Account" ? (
+          {authFormType === "Register Account" ? (
             <Typography> Already have an account?</Typography>
           ) : (
             <Typography> Dont have an account?</Typography>
@@ -275,7 +343,9 @@ const AuthForm = () => {
             }}
             onClick={handleChangeFormType}
           >
-            {authFormType === "Create Account" ? "Sign In" : "Create Account"}
+            {authFormType === "Register Account"
+              ? "Sign In"
+              : "Register Account"}
           </Button>
         </Stack>
       </Stack>

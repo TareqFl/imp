@@ -1,4 +1,4 @@
-import { GraphicEqRounded } from "@mui/icons-material";
+// import { GraphicEqRounded } from "@mui/icons-material";
 import { Stack, Typography } from "@mui/material";
 import React from "react";
 import Logo from "../Logo";
@@ -6,21 +6,27 @@ import { FaYoutube } from "react-icons/fa";
 import { ImFacebook2 } from "react-icons/im";
 import { logoColor } from "@/theme";
 import { BsLinkedin } from "react-icons/bs";
+import TermsPolicy from "./TermsService";
+import PrivacyPolicy from "./PrivacyPolicy";
 
 const FooterLeft = () => {
   return (
     <Stack gap={2} alignItems={"start"}>
-      <Logo sx={{ color: logoColor, fontWeight: "bold" }} color={logoColor} component="div"/>
+      <Logo
+        sx={{ color: logoColor, fontWeight: "bold" }}
+        color={logoColor}
+        component="div"
+      />
       <Stack gap={0.5}>
-        <Typography>hellp@imp.com</Typography>
+        <Typography>hello@imp.com</Typography>
         <Typography>
           SkyDeck 2150 Shattuck Ave, Penthouse, Suite 1300
         </Typography>
         <Typography>LOVO 2023</Typography>
       </Stack>
       <Stack flexDirection={"row"} gap={4}>
-        <Typography>Terms of Service</Typography>
-        <Typography>Privacy Policy</Typography>
+        <TermsPolicy />
+        <PrivacyPolicy />
       </Stack>
 
       <Stack

@@ -12,7 +12,6 @@ import { onAuthStateChanged, User } from "firebase/auth";
 import { auth, db, storage } from "@/firebase";
 import { collection, onSnapshot } from "firebase/firestore";
 import { getDownloadURL, ref } from "firebase/storage";
-import { toast } from "react-toastify";
 
 export default function ThemeModeProvider({
   children,
@@ -31,6 +30,7 @@ export default function ThemeModeProvider({
 
   useEffect(() => {
     (async () => {
+      // Authentication Change
       onAuthStateChanged(auth, (user) => {
         if (!user) {
           dispatch(signOutUser());
@@ -50,13 +50,14 @@ export default function ThemeModeProvider({
         } as UserType;
         dispatch(signInUser(signedInUser));
       });
+
       // SoundCards Collection
       onSnapshot(collection(db, "soundCards"), async (docs) => {
         let soundCards = [] as SOUNDCARDS;
 
         for (const doc of docs.docs) {
-          const { id } = doc;
-          const cardData = doc.data() as SOUNDCARD;
+          const { id, data } = doc;
+          const cardData = data() as SOUNDCARD;
           const audio = await getDownloadURL(ref(storage, `audio/${id}`));
 
           soundCards.push({ ...cardData, audio, id });

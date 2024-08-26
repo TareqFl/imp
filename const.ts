@@ -128,6 +128,7 @@ export interface AddTeamMember extends TeamMember {
   email: string;
   password: string;
 }
+
 // to use in UI for Team Members
 export interface TeamMember {
   user: string;

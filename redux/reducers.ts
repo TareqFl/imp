@@ -1,7 +1,6 @@
 import {
   Data,
   ICLIENTS,
-  SNackBar,
   SOUNDCARDS,
   TeamMember,
   TRequestedText,
@@ -9,7 +8,6 @@ import {
   UserType,
 } from "@/const";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { toast } from "react-toastify";
 
 const soundCardsSlice = createSlice({
   name: "SoundCards",
@@ -86,8 +84,6 @@ const requestedTextSlice = createSlice({
       state = {
         client: "",
         text: "",
-        // human: null,
-        // language: null,
         note: "",
         theme: "",
         progress: "Pending",
