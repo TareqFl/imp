@@ -107,8 +107,9 @@ const userSlice = createSlice({
   name: "User",
   initialState: null as null | UserType,
   reducers: {
-    signInUser: (state, action: PayloadAction<UserType | null>) => {
-      state = action.payload;
+    signInUser: (state, action: PayloadAction<UserType>) => {
+      const { payload } = action;
+      state = { ...payload };
       return state;
     },
     signOutUser: (state) => {
@@ -146,26 +147,6 @@ const teamViewerSlice = createSlice({
 
 export const { setTeamViewer } = teamViewerSlice.actions;
 export const teamViewer = teamViewerSlice.reducer;
-
-const snackBarSlice = createSlice({
-  name: "SnackBar",
-  initialState: {
-    message: "",
-  } as SNackBar,
-  reducers: {
-    setSnackBar: (state, action: PayloadAction<SNackBar>) => {
-      const { payload } = action;
-      const { message, ...rest } = payload;
-      state = payload;
-
-      toast(message, rest);
-
-      return state;
-    },
-  },
-});
-export const { setSnackBar } = snackBarSlice.actions;
-export const snackBarReducer = snackBarSlice.reducer;
 
 const allClientsSlice = createSlice({
   name: "Clients",

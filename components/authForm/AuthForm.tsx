@@ -1,3 +1,4 @@
+// "If Someone Said";
 "use client";
 import {
   Button,
@@ -11,13 +12,17 @@ import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { TfiFacebook } from "react-icons/tfi";
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
 import { auth, db } from "@/firebase";
-
 import { doc, getDoc, setDoc } from "firebase/firestore";
-import { AddUserType, UserProvider } from "@/const";
-import { useAppDispatch } from "@/redux/hooks";
-import { setSnackBar, signInUser } from "@/redux/reducers";
+import { AddUserType } from "@/const";
+
+import { toast } from "react-toastify";
 
 const RepeatedButton = ({
   icon,
@@ -46,16 +51,19 @@ const RepeatedButton = ({
 };
 
 const AuthForm = () => {
-  const dispatch = useAppDispatch();
-  const [form, setForm] = useState<AddUserType>({
-    user: "",
-    email: "",
-    password: "",
-  });
-  const { email, password, user } = form;
-
   const router = useRouter();
+  const [authFormType, setAuthFormType] = React.useState<
+    "Sign In" | "Create Account"
+  >("Create Account");
+  const [form, setForm] = useState<AddUserType>({
+    user: "tareq",
+    email: "tareq.fleyfel@gmail.com",
+    isClient: true,
+    password: "123456",
+  });
+  const { email, password, user, isClient } = form;
 
+  // signIn/register using google provider
   const handleGoogle = async () => {
     try {
       const provider = new GoogleAuthProvider();
@@ -69,27 +77,53 @@ const AuthForm = () => {
       if (credential === null) {
         throw new Error();
       }
-      const token = credential.accessToken;
+      // const token = credential.accessToken;
       // The signed-in user info.
       const user = result.user;
       // IdP data available using getAdditionalUserInfo(result)
       // ...
 
       const { displayName, email } = user;
-      const docRef = doc(db, "clients", user.email!);
+      const docRef = doc(db, "members", user.email!);
       const docSnap = await getDoc(docRef);
       if (!docSnap.exists()) {
-        const userEntry: UserProvider = {
+        const userEntry = {
           user: displayName!,
           email: email!,
+          isClient: true,
         };
         await setDoc(docRef, userEntry);
       }
 
       router.replace("/");
-      dispatch(
-        setSnackBar({
-          message: `Welcome ${displayName} 🎉🎊`,
+    } catch (err) {
+      const error = err as any;
+      // Handle Errors here.
+      const errorCode = error.code;
+      const errorMessage = error.message;
+      toast(errorMessage);
+      // The email of the user's account used.
+      const email = error.customData.email;
+      // The AuthCredential type that was used.
+      const credential = GoogleAuthProvider.credentialFromError(error);
+    }
+  };
+
+  // Register with email and password
+  const handleEmailAndPassword = async () => {
+    try {
+      const docRef = doc(db, "members", email);
+      const docSnap = await getDoc(docRef);
+
+      if (authFormType === "Create Account" && !docSnap.exists()) {
+        await createUserWithEmailAndPassword(auth, email, password);
+        const userEntry = {
+          user,
+          email,
+          isClient,
+        };
+        await setDoc(docRef, userEntry);
+        return toast(`Welcome ${user} 🎉🎊`, {
           position: "bottom-left",
           hideProgressBar: false,
           closeOnClick: false,
@@ -99,54 +133,77 @@ const AuthForm = () => {
           type: "default",
           delay: 1500,
           autoClose: 2000,
-        })
-      );
-    } catch (err) {
-      const error = err as any;
-      // Handle Errors here.
-      const errorCode = error.code;
-      const errorMessage = error.message;
-      // The email of the user's account used.
-      const email = error.customData.email;
-      // The AuthCredential type that was used.
-      const credential = GoogleAuthProvider.credentialFromError(error);
-    }
-  };
+        });
+      }
+      if (authFormType === "Create Account" && docSnap.exists()) {
+        return toast("Email is already Registered", {
+          position: "bottom-left",
+          theme: "colored",
+          type: "error",
+        });
+      }
+      // if (authFormType === "Sign In" && !docSnap.exists()) {
+      //   await signInWithEmailAndPassword(auth, email, password);
 
-  // TODO
-  // Register in firebase not finished
-  const handleEmailAndPassword = async () => {
-    try {
-      dispatch(signInUser({ user: email, email, photoURL: user[0] }));
-      router.push("/client");
-      dispatch(
-        setSnackBar({
-          message: `Welcome \n ${email}`,
+      //   const userEntry = {
+      //     email,
+      //     isClient,
+      //   };
+      //   await setDoc(docRef, userEntry);
+      //   return toast(`Welcome ${email} 🎉🎊`, {
+      //     position: "bottom-left",
+      //     hideProgressBar: false,
+      //     closeOnClick: false,
+      //     pauseOnHover: true,
+      //     draggable: true,
+      //     theme: "colored",
+      //     type: "default",
+      //     delay: 1500,
+      //     autoClose: 2000,
+      //   });
+      // }
+      if (authFormType === "Sign In" && docSnap.exists()) {
+        await signInWithEmailAndPassword(auth, email, password);
+        return toast(`Welcome ${docSnap.data().user} 🎉🎊`, {
           position: "bottom-left",
           hideProgressBar: false,
           closeOnClick: false,
           pauseOnHover: true,
           draggable: true,
           theme: "colored",
-          type: "info",
-          delay: 1000,
-          autoClose: 1000,
-        })
-      );
-    } catch (error) {}
+          type: "default",
+          delay: 1500,
+          autoClose: 2000,
+        });
+      }
+    } catch (error) {
+      const err = error as any;
+      toast(err.message, {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+      });
+    }
   };
 
+  const handleChangeFormType = () => {
+    if (authFormType === "Sign In") {
+      setAuthFormType((prev) => (prev = "Create Account"));
+    } else {
+      setAuthFormType((prev) => (prev = "Sign In"));
+    }
+  };
   return (
     <React.Fragment>
       <Stack gap={1}>
         <RepeatedButton
           icon={<FcGoogle size={24} />}
-          text="Sign in With Google"
+          text={`${authFormType} With Google`}
           onClick={handleGoogle}
         />
         <RepeatedButton
           icon={<TfiFacebook size={24} color="#0966ff" />}
-          text="Sign in With Facebook"
+          text={`${authFormType} With Facebook`}
           onClick={() => {}}
         />
       </Stack>
@@ -156,6 +213,18 @@ const AuthForm = () => {
         </Typography>
       </Divider>
       <Stack gap={1}>
+        <TextField
+          name="user"
+          value={user}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, user: e.target.value }))
+          }
+          label={"Username"}
+          fullWidth
+          sx={{
+            display: authFormType === "Sign In" ? "none" : "block",
+          }}
+        />
         <TextField
           name="email"
           value={email}
@@ -186,8 +255,29 @@ const AuthForm = () => {
           </Typography>
         </Stack>
         <Button variant="contained" onClick={handleEmailAndPassword}>
-          Continue
+          {/* Continue */}
+          {authFormType}
         </Button>
+        <Stack
+          direction={"row"}
+          alignItems={"center"}
+          justifyContent={"center"}
+        >
+          {authFormType === "Create Account" ? (
+            <Typography> Already have an account?</Typography>
+          ) : (
+            <Typography> Dont have an account?</Typography>
+          )}
+          <Button
+            variant="text"
+            sx={{
+              textTransform: "none",
+            }}
+            onClick={handleChangeFormType}
+          >
+            {authFormType === "Create Account" ? "Sign In" : "Create Account"}
+          </Button>
+        </Stack>
       </Stack>
     </React.Fragment>
   );

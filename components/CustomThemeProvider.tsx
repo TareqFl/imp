@@ -12,6 +12,7 @@ import { onAuthStateChanged, User } from "firebase/auth";
 import { auth, db, storage } from "@/firebase";
 import { collection, onSnapshot } from "firebase/firestore";
 import { getDownloadURL, ref } from "firebase/storage";
+import { toast } from "react-toastify";
 
 export default function ThemeModeProvider({
   children,
@@ -32,10 +33,21 @@ export default function ThemeModeProvider({
     (async () => {
       onAuthStateChanged(auth, (user) => {
         if (!user) {
-          return dispatch(signOutUser());
+          dispatch(signOutUser());
+
+          return;
         }
         const { displayName, email, photoURL } = user as User;
-        const signedInUser = { email, photoURL, user: displayName } as UserType;
+        const signedInUser = {
+          email,
+          photoURL:
+            photoURL !== null
+              ? photoURL
+              : displayName !== null
+              ? displayName
+              : email![0],
+          user: displayName ?? email,
+        } as UserType;
         dispatch(signInUser(signedInUser));
       });
       // SoundCards Collection

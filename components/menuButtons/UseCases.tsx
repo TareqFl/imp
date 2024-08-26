@@ -114,7 +114,6 @@ export default function UseCases() {
         variant="contained"
         disableElevation
         onClick={handleClick}
-        onMouseOver={handleClick}
         endIcon={<KeyboardArrowDownIcon />}
         fullWidth
       >
@@ -139,7 +138,7 @@ export default function UseCases() {
           >
             Picture
           </Box>
-          {/* <Divider orientation="vertical" variant="middle" flexItem /> */}
+
           <Stack
             flexDirection={"row"}
             alignItems={"center"}

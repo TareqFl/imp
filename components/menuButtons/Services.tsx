@@ -141,7 +141,6 @@ export default function FilterButton() {
         variant="contained"
         disableElevation
         onClick={handleClick}
-        onMouseOver={handleClick}
         endIcon={<KeyboardArrowDownIcon />}
         fullWidth
       >

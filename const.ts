@@ -50,55 +50,6 @@ export interface SOUNDCARD {
 }
 export type SOUNDCARDS = Array<SOUNDCARD>;
 // Generate Dummy Cards
-export const generateDummyCards = (): Promise<SOUNDCARDS> => {
-  return new Promise((resolve) => {
-    const dummyCards: SOUNDCARD[] = [];
-
-    const getRandomNumber = (min: number, max: number) =>
-      Math.floor(Math.random() * (max - min + 1)) + min;
-
-    const languageMap: { [key: string]: string } = {
-      AR: "Arabic",
-      EN: "English",
-      FR: "French",
-    };
-
-    (async () => {
-      for (const { lang, code } of LanguagesCategories) {
-        for (const category of VoiceOverCategories) {
-          for (const human of ["Male", "Female"] as const) {
-            const count = getRandomNumber(1, 5);
-            for (let i = 0; i < count; i++) {
-              // Simulate an asynchronous operation with a delay
-              await new Promise((resolve) => setTimeout(resolve, 0));
-              dummyCards.push({
-                lang,
-                code,
-                language: languageMap[lang],
-                human,
-                name: `${human} Voice ${i + 1}`,
-                category,
-                audio: "",
-                id: "",
-              });
-            }
-          }
-        }
-      }
-      resolve(dummyCards);
-    })();
-  });
-};
-
-export function shuffleArray<T>(array: T[]): Promise<T[]> {
-  return new Promise((resolve) => {
-    for (let i = array.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [array[i], array[j]] = [array[j], array[i]];
-    }
-    resolve(array);
-  });
-}
 
 // Generate Date for admin board
 export type VOICECATEGORY =
@@ -156,35 +107,31 @@ export type TRequestedText = {
   audio: string;
   audioId: string;
 };
-// to use in UI
+
+// Rregister user to DB
+export interface AddUserType {
+  user: string;
+  email: string;
+  password: string;
+  isClient: boolean;
+}
+// to use in UI for CLIENTS
 export interface UserType {
   user: string;
   email: string;
   photoURL: string;
 }
 
-// to register on db
-export interface UserProvider {
-  user: string;
-  email: string;
-}
-export interface AddUserType {
+// Register Team Member to DB
+export interface AddTeamMember extends TeamMember {
   user: string;
   email: string;
   password: string;
 }
-
+// to use in UI for Team Members
 export interface TeamMember {
   user: string;
   email: string;
-  isAdmin: boolean;
-  isTeam: boolean;
-  human: THuman;
-}
-export interface AddTeamMember {
-  user: string;
-  email: string;
-  password: string;
   isAdmin: boolean;
   isTeam: boolean;
   human: THuman;
