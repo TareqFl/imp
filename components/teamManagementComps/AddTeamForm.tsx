@@ -1,5 +1,6 @@
 import { AddTeamMember } from "@/const";
 import { db } from "@/firebase";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 import {
   Box,
   Button,
@@ -7,6 +8,9 @@ import {
   CircularProgress,
   FormControlLabel,
   FormGroup,
+  IconButton,
+  InputAdornment,
+  OutlinedInput,
   Stack,
   TextField,
 } from "@mui/material";
@@ -19,9 +23,11 @@ const initialState: AddTeamMember = {
   password: "",
   isAdmin: false,
   isTeam: true,
+  isClient: false,
   human: "Male",
 };
 const AddTeamForm = () => {
+  const [showPassword, setShowPassword] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
   const [form, setForm] = React.useState<AddTeamMember>(initialState);
   const { email, isAdmin, isTeam, user, password, human } = form;
@@ -29,17 +35,13 @@ const AddTeamForm = () => {
   React.useEffect(() => {}, [form]);
 
   const handleSubmit = async () => {
+    console.log(form);
     try {
-      if (
-        user === "" ||
-        email === "" ||
-        password === "" ||
-        ((!isAdmin || !isTeam) && isTeam === isAdmin)
-      )
+      if (user === "" || email === "" || password === "")
         return alert("Empty Fields");
 
       setIsLoading(true);
-      const docRef = doc(db, "team", email);
+      const docRef = doc(db, "members", email);
       const docSnap = await getDoc(docRef);
 
       if (!docSnap.exists()) {
@@ -56,7 +58,11 @@ const AddTeamForm = () => {
       alert(err.message);
     }
   };
-
+  const handleMouseDownPassword = (
+    event: React.MouseEvent<HTMLButtonElement>
+  ) => {
+    event.preventDefault();
+  };
   return (
     <Stack flex={1} gap={1}>
       <TextField
@@ -64,21 +70,39 @@ const AddTeamForm = () => {
         value={user}
         onChange={(e) => setForm((prev) => ({ ...prev, user: e.target.value }))}
       />
-      <TextField
-        label="password"
-        type="password"
-        value={password}
-        onChange={(e) =>
-          setForm((prev) => ({ ...prev, password: e.target.value }))
-        }
-      />
+
       <TextField
         label="Email"
+        type="email"
         value={email}
         onChange={(e) =>
           setForm((prev) => ({ ...prev, email: e.target.value }))
         }
       />
+
+      <OutlinedInput
+        id="outlined-adornment-password"
+        type={showPassword ? "text" : "password"}
+        placeholder="Enter you password"
+        fullWidth
+        value={password}
+        onChange={(e) =>
+          setForm((prev) => ({ ...prev, password: e.target.value }))
+        }
+        endAdornment={
+          <InputAdornment position="end">
+            <IconButton
+              aria-label="toggle password visibility"
+              onClick={() => setShowPassword((prev) => !prev)}
+              onMouseDown={handleMouseDownPassword}
+              edge="end"
+            >
+              {showPassword ? <Visibility /> : <VisibilityOff />}
+            </IconButton>
+          </InputAdornment>
+        }
+      />
+
       <Stack flexDirection={"row"} alignItems={"center"} gap={2}>
         <Box>Team Type</Box>
 

@@ -71,7 +71,6 @@ export default function ThemeModeProvider({
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />
       <CustomSnackBar />
-
       {children}
     </ThemeProvider>
   );

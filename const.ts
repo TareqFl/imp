@@ -134,6 +134,7 @@ export interface TeamMember {
   user: string;
   email: string;
   isAdmin: boolean;
+  isClient: false;
   isTeam: boolean;
   human: THuman;
 }
@@ -162,3 +163,5 @@ export interface ICLIENTS {
   email: string;
   user: string;
 }
+
+export type AuthFormType = "Sign In" | "Register Account";

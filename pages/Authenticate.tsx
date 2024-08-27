@@ -44,7 +44,7 @@ const Authenticate = () => {
             <AuthForm />
             {/* Auth Form */}
             <Typography variant="caption" fontSize={10}>
-              By clicking Continue, you agree to the LOVO{" "}
+              By clicking Continue, you agree to the IMP{" "}
               <Link href="#" underline="hover">
                 Privacy Policy
               </Link>{" "}

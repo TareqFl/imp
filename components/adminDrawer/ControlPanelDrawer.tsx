@@ -187,7 +187,7 @@ export default function ControlPanelDrawer({
           });
         });
         setPendingRequests((prev) => (prev = pending));
-        console.log(pending);
+
         dispatch(setClientsRequests(newDocs));
       });
       // Team Snapshot
@@ -456,6 +456,7 @@ export default function ControlPanelDrawer({
       </Drawer>
       <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
         <DrawerHeader />
+
         {children}
       </Box>
     </Box>

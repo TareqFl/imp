@@ -22,8 +22,14 @@ import {
   signInWithEmailAndPassword,
 } from "firebase/auth";
 import { auth, db } from "@/firebase";
-import { doc, getDoc, setDoc } from "firebase/firestore";
-import { AddUserType } from "@/const";
+import {
+  deleteField,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+} from "firebase/firestore";
+import { AddUserType, AuthFormType } from "@/const";
 
 import { toast } from "react-toastify";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
@@ -54,19 +60,21 @@ const RepeatedButton = ({
   );
 };
 
+const initialState = {
+  user: "",
+  email: "",
+  isClient: true,
+  password: "",
+};
+
 const AuthForm = () => {
   const router = useRouter();
+  const [authFormType, setAuthFormType] =
+    React.useState<AuthFormType>("Sign In");
   const [showPassword, setShowPassword] = React.useState(false);
-  const [authFormType, setAuthFormType] = React.useState<
-    "Sign In" | "Register Account"
-  >("Register Account");
-  const [form, setForm] = useState<AddUserType>({
-    user: "tareq",
-    email: "tareq.fleyfel@gmail.com",
-    isClient: true,
-    password: "123456",
-  });
+  const [form, setForm] = useState<AddUserType>(initialState);
   const { email, password, user, isClient } = form;
+  const [loading, setIsLoading] = React.useState(false);
 
   // signIn/register using google provider
   const handleGoogle = async () => {
@@ -77,19 +85,11 @@ const AuthForm = () => {
       });
 
       const result = await signInWithPopup(auth, provider);
-      // This gives you a Google Access Token. You can use it to access the Google API.
-      const credential = GoogleAuthProvider.credentialFromResult(result);
-      if (credential === null) {
-        throw new Error();
-      }
-      // const token = credential.accessToken;
-      // The signed-in user info.
-      const userProivder = result.user;
-      // IdP data available using getAdditionalUserInfo(result)
-      // ...
 
-      const { displayName, email } = userProivder;
-      const docRef = doc(db, "members", userProivder.email!);
+      // The signed-in user info.
+      const userInfo = result.user;
+      const { displayName, email } = userInfo;
+      const docRef = doc(db, "members", userInfo.email!);
       const docSnap = await getDoc(docRef);
 
       // if snap exists check if client or not
@@ -142,6 +142,7 @@ const AuthForm = () => {
             autoClose: 2000,
           });
         }
+        // If Snap doesnt exist
       } else {
         const userEntry = {
           user: displayName!,
@@ -152,6 +153,17 @@ const AuthForm = () => {
         };
         await setDoc(docRef, userEntry);
         router.replace("/");
+        return toast(`Welcome ${user} 🎉🎊`, {
+          position: "bottom-left",
+          hideProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
+          draggable: true,
+          theme: "colored",
+          type: "default",
+          delay: 1500,
+          autoClose: 2000,
+        });
       }
     } catch (err) {
       const error = err as any;
@@ -174,7 +186,14 @@ const AuthForm = () => {
     try {
       const docRef = doc(db, "members", email);
       const docSnap = await getDoc(docRef);
-
+      const snapData = docSnap.data() as {
+        user: string;
+        email: string;
+        isAdmin: boolean;
+        isClient: false;
+        isTeam: boolean;
+        password?: string;
+      };
       if (authFormType === "Register Account" && !docSnap.exists()) {
         await createUserWithEmailAndPassword(auth, email, password);
         const userEntry = {
@@ -205,19 +224,91 @@ const AuthForm = () => {
       }
 
       if (authFormType === "Sign In" && docSnap.exists()) {
-        await signInWithEmailAndPassword(auth, email, password);
-        router.replace("/");
-        return toast(`Welcome ${docSnap.data().user} 🎉🎊`, {
-          position: "bottom-left",
-          hideProgressBar: false,
-          closeOnClick: false,
-          pauseOnHover: true,
-          draggable: true,
-          theme: "colored",
-          type: "default",
-          delay: 1500,
-          autoClose: 2000,
-        });
+        if (snapData.isClient) {
+          await signInWithEmailAndPassword(auth, email, password);
+          router.replace("/");
+          return toast(`Welcome ${snapData.user} 🎉🎊`, {
+            position: "bottom-left",
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            theme: "colored",
+            type: "default",
+            delay: 1500,
+            autoClose: 2000,
+          });
+        }
+        if (snapData.isAdmin && snapData.password === undefined) {
+          await signInWithEmailAndPassword(auth, email, password);
+          router.replace("/controlPanel/");
+          return toast(`Welcome ${snapData.user} 🎉🎊`, {
+            position: "bottom-left",
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            theme: "colored",
+            type: "default",
+            delay: 1500,
+            autoClose: 2000,
+          });
+        }
+        if (
+          snapData.isAdmin &&
+          snapData.password &&
+          snapData.password.length > 0
+        ) {
+          await createUserWithEmailAndPassword(auth, email, password);
+          await updateDoc(docRef, { password: deleteField() });
+          router.replace("/controlPanel/");
+          return toast(`Welcome ${snapData.user} 🎉🎊`, {
+            position: "bottom-left",
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            theme: "colored",
+            type: "default",
+            delay: 1500,
+            autoClose: 2000,
+          });
+        }
+        if (snapData.isTeam && snapData.password === undefined) {
+          await signInWithEmailAndPassword(auth, email, password);
+          router.replace("/controlPanel/team");
+          return toast(`Welcome ${snapData.user} 🎉🎊`, {
+            position: "bottom-left",
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            theme: "colored",
+            type: "default",
+            delay: 1500,
+            autoClose: 2000,
+          });
+        }
+        if (
+          snapData.isTeam &&
+          snapData.password &&
+          snapData.password.length > 0
+        ) {
+          await createUserWithEmailAndPassword(auth, email, password);
+          await updateDoc(docRef, { password: deleteField() });
+          router.replace("/controlPanel/team");
+          return toast(`Welcome ${snapData.user} 🎉🎊`, {
+            position: "bottom-left",
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            theme: "colored",
+            type: "default",
+            delay: 1500,
+            autoClose: 2000,
+          });
+        }
       }
     } catch (error) {
       const err = error as any;
@@ -263,6 +354,7 @@ const AuthForm = () => {
       </Divider>
       <Stack gap={1}>
         <TextField
+          autoComplete="off"
           name="user"
           value={user}
           onChange={(e) =>
@@ -275,6 +367,7 @@ const AuthForm = () => {
           }}
         />
         <TextField
+          autoComplete="off"
           name="email"
           type="email"
           value={email}
@@ -292,8 +385,8 @@ const AuthForm = () => {
           <OutlinedInput
             id="outlined-adornment-password"
             type={showPassword ? "text" : "password"}
-            label="Password"
             fullWidth
+            placeholder="Enter you password"
             endAdornment={
               <InputAdornment position="end">
                 <IconButton
@@ -313,14 +406,29 @@ const AuthForm = () => {
           />
         </Stack>
         <Stack
-          flexDirection={"row"}
+          direction={"row"}
           alignItems={"center"}
-          justifyContent={"start"}
+          justifyContent={"space-between"}
         >
-          <Checkbox sx={{ alignSelf: "start" }} />
-          <Typography variant="caption" fontWeight={500} fontSize={14}>
-            Remember Me
-          </Typography>
+          <Stack
+            flexDirection={"row"}
+            alignItems={"center"}
+            justifyContent={"start"}
+          >
+            <Checkbox sx={{ alignSelf: "start" }} />
+            <Typography variant="caption" fontWeight={500} fontSize={14}>
+              Remember Me
+            </Typography>
+          </Stack>
+          <Button
+            variant="text"
+            sx={{
+              textTransform: "none",
+              display: authFormType === "Sign In" ? "flex" : "none",
+            }}
+          >
+            Forgot password?
+          </Button>
         </Stack>
         <Button variant="contained" onClick={handleEmailAndPassword}>
           {/* Continue */}
