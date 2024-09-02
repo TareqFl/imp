@@ -21,70 +21,78 @@ const CustomContainer = () => {
   const [isPending, setIsPending] = React.useState<boolean>(false);
 
   const handleRequest = async () => {
-    if (user === null)
-      return toast("Please sign in to make a request", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-        autoClose: 1500,
-        hideProgressBar: true,
-      });
-    if (text.length === 0)
-      return toast("Please add text before you submit", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-        autoClose: 1500,
-        hideProgressBar: true,
-      });
-    if (audioId.length === 0)
-      return toast("Please Pick Voice Card before you submit", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-        autoClose: 1500,
-        hideProgressBar: true,
-      });
-    if (theme.length === 0)
-      return toast("Please add event type before you submit", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-        autoClose: 1500,
-        hideProgressBar: true,
-      });
+    // if (user === null)
+    //   return toast("Please sign in to make a request", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //     autoClose: 1500,
+    //     hideProgressBar: true,
+    //   });
+    // if (text.length === 0)
+    //   return toast("Please add text before you submit", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //     autoClose: 1500,
+    //     hideProgressBar: true,
+    //   });
+    // if (audioId.length === 0)
+    //   return toast("Please Pick Voice Card before you submit", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //     autoClose: 1500,
+    //     hideProgressBar: true,
+    //   });
+    // if (theme.length === 0)
+    //   return toast("Please add event type before you submit", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //     autoClose: 1500,
+    //     hideProgressBar: true,
+    //   });
 
-    setIsPending(true);
+    // setIsPending(true);
 
-    const { email } = user;
+    // const { email } = user;
 
     try {
-      const requestsCollectionRef = collection(db, "requests");
-      let assignedTo = "";
-      let category = "";
-      let human = "";
-      let language = "";
-      for (const soundCard of allSoundCards) {
-        if (soundCard.id === audioId) {
-          assignedTo = soundCard.name;
-          category = soundCard.category;
-          human = soundCard.human;
-          language = soundCard.language;
-          break;
-        }
-      }
+      // const requestsCollectionRef = collection(db, "requests");
+      // let assignedTo = "";
+      // let category = "";
+      // let human = "";
+      // let language = "";
+      // for (const soundCard of allSoundCards) {
+      //   if (soundCard.id === audioId) {
+      //     assignedTo = soundCard.name;
+      //     category = soundCard.category;
+      //     human = soundCard.human;
+      //     language = soundCard.language;
+      //     break;
+      //   }
+      // }
 
-      await addDoc(requestsCollectionRef, {
-        ...requestedText,
-        assignedTo,
-        category,
-        human,
-        language,
-        client: email!,
-        date: Timestamp.now(),
-        approved: false,
+      // await addDoc(requestsCollectionRef, {
+      //   ...requestedText,
+      //   assignedTo,
+      //   category,
+      //   human,
+      //   language,
+      //   client: email!,
+      //   date: Timestamp.now(),
+      //   approved: false,
+      // });
+
+      const response = await fetch("/api/mail", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
       });
-      toast("Request Sent Sccussfully", {
+      const result = await response.json();
+      toast("Request Sent Sccussfully" + JSON.stringify(result), {
         position: "bottom-left",
         theme: "colored",
         type: "success",
