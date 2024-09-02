@@ -27,12 +27,17 @@ const AudioPlayer = () => {
       dispatch(setIsPlaying(true));
       dispatch(setIsLoading(false));
     };
+    const handleEnded = () => {
+      dispatch(setIsPlaying(false));
+    };
     if (audioRef.current) {
       audioRef.current.src = audioLink;
       audioRef.current.addEventListener("canplay", handleCanPlay);
+      audioRef.current.addEventListener("ended", handleEnded);
     }
     return () => {
       audioRef.current?.removeEventListener("canplay", handleCanPlay);
+      audioRef.current?.addEventListener("ended", handleEnded);
       audioRef.current?.pause();
 
       dispatch(setIsPlaying(false));

@@ -10,7 +10,7 @@ const SoundCardsGrid = () => {
     <Stack
       flexDirection={"row"}
       alignItems={"center"}
-      justifyContent={"space-between"}
+      justifyContent={"start"}
       flexWrap={"wrap"}
       gap={1}
       padding={2}

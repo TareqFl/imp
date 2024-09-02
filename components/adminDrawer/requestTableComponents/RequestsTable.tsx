@@ -16,7 +16,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
-import CustomModal from "../../CustomModal";
+import CustomModal from "../../CustomModals.tsx/CustomModal";
 
 import { useAppSelector } from "@/redux/hooks";
 

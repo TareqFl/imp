@@ -13,7 +13,7 @@ import { auth, db, storage } from "@/firebase";
 import { collection, onSnapshot } from "firebase/firestore";
 import { getDownloadURL, ref } from "firebase/storage";
 
-export default function ThemeModeProvider({
+export default function RootProvider({
   children,
 }: {
   children: React.ReactNode;
@@ -56,8 +56,8 @@ export default function ThemeModeProvider({
         let soundCards = [] as SOUNDCARDS;
 
         for (const doc of docs.docs) {
-          const { id, data } = doc;
-          const cardData = data() as SOUNDCARD;
+          const { id } = doc;
+          const cardData = doc.data() as SOUNDCARD;
           const audio = await getDownloadURL(ref(storage, `audio/${id}`));
 
           soundCards.push({ ...cardData, audio, id });

@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import ShawarmaWrap from "@/redux/ShawarmaWrap";
-import ThemeModeProvider from "@/components/CustomThemeProvider";
+import RootProvider from "@/components/RootProvider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <ShawarmaWrap>
-          <ThemeModeProvider>{children}</ThemeModeProvider>
+          <RootProvider>{children}</RootProvider>
         </ShawarmaWrap>
       </body>
     </html>

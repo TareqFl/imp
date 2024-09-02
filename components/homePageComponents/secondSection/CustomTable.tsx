@@ -16,7 +16,7 @@ const CustomTable = () => {
   const { allCards } = useAppSelector((state) => state.soundCards);
 
   const initialState: IFilter = {
-    filterSex: "All",
+    filterHuman: "All",
     filterLanguage: { lang: "All", code: "All Languages" },
     filterCategories: "All",
     resetAllFilters: false,
@@ -24,7 +24,7 @@ const CustomTable = () => {
 
   const [filtering, setFiltering] = useState<IFilter>(initialState);
   const {
-    filterSex,
+    filterHuman,
     filterLanguage: { code, lang },
     filterCategories,
     resetAllFilters,
@@ -33,15 +33,15 @@ const CustomTable = () => {
   const handleResetFilter = () => {
     dispatch(resetFilter());
     setFiltering({
-      filterSex: "All",
+      filterHuman: "All",
       filterLanguage: { lang: "All", code: "All Languages" },
       filterCategories: "All",
       resetAllFilters: !resetAllFilters,
     });
   };
 
-  const handleSexFilter = (filterSex: TFilterHuman) => {
-    setFiltering((prev) => ({ ...prev, filterSex }));
+  const handleSexFilter = (filterHuman: TFilterHuman) => {
+    setFiltering((prev) => ({ ...prev, filterHuman }));
   };
 
   const handleCategoriesFilter = (filterCategories: TVoiceCategories) => {
@@ -49,35 +49,35 @@ const CustomTable = () => {
   };
 
   useEffect(() => {
-    if (filterSex === "All" && lang === "All" && filterCategories === "All") {
+    if (filterHuman === "All" && lang === "All" && filterCategories === "All") {
       dispatch(resetFilter());
     } else {
       const newCardsFilter = allCards.filter((card) => {
         if (
-          filterSex === "All" &&
+          filterHuman === "All" &&
           lang !== "All" &&
           filterCategories !== "All"
         ) {
           return card.lang === lang && card.category === filterCategories;
         } else if (
-          filterSex === "All" &&
+          filterHuman === "All" &&
           lang === "All" &&
           filterCategories !== "All"
         ) {
           return card.category === filterCategories;
         } else if (
-          filterSex === "All" &&
+          filterHuman === "All" &&
           lang !== "All" &&
           filterCategories === "All"
         ) {
           return card.lang === lang;
-        } else if (filterSex === "Female") {
+        } else if (filterHuman === "Female") {
           return (
             card.human === "Female" &&
             (lang === "All" || card.lang === lang) &&
             (filterCategories === "All" || card.category === filterCategories)
           );
-        } else if (filterSex === "Male") {
+        } else if (filterHuman === "Male") {
           return (
             card.human === "Male" &&
             (lang === "All" || card.lang === lang) &&
@@ -87,7 +87,7 @@ const CustomTable = () => {
       });
       dispatch(filterSoundCards(newCardsFilter));
     }
-  }, [filtering, allCards, filterSex, lang, filterCategories]);
+  }, [filtering, allCards, filterHuman, lang, filterCategories]);
 
   return (
     <Container maxWidth={"md"}>
@@ -115,19 +115,19 @@ const CustomTable = () => {
               name="All"
               text="All"
               onClick={handleSexFilter}
-              selectedValue={filterSex}
+              selectedValue={filterHuman}
             />
             <CustomRadioButton
               name="Male"
               text="Male"
               onClick={handleSexFilter}
-              selectedValue={filterSex}
+              selectedValue={filterHuman}
             />
             <CustomRadioButton
               name="Female"
               text="Female"
               onClick={handleSexFilter}
-              selectedValue={filterSex}
+              selectedValue={filterHuman}
             />
             <LanguageButton
               filterLanguage={{ lang, code }}

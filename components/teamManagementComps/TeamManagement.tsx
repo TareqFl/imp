@@ -4,7 +4,7 @@ import TeamButtons from "./TeamButtons";
 
 import SoundCardView from "./SoundCardView";
 import TeamView from "./TeamView";
-import { Stack } from "@mui/material";
+import { Button, Stack } from "@mui/material";
 import { useAppSelector } from "@/redux/hooks";
 
 const TeamManagement = () => {
@@ -13,7 +13,9 @@ const TeamManagement = () => {
   if (teamViewer === "soundCard") {
     return (
       <Stack gap={2}>
-        <TeamButtons />
+        <Stack direction={"row"}>
+          <TeamButtons />
+        </Stack>
         <SoundCardView />
       </Stack>
     );

@@ -1,9 +1,26 @@
 "use client";
 import { SOUNDCARD } from "@/const";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import {
+  setAudioId,
+  setAudioLink,
+  setIsLoading,
+  setIsPlaying,
+  setManagementModal,
+  setRequestedText,
+} from "@/redux/reducers";
 import { CSSObject } from "@emotion/react";
-import { Button, IconButton, Paper, Stack, Typography } from "@mui/material";
+import {
+  Button,
+  CircularProgress,
+  IconButton,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
 import React from "react";
-import { IoPlay } from "react-icons/io5";
+import { GiCheckMark } from "react-icons/gi";
+import { IoPlay, IoPause } from "react-icons/io5";
 import Flag from "react-world-flags";
 
 interface SOUNDCARDPROPS extends SOUNDCARD {
@@ -11,7 +28,7 @@ interface SOUNDCARDPROPS extends SOUNDCARD {
   pickVoice?: boolean;
 }
 
-const TeamSoundCard = ({
+const SoundCard = ({
   category,
   code,
   lang,
@@ -20,8 +37,26 @@ const TeamSoundCard = ({
   human,
   sx,
   pickVoice,
+  audio,
+  id,
 }: SOUNDCARDPROPS) => {
+  const dispatch = useAppDispatch();
+  const requestText = useAppSelector((state) => state.requestedText);
+  const { isPlaying, audioId, isLoading } = useAppSelector(
+    (state) => state.audioPlayer
+  );
   const [hovered, setHovered] = React.useState(false);
+
+  const handlePlayPause = () => {
+    if (audioId !== id) {
+      dispatch(setIsLoading(true));
+      dispatch(setIsPlaying(false));
+      dispatch(setAudioId(id));
+      dispatch(setAudioLink(audio));
+    } else {
+      dispatch(setIsPlaying(!isPlaying));
+    }
+  };
 
   return (
     <Paper
@@ -90,47 +125,43 @@ const TeamSoundCard = ({
                 <Typography fontSize={10} fontWeight={0}>
                   {language} {lang}
                 </Typography>
-
                 <Flag code={code} height={10} width={10} />
               </Stack>
             </Paper>
           </Stack>
         </Stack>
-        <IconButton size="small">
-          <IoPlay fill="#303030" />
+        <IconButton size="small" onClick={handlePlayPause}>
+          {audioId === id && isLoading ? (
+            <CircularProgress size={14} />
+          ) : audioId === id && isPlaying ? (
+            <IoPause fill="#303030" />
+          ) : (
+            <IoPlay fill="#303030" />
+          )}
         </IconButton>
       </Stack>
-      <Stack direction={"row"} gap={1}>
-        <Button
-          variant="contained"
-          fullWidth
-          sx={{
-            marginTop: "auto",
-            borderRadius: 0,
-            height: 20,
-            textTransform: "none",
-            display: pickVoice === undefined ? "flex" : "none",
-          }}
-        >
-          Edit
-        </Button>
-        <Button
-          variant="contained"
-          fullWidth
-          sx={{
-            marginTop: "auto",
-            borderRadius: 0,
-            height: 20,
-            textTransform: "none",
-            display: pickVoice === undefined ? "flex" : "none",
-          }}
-          color="error"
-        >
-          Delete
-        </Button>
-      </Stack>
+
+      <Button
+        variant="contained"
+        sx={{
+          textTransform: "none",
+          padding: 0,
+          borderRadius: 0,
+        }}
+        onClick={() =>
+          dispatch(
+            setManagementModal({
+              id,
+              open: true,
+              type: "soundCard",
+            })
+          )
+        }
+      >
+        Edit
+      </Button>
     </Paper>
   );
 };
 
-export default TeamSoundCard;
+export default SoundCard;

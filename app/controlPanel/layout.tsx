@@ -16,7 +16,7 @@ const ControlPanelDrawer = dynamic(
   { ssr: false }
 );
 
-export default function RootLayout({
+export default function ControlPanelLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;

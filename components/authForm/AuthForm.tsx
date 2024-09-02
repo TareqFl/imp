@@ -30,7 +30,6 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import { AddUserType, AuthFormType } from "@/const";
-
 import { toast } from "react-toastify";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 
@@ -153,7 +152,7 @@ const AuthForm = () => {
         };
         await setDoc(docRef, userEntry);
         router.replace("/");
-        return toast(`Welcome ${user} 🎉🎊`, {
+        return toast(`Welcome ${userInfo.displayName} 🎉🎊`, {
           position: "bottom-left",
           hideProgressBar: false,
           closeOnClick: false,
@@ -167,8 +166,7 @@ const AuthForm = () => {
       }
     } catch (err) {
       const error = err as any;
-      // toast(`Something Went Wrong please try again ${error.message}`, {
-      toast(`${error.message}`, {
+      toast(`Something Went Wrong please try again ${error.message}`, {
         position: "bottom-left",
         hideProgressBar: false,
         closeOnClick: false,
@@ -311,8 +309,9 @@ const AuthForm = () => {
         }
       }
     } catch (error) {
-      const err = error as any;
-      toast(err.message, {
+      const err = error as Error;
+
+      toast(`Invalid Password or Email`, {
         position: "bottom-left",
         theme: "colored",
         type: "error",

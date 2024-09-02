@@ -35,6 +35,7 @@ const TeamView = () => {
   return (
     <Stack gap={2}>
       <TextField
+        autoComplete="off"
         label="Search Team Member"
         placeholder="Search By Team Name"
         onChange={handleFilter}

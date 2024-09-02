@@ -29,10 +29,19 @@ import {
 import { ICLIENTS, RecieveRequestedText, TeamMember } from "@/const";
 import { db } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { setClients, setClientsRequests, setTeam } from "@/redux/reducers";
+import {
+  setClients,
+  setClientsRequests,
+  setManagementModal,
+  setTeam,
+} from "@/redux/reducers";
 import { collection, onSnapshot, Timestamp } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import ThemeButton from "../ThemeButton";
+import CustomModal from "../CustomModals.tsx/CustomModal";
+import TeamSoundCardsManagementComps from "../CustomModals.tsx/TeamSoundCardsManagementComps";
+import TeamManagementModalComps from "../CustomModals.tsx/TeamManagementModalComps";
+import UserAvatar from "../UserAvatar";
 
 const drawerItems: Array<{
   text: string;
@@ -48,7 +57,7 @@ const drawerItems: Array<{
   {
     text: "Clients",
     IconComponent: RecentActors,
-    gate: "",
+    gate: "/controlPanel/clients",
   },
   { text: "Request", IconComponent: Assignment, gate: "/controlPanel" },
 ];
@@ -131,11 +140,19 @@ export default function ControlPanelDrawer({
   children: React.ReactNode;
 }) {
   const navigate = useRouter();
+
+  const dispatch = useAppDispatch();
+
+  const clients = useAppSelector((state) => state.clients);
+
+  const managementModal = useAppSelector((state) => state.managementModal);
+
   const theme = useTheme();
+
   const [open, setOpen] = React.useState(false);
 
   const [pendingRequests, setPendingRequests] = React.useState(0);
-  const clients = useAppSelector((state) => state.clients);
+
   const handleDrawerOpen = () => {
     setOpen(true);
   };
@@ -144,82 +161,74 @@ export default function ControlPanelDrawer({
     setOpen(false);
   };
 
-  const navigator = useRouter();
-
-  const dispatch = useAppDispatch();
   React.useEffect(() => {
-    (async () => {
-      // Collection SnapShot
-      onSnapshot(collection(db, "requests"), (docs) => {
-        let newDocs = [] as Array<RecieveRequestedText>;
-        let pending = 0;
-        docs.forEach((doc) => {
-          const newDock = doc.data() as RecieveRequestedText;
-          const docDate = newDock.date as unknown as Timestamp;
-          if (newDock.progress === "Pending") {
-            pending = pending + 1;
-          }
-          const {
-            client,
-            language,
-            note,
-            progress,
-            human,
-            theme,
-            text,
-            assignedTo,
-            category,
-            approved,
-          } = newDock;
-          newDocs.push({
-            id: doc.id,
-            client,
-            language,
-            note,
-            progress,
-            human,
-            theme,
-            text,
-            assignedTo,
-            category,
-            approved,
-            date: new Date(docDate.seconds * 1000).toLocaleDateString(),
-          });
+    // Collection SnapShot
+    onSnapshot(collection(db, "requests"), (docs) => {
+      let memberTasks = [] as Array<RecieveRequestedText>;
+      let newDocs = [] as Array<RecieveRequestedText>;
+      let pending = 0;
+      docs.forEach((doc) => {
+        const newDock = doc.data() as RecieveRequestedText;
+        const docDate = newDock.date as unknown as Timestamp;
+        if (newDock.progress === "Pending") {
+          pending = pending + 1;
+        }
+        const {
+          client,
+          language,
+          note,
+          progress,
+          human,
+          theme,
+          text,
+          assignedTo,
+          category,
+          approved,
+        } = newDock;
+        newDocs.push({
+          id: doc.id,
+          client,
+          language,
+          note,
+          progress,
+          human,
+          theme,
+          text,
+          assignedTo,
+          category,
+          approved,
+          date: new Date(docDate.seconds * 1000).toLocaleDateString(),
         });
-        setPendingRequests((prev) => (prev = pending));
-
-        dispatch(setClientsRequests(newDocs));
       });
-      // Team Snapshot
-      onSnapshot(collection(db, "team"), (docs) => {
-        let team = [] as Array<TeamMember>;
-        docs.forEach((doc) => {
-          const { email, isAdmin, isTeam, user, human } =
-            doc.data() as TeamMember;
+      setPendingRequests((prev) => (prev = pending));
+
+      dispatch(setClientsRequests(newDocs));
+    });
+    // Team Snapshot
+    onSnapshot(collection(db, "members"), (docs) => {
+      let team = [] as Array<TeamMember>;
+      let clients = [] as Array<ICLIENTS>;
+      docs.forEach((doc) => {
+        const { email, isAdmin, isTeam, user, human, isClient } = doc.data();
+        if (isAdmin || isTeam) {
           team.push({
             email,
             isAdmin,
             isTeam,
             user,
             human,
+            id: doc.id,
           } as TeamMember);
-        });
-        dispatch(setTeam(team));
-      });
-      // Clients Snapshot
-      onSnapshot(collection(db, "clients"), (docs) => {
-        let clients = [] as Array<ICLIENTS>;
-        docs.forEach((doc) => {
-          const { email, user } = doc.data() as ICLIENTS;
+        } else if (isClient) {
           clients.push({
             email,
             user,
-          } as TeamMember);
-        });
-
-        dispatch(setClients(clients));
+          });
+        }
       });
-    })();
+      dispatch(setTeam(team));
+      dispatch(setClients(clients));
+    });
   }, []);
 
   return (
@@ -243,11 +252,12 @@ export default function ControlPanelDrawer({
           </Typography>
 
           <Box flex={1} />
-          <Button color="inherit" onClick={() => navigator.replace("/")}>
+          <Button color="inherit" onClick={() => navigate.replace("/")}>
             <Typography>Home</Typography>
           </Button>
           {/* Light Mode || Dark Mode */}
           <ThemeButton />
+          <UserAvatar />
         </Toolbar>
       </AppBar>
       <Drawer variant="permanent" open={open}>
@@ -456,7 +466,22 @@ export default function ControlPanelDrawer({
       </Drawer>
       <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
         <DrawerHeader />
-
+        <CustomModal
+          open={managementModal.open}
+          onClose={() =>
+            dispatch(setManagementModal({ ...managementModal, open: false }))
+          }
+        >
+          {managementModal.type === "soundCard" ? (
+            <React.Fragment>
+              <TeamSoundCardsManagementComps />
+            </React.Fragment>
+          ) : (
+            <React.Fragment>
+              <TeamManagementModalComps />
+            </React.Fragment>
+          )}
+        </CustomModal>
         {children}
       </Box>
     </Box>

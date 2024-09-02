@@ -1,6 +1,8 @@
 import {
   Data,
   ICLIENTS,
+  IPanelModal,
+  RecieveRequestedText,
   SOUNDCARDS,
   TeamMember,
   TRequestedText,
@@ -109,8 +111,7 @@ const userSlice = createSlice({
       return state;
     },
     signOutUser: (state) => {
-      state = null;
-      return state;
+      return null;
     },
   },
 });
@@ -132,11 +133,12 @@ export const mode = modeSlice.reducer;
 
 const teamViewerSlice = createSlice({
   name: "teamViewer",
-  initialState: "team" as TTEAM_VIEWER,
+  initialState: "soundCard" as TTEAM_VIEWER,
   reducers: {
     setTeamViewer: (state, action: PayloadAction<TTEAM_VIEWER>) => {
-      state = action.payload;
-      return state;
+      const { payload } = action;
+
+      return payload;
     },
   },
 });
@@ -150,8 +152,8 @@ const allClientsSlice = createSlice({
   reducers: {
     setClients: (state, action: PayloadAction<Array<ICLIENTS>>) => {
       const { payload } = action;
-      state = payload;
-      return state;
+
+      return payload;
     },
   },
 });
@@ -190,3 +192,47 @@ const audioPlayerSlice = createSlice({
 export const { setAudioLink, setIsLoading, setIsPlaying, setAudioId } =
   audioPlayerSlice.actions;
 export const audioPlayer = audioPlayerSlice.reducer;
+
+const panelModalSlice = createSlice({
+  name: "PanelModal",
+  initialState: {
+    type: "soundCard",
+    open: false,
+    id: "",
+  } as IPanelModal,
+  reducers: {
+    setManagementModal: (state, action: PayloadAction<IPanelModal>) => {
+      const {
+        payload: { id, open, type },
+      } = action;
+
+      state.id = id;
+      state.open = open;
+      state.type = type;
+    },
+    setCloseManagementModal: (state) => {
+      state.open = false;
+    },
+  },
+});
+
+export const { setManagementModal, setCloseManagementModal } =
+  panelModalSlice.actions;
+export const managementModal = panelModalSlice.reducer;
+
+const memberTasksSlice = createSlice({
+  name: "Member Tasks",
+  initialState: [] as Array<RecieveRequestedText>,
+  reducers: {
+    setMemberTasks: (
+      _state,
+      action: PayloadAction<Array<RecieveRequestedText>>
+    ) => {
+      const { payload } = action;
+      return payload;
+    },
+  },
+});
+
+export const { setMemberTasks } = memberTasksSlice.actions;
+export const memberTasks = memberTasksSlice.reducer;

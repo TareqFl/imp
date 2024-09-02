@@ -1,9 +1,6 @@
-import React from 'react'
+import TeamPage from "@/components/teamPageComps/TeamPage";
+import React from "react";
 
-const page = () => {
-  return (
-    <div>Team Page</div>
-  )
-}
+const page = () => <TeamPage />;
 
-export default page
+export default page;

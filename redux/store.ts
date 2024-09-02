@@ -10,15 +10,18 @@ import {
   user,
   clients,
   audioPlayer,
+  managementModal,
+  memberTasks,
 } from "./reducers";
 
 export const store = configureStore({
   reducer: {
+    memberTasks,
+    managementModal,
     audioPlayer,
     clients,
     soundCards,
     requestedText,
-
     team,
     clientsRequests,
     user,

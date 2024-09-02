@@ -25,6 +25,12 @@ const TeamButtons = () => {
       >
         Sound Card View
       </Button>
+
+      {teamViewer === "soundCard" && (
+        <>
+          <Button variant="text">Category & Language</Button>
+        </>
+      )}
     </Stack>
   );
 };

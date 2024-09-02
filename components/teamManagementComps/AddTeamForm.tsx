@@ -13,9 +13,11 @@ import {
   OutlinedInput,
   Stack,
   TextField,
+  Typography,
 } from "@mui/material";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import React from "react";
+import { toast } from "react-toastify";
 
 const initialState: AddTeamMember = {
   user: "",
@@ -25,27 +27,32 @@ const initialState: AddTeamMember = {
   isTeam: true,
   isClient: false,
   human: "Male",
+  id: "",
 };
 const AddTeamForm = () => {
   const [showPassword, setShowPassword] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
   const [form, setForm] = React.useState<AddTeamMember>(initialState);
-  const { email, isAdmin, isTeam, user, password, human } = form;
+  const { id, ...others } = form;
+  const { email, isAdmin, isTeam, user, password, human } = others;
 
   React.useEffect(() => {}, [form]);
 
   const handleSubmit = async () => {
-    console.log(form);
     try {
       if (user === "" || email === "" || password === "")
-        return alert("Empty Fields");
+        return toast("Empty Fields", {
+          theme: "colored",
+          type: "error",
+          position: "bottom-left",
+        });
 
       setIsLoading(true);
       const docRef = doc(db, "members", email);
       const docSnap = await getDoc(docRef);
 
       if (!docSnap.exists()) {
-        await setDoc(docRef, form);
+        await setDoc(docRef, others);
         setIsLoading(false);
         return setForm(initialState);
       } else {
@@ -65,6 +72,7 @@ const AddTeamForm = () => {
   };
   return (
     <Stack flex={1} gap={1}>
+      <Typography variant="body1">Add a new member</Typography>
       <TextField
         label="Username"
         value={user}
