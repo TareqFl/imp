@@ -222,17 +222,39 @@ export const managementModal = panelModalSlice.reducer;
 
 const memberTasksSlice = createSlice({
   name: "Member Tasks",
-  initialState: [] as Array<RecieveRequestedText>,
+  initialState: {
+    taskIndex: 0,
+    memberTasks: [
+      {
+        text: "",
+        note: "",
+        category: "",
+        theme: "",
+        approved: "On Hold",
+        assignedTo: "",
+        client: "",
+        date: "",
+        human: "Male",
+        id: "",
+        language: "",
+        progress: "Pending",
+      },
+    ] as Array<RecieveRequestedText>,
+  },
   reducers: {
     setMemberTasks: (
-      _state,
+      state,
       action: PayloadAction<Array<RecieveRequestedText>>
     ) => {
       const { payload } = action;
-      return payload;
+      state.memberTasks = payload;
+    },
+    viewMemberTask: (state, action: PayloadAction<number>) => {
+      const { payload } = action;
+      state.taskIndex = payload;
     },
   },
 });
 
-export const { setMemberTasks } = memberTasksSlice.actions;
+export const { setMemberTasks, viewMemberTask } = memberTasksSlice.actions;
 export const memberTasks = memberTasksSlice.reducer;

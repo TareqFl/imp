@@ -2,9 +2,10 @@
 import { RecieveRequestedText } from "@/const";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setMemberTasks } from "@/redux/reducers";
-import { Box, Paper, Stack, Typography } from "@mui/material";
+import { Stack } from "@mui/material";
 import React from "react";
 import MemberTaskTable from "./MemberTaskTable";
+import MemberTaskView from "./MemberTaskView";
 
 const TeamPage = () => {
   const dispatch = useAppDispatch();
@@ -12,7 +13,6 @@ const TeamPage = () => {
     (state) => state.clientsRequests as Array<RecieveRequestedText>
   );
   const member = useAppSelector((state) => state.user);
-  const memberTasks = useAppSelector((state) => state.memberTasks);
   React.useEffect(() => {
     if (member) {
       let myTasks: Array<RecieveRequestedText> = [];
@@ -28,11 +28,10 @@ const TeamPage = () => {
   }, [clientRequests]);
 
   return (
-    <Box>
-      <Paper sx={{ height: 400, width: 800 }}>
-        <MemberTaskTable />
-      </Paper>
-    </Box>
+    <Stack gap={2}>
+      <MemberTaskTable />
+      <MemberTaskView />
+    </Stack>
   );
 };
 

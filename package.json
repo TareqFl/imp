@@ -14,7 +14,6 @@
     "@emotion/styled": "^11.11.5",
     "@mui/icons-material": "^5.16.0",
     "@mui/material": "^5.16.0",
-    "@mui/x-data-grid": "^7.15.0",
     "@reduxjs/toolkit": "^2.2.7",
     "cookies-next": "^4.2.1",
     "firebase": "^10.12.4",

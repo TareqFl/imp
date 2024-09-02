@@ -1,69 +1,171 @@
-// import { useAppSelector } from "@/redux/hooks";
-// import { Paper, Stack } from "@mui/material";
-// import React from "react";
-// import MemberTaskRow from "./MemberTaskRow";
-
-// const MemberTaskTable = () => {
-//   const memberTasks = useAppSelector((state) => state.memberTasks);
-//   return (
-//     <Stack gap={2} sx={{ overflowX: "scroll" }}>
-//       {memberTasks.map((el, index) => {
-//         return <MemberTaskRow key={index} {...el} />;
-//       })}
-//     </Stack>
-//   );
-// };
-
-// export default MemberTaskTable;
-
+//If Someone Said
+"use client";
 import * as React from "react";
-import { DataGrid, GridColDef } from "@mui/x-data-grid";
-import Paper from "@mui/material/Paper";
+import { Column, RecieveRequestedText } from "@/const";
+import {
+  Button,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TablePagination,
+  TableRow,
+  Typography,
+} from "@mui/material";
 
-const columns: GridColDef[] = [
-  // { field: 'id', headerName: 'ID', width: 70 },
-  { field: "firstName", headerName: "First name", width: 130 },
-  { field: "lastName", headerName: "Last name", width: 130 },
-  {
-    field: "age",
-    headerName: "Age",
-    type: "number",
-    width: 90,
-  },
-  {
-    field: "fullName",
-    headerName: "Full name",
-    description: "This column has a value getter and is not sortable.",
-    sortable: false,
-    width: 160,
-    valueGetter: (value, row) => `${row.firstName || ""} ${row.lastName || ""}`,
-  },
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+
+import { MdOutlinePendingActions } from "react-icons/md";
+import { RiProgress5Line } from "react-icons/ri";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
+import { ImCancelCircle } from "react-icons/im";
+import { viewMemberTask } from "@/redux/reducers";
+
+const columns: readonly Column[] = [
+  { id: "text", label: "Text" },
+  { id: "note", label: "Note" },
+  { id: "language", label: "Language" },
+  { id: "category", label: "Category" },
+  { id: "theme", label: "Event Type" },
+  { id: "assignedTo", label: "Assigned To" },
+  { id: "progress", label: "Progress" },
+  { id: "date", label: "Date" },
+  { id: "action", label: "Action" },
 ];
 
-const rows = [
-  { id: 1, lastName: "Snow", firstName: "Jon", age: 35 },
-  { id: 2, lastName: "Lannister", firstName: "Cersei", age: 42 },
-  { id: 3, lastName: "Lannister", firstName: "Jaime", age: 45 },
-  { id: 4, lastName: "Stark", firstName: "Arya", age: 16 },
-  { id: 5, lastName: "Targaryen", firstName: "Daenerys", age: null },
-  { id: 6, lastName: "Melisandre", firstName: null, age: 150 },
-  { id: 7, lastName: "Clifford", firstName: "Ferrara", age: 44 },
-  { id: 8, lastName: "Frances", firstName: "Rossini", age: 36 },
-  { id: 9, lastName: "Roxie", firstName: "Harvey", age: 65 },
-];
+export default function RequestsTable() {
+  const dispatch = useAppDispatch();
+  const { memberTasks } = useAppSelector((state) => state.memberTasks);
 
-const paginationModel = { page: 0, pageSize: 5 };
+  const [page, setPage] = React.useState(0);
+  const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
-export default function DataTable() {
+  const handleChangePage = (_event: unknown, newPage: number) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    setRowsPerPage(+event.target.value);
+    setPage(0);
+  };
+
   return (
-    <Paper sx={{ height: 400, width: "100%" }}>
-      <DataGrid
-        rows={rows}
-        columns={columns}
-        initialState={{ pagination: { paginationModel } }}
-        pageSizeOptions={[5, 10]}
-        // checkboxSelection
-        sx={{ border: 0 }}
+    <Paper
+      variant="outlined"
+      sx={{ width: "100%", overflow: "hidden", maxHeight: 400 }}
+    >
+      <TableContainer sx={{ height: 660 }}>
+        <Table stickyHeader aria-label="sticky table">
+          <TableHead>
+            <TableRow>
+              {columns.map((column) => (
+                <TableCell
+                  key={column.id}
+                  align={column.align}
+                  style={{ minWidth: column.minWidth }}
+                  variant={column.variant}
+                >
+                  {column.label}
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {memberTasks
+              .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+              .map((row) => {
+                // access row id through typedRow
+                const typedRow = row as RecieveRequestedText; // Cast row to RecieveRequestedText
+                return (
+                  <TableRow
+                    hover
+                    role="checkbox"
+                    tabIndex={-1}
+                    key={row.client}
+                  >
+                    {columns.map((column) => {
+                      const value =
+                        typedRow[column.id as keyof RecieveRequestedText];
+
+                      return (
+                        <TableCell
+                          key={column.id}
+                          align={column.align}
+                          sx={{ button: { textTransform: "none" } }}
+                        >
+                          {column.id === "text" ? (
+                            <Typography>{value.substring(0, 10)}...</Typography>
+                          ) : column.id === "note" ? (
+                            <Typography>{value.substring(0, 10)}...</Typography>
+                          ) : column.id === "action" ? (
+                            <Button
+                              onClick={() => {
+                                const taskIndex = memberTasks.findIndex(
+                                  (el) => el.id === typedRow.id
+                                );
+
+                                dispatch(viewMemberTask(taskIndex));
+                              }}
+                            >
+                              Open
+                            </Button>
+                          ) : column.id === "date" ? (
+                            <Typography>{value}</Typography>
+                          ) : column.id === "progress" ? (
+                            <Button
+                              fullWidth
+                              variant="contained"
+                              color={
+                                row.progress === "Denied"
+                                  ? "error"
+                                  : row.progress === "Done"
+                                  ? "success"
+                                  : row.progress === "In Progress"
+                                  ? "warning"
+                                  : row.progress === "Pending"
+                                  ? "info"
+                                  : "primary"
+                              }
+                              endIcon={
+                                row.progress === "Denied" ? (
+                                  <ImCancelCircle />
+                                ) : row.progress === "Done" ? (
+                                  <IoMdCheckmarkCircleOutline />
+                                ) : row.progress === "In Progress" ? (
+                                  <RiProgress5Line />
+                                ) : row.progress === "Pending" ? (
+                                  <MdOutlinePendingActions />
+                                ) : (
+                                  "primary"
+                                )
+                              }
+                            >
+                              {value}
+                            </Button>
+                          ) : (
+                            (value as React.ReactNode)
+                          )}
+                        </TableCell>
+                      );
+                    })}
+                  </TableRow>
+                );
+              })}
+          </TableBody>
+        </Table>
+      </TableContainer>
+      <TablePagination
+        rowsPerPageOptions={[10, 25, 100]}
+        component="div"
+        count={memberTasks.length}
+        rowsPerPage={rowsPerPage}
+        page={page}
+        onPageChange={handleChangePage}
+        onRowsPerPageChange={handleChangeRowsPerPage}
       />
     </Paper>
   );
