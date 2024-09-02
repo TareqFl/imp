@@ -16,7 +16,7 @@ const CustomContainer = () => {
   const requestedText = useAppSelector((state) => state.requestedText);
   const allSoundCards = useAppSelector((state) => state.soundCards.allCards);
   const user = useAppSelector((state) => state.user);
-  const { theme, text, note, audioId } = requestedText;
+  const { theme, text, audioId } = requestedText;
 
   const [isPending, setIsPending] = React.useState<boolean>(false);
 

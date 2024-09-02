@@ -118,7 +118,7 @@ export type PROGRESS = "Done" | "Pending" | "In Progress" | "Denied";
 /**
  * to approve or deny from the admin table controller.
  */
-export type TApprove = "Approved" | "Denied";
+export type TApprove = "Approved" | "Denied" | "On Hold";
 
 /**
  * Single table row to display in admin panel client requests.
@@ -200,29 +200,46 @@ export interface Column {
   width?: number;
   align?: "right" | "center" | "left" | "inherit" | "justify";
   variant?: "body" | "footer" | "head";
-
-  /**
-   * added for later use maybe?.
-   */
-  format?: (value: number) => string;
-  /**
-   * added for later use maybe?.
-   */
-  sortable?: boolean;
 }
 export type ThemeMode = boolean;
 export type TTEAM_VIEWER = "team" | "soundCard";
 
+/**
+ * voice over requested by client
+ */
 export type TRequestedText = {
+  /**
+   * main context or text for voice over
+   */
   text: string;
-  // human: THuman | null;
+  /**
+   * theme helps to add more context to the request text by the client for example(for Celebration, Wedding, Advertisement ...etc)
+   */
   theme: string;
+  /**
+   * Progress of the request, if its in progress or denied or pending...
+   */
   progress: PROGRESS;
+  /**
+   * date requested by the client, in order to check for admin scheduling.
+   */
   date: string;
+  /**
+   * note added by the client for added special points for the text.
+   */
   note: string;
-  // language: string | null;
+  /**
+   * clients email
+   */
   client: string;
+  /**
+   * audio link of the picked sound card
+   */
   audio: string;
+
+  /**
+   * id associated team member of the sound card picked
+   */
   audioId: string;
 };
 
@@ -245,7 +262,7 @@ export interface UserType {
 }
 
 /**
- * Register Team Member to DB
+ * to use in UI for Team Members in control panel
  */
 export interface AddTeamMember extends TeamMember {
   user: string;
@@ -254,7 +271,7 @@ export interface AddTeamMember extends TeamMember {
 }
 
 /**
- * to use in UI for Team Members in control panel
+ * Register Team Member to DB
  */
 export interface TeamMember {
   user: string;
@@ -287,6 +304,9 @@ export interface IFilter {
   resetAllFilters: boolean;
 }
 
+/**
+ * conditional rendering for modal for admin table view
+ */
 export type TDocKeyView =
   | "TextView"
   | "EventTypeView"
@@ -294,6 +314,9 @@ export type TDocKeyView =
   | "NoteView"
   | "AllDocViewer";
 
+/**
+ * client to show in ui
+ */
 export interface ICLIENTS {
   email: string;
   user: string;

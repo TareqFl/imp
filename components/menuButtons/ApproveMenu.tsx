@@ -72,9 +72,24 @@ export default function ApproveMenu({
     try {
       const washingtonRef = doc(db, "requests", requestId);
 
-      await updateDoc(washingtonRef, {
-        approved: v,
-      });
+      if (v === "Approved") {
+        await updateDoc(washingtonRef, {
+          approved: v,
+          progress: "In Progress",
+        });
+      }
+      if (v === "On Hold") {
+        await updateDoc(washingtonRef, {
+          approved: v,
+          progress: "Pending",
+        });
+      }
+      if (v === "Denied") {
+        await updateDoc(washingtonRef, {
+          approved: v,
+          progress: "Denied",
+        });
+      }
       toast("Client Request Approved Sending to Team", {
         position: "bottom-left",
         type: "success",
@@ -102,7 +117,13 @@ export default function ApproveMenu({
         disableElevation
         onClick={handleClick}
         sx={{ textTransform: "none" }}
-        color={approved === "Approved"? "success":"error"}
+        color={
+          approved === "Approved"
+            ? "success"
+            : approved === "Denied"
+            ? "error"
+            : "info"
+        }
         fullWidth
       >
         <Typography flex={1}>{approved}</Typography>
@@ -122,6 +143,13 @@ export default function ApproveMenu({
           sx={{ gap: 2 }}
         >
           Approve
+        </MenuItem>
+        <MenuItem
+          onClick={() => handleUpdate("On Hold")}
+          disableRipple
+          sx={{ gap: 2 }}
+        >
+          On Hold
         </MenuItem>
         <MenuItem
           onClick={() => {

@@ -16,6 +16,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+
 import CustomModal from "../../CustomModals.tsx/CustomModal";
 
 import { useAppSelector } from "@/redux/hooks";
@@ -63,6 +64,7 @@ export default function RequestsTable() {
 
   // to view document information
   const [open, setOpen] = React.useState(false);
+
   // which key of the document to view
   const [docKeyView, setDocKeyView] = React.useState<TDocKeyView>("TextView");
 
@@ -82,11 +84,13 @@ export default function RequestsTable() {
       category: "",
       approved: "Denied",
     });
+
   // modal to delete a document
   const [delete_, setDelete] = React.useState({
     toDelete: false,
     deleteId: "",
   });
+
   const handleDelete = async (id: string) => {
     try {
       await deleteDoc(doc(db, "requests", id));
@@ -104,6 +108,7 @@ export default function RequestsTable() {
       });
     }
   };
+
   return (
     <Paper variant="outlined" sx={{ width: "100%", overflow: "hidden" }}>
       {/* Document delete Dialog Modal */}
@@ -175,7 +180,11 @@ export default function RequestsTable() {
                         typedRow[column.id as keyof RecieveRequestedText];
 
                       return (
-                        <TableCell key={column.id} align={column.align}>
+                        <TableCell
+                          key={column.id}
+                          align={column.align}
+                          sx={{ button: { textTransform: "none" } }}
+                        >
                           {column.id === "text" ? (
                             <Button
                               onClick={() => {
@@ -229,7 +238,11 @@ export default function RequestsTable() {
                               {value}
                             </Button>
                           ) : column.id === "action" ? (
-                            <Stack direction={"row"} alignItems={"center"}>
+                            <Stack
+                              direction={"row"}
+                              alignItems={"center"}
+                              gap={1}
+                            >
                               <ApproveMenu
                                 requestId={typedRow.id}
                                 approved={typedRow.approved}
