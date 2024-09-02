@@ -7,16 +7,20 @@ const transport = nodemailer.createTransport({
   // host: "smtp.gmail.com",
   // port: 465,
   // secure: true,
+  // auth: {
+  //   user: process.env.Gmail,
+  //   pass:
+  //     process.env.GAppPassword1 +
+  //     " " +
+  //     process.env.GAppPassword2 +
+  //     " " +
+  //     process.env.GAppPassword3 +
+  //     " " +
+  //     process.env.GAppPassword4,
+  // },
   auth: {
-    user: process.env.Gmail,
-    pass:
-      process.env.GAppPassword1 +
-      " " +
-      process.env.GAppPassword2 +
-      " " +
-      process.env.GAppPassword3 +
-      " " +
-      process.env.GAppPassword4,
+    user: "tareq.fleyfel@gmail.com",
+    pass: "bfgp cjbs uilj ielo",
   },
 } as SMTPTransport.Options);
 
