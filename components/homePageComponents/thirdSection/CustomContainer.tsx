@@ -140,7 +140,7 @@ const CustomContainer = () => {
             toast(err.message, {
               position: "bottom-left",
               theme: "colored",
-              type: "success",
+              type: "error",
               autoClose: 1500,
               hideProgressBar: true,
             });
