@@ -4,9 +4,6 @@ import SMTPTransport from "nodemailer/lib/smtp-transport";
 
 const transport = nodemailer.createTransport({
   service: "Gmail",
-  // host: "smtp.gmail.com",
-  // port: 465,
-  // secure: true,
   auth: {
     user: process.env.G_mail,
     pass:
@@ -18,10 +15,6 @@ const transport = nodemailer.createTransport({
       " " +
       process.env.G_AppPassword4,
   },
-  // auth: {
-  //   user: "tareq.fleyfel@gmail.com",
-  //   pass: "bfgp cjbs uilj ielo",
-  // },
 } as SMTPTransport.Options);
 
 type SendEmailTo = {
@@ -45,51 +38,44 @@ const sendEmail = async (msg: SendEmailTo) => {
 };
 
 export async function POST(request: Request) {
-  // const formData = await request.formData();
-  // const name = formData.get("name");
-  // const attachment = formData.get("attachment") as File;
+  const formData = await request.formData();
+  const name = formData.get("name");
+  const attachment = formData.get("attachment") as File;
 
-  // const sender = {
-  //   name: "Internation Media P",
-  //   address: "tareq.fleyfel@gmail.com",
-  // };
+  const sender = {
+    name: "Internation Media P",
+    address: "tareq.fleyfel@gmail.com",
+  };
 
-  // const receipient = [
-  //   {
-  //     name: "John Doe",
-  //     address: "tareq.fleyfel@gmail.com",
-  //   },
-  // ];
+  const receipient = [
+    {
+      name: "John Doe",
+      address: "tareq.fleyfel@gmail.com",
+    },
+  ];
 
   try {
-    // const arrayBuffer = await attachment.arrayBuffer();
-    // const content = Buffer.from(arrayBuffer);
-    // const result = await sendEmail({
-    //   from: sender,
-    //   to: receipient,
-    //   subject: "Welcome to nodemailer",
-    //   message: "lablabbslasdladblaks",
-    //   // attachments: [
-    //   //   {
-    //   //     filename: attachment.name,
-    //   //     contentType: attachment.type,
-    //   //     // content,
-    //   //     content:
-    //   //       "https://raw.githubusercontent.com/TareqFl/samples_data/main/Podcast.wav",
-    //   //   },
-    //   // ],
-    // });
+    const arrayBuffer = await attachment.arrayBuffer();
+    const content = Buffer.from(arrayBuffer);
+    const result = await sendEmail({
+      from: sender,
+      to: receipient,
+      subject: "Welcome to nodemailer",
+      message: "lablabbslasdladblaks",
+      attachments: [
+        {
+          filename: attachment.name,
+          contentType: attachment.type,
+          // content,
+          content:
+            "https://raw.githubusercontent.com/TareqFl/samples_data/main/Podcast.wav",
+        },
+      ],
+    });
 
     // return Response.json(result.accepted);
 
-    const result = await transport.sendMail({
-      from: "tareq.fleyfel@gmail.com",
-      to: "tareq.fleyfel@gmail.com",
-      subject: "New Client Request",
-      // html:message,
-      text: "Hello theres a new Client Request",
-    });
-    return Response.json(result.accepted);
+  
   } catch (error) {
     const err = error as Error;
     const { message } = err;

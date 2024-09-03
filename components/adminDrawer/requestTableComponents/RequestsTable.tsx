@@ -246,6 +246,7 @@ export default function RequestsTable() {
                               <ApproveMenu
                                 requestId={typedRow.id}
                                 approved={typedRow.approved}
+                                member={[typedRow.assignedTo]}
                               />
                               <IconButton
                                 onClick={() =>

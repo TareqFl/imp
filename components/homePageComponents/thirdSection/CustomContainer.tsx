@@ -5,7 +5,14 @@ import TextSection from "./TextSection";
 import TextInfoSection from "./TextInfoSection";
 import { db } from "@/firebase";
 
-import { addDoc, collection, Timestamp } from "firebase/firestore";
+import {
+  addDoc,
+  collection,
+  getDocs,
+  query,
+  Timestamp,
+  where,
+} from "firebase/firestore";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 
 import { toast } from "react-toastify";
@@ -82,17 +89,27 @@ const CustomContainer = () => {
         language,
         client: email!,
         date: Timestamp.now(),
-        approved: false,
+        approved: "On Hold",
       });
 
-      const response = await fetch("/api/mail", {
+      let admins: Array<string> = [];
+      const q = query(collection(db, "members"), where("isAdmin", "==", true));
+      const querySnapshot = await getDocs(q);
+      querySnapshot.forEach((doc) => {
+        const data = doc.data();
+        if (data.email) {
+          admins.push(data.email);
+        }
+      });
+      await fetch("/api/mail/newRequest", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
+        body: JSON.stringify({ to: admins }),
       });
-      const result = await response.json();
-      toast("Request Sent Sccussfully" + JSON.stringify(result), {
+
+      toast("Request Sent Sccussfully", {
         position: "bottom-left",
         theme: "colored",
         type: "success",
@@ -116,37 +133,7 @@ const CustomContainer = () => {
         {/* Voice over and voice over theme */}
         <TextInfoSection />
       </Stack>
-      <Button
-        variant="contained"
-        //  onClick={handleRequest}
-        onClick={async () => {
-          try {
-            const response = await fetch("/api/mail", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-            });
-            const result = await response.json();
-            toast("Request Sent Sccussfully" + JSON.stringify(result), {
-              position: "bottom-left",
-              theme: "colored",
-              type: "success",
-              autoClose: 1500,
-              hideProgressBar: true,
-            });
-          } catch (error) {
-            const err = error as Error;
-            toast(err.message, {
-              position: "bottom-left",
-              theme: "colored",
-              type: "error",
-              autoClose: 1500,
-              hideProgressBar: true,
-            });
-          }
-        }}
-      >
+      <Button variant="contained" onClick={handleRequest}>
         {isPending ? (
           <CircularProgress variant="indeterminate" color="inherit" />
         ) : (

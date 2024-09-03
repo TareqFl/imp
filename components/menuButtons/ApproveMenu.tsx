@@ -1,12 +1,13 @@
 import * as React from "react";
 import { styled, alpha } from "@mui/material/styles";
 import Menu, { MenuProps } from "@mui/material/Menu";
-import { MenuItem, Button, Typography } from "@mui/material";
+import { MenuItem, Button, Typography, CircularProgress } from "@mui/material";
 
 import { doc, updateDoc } from "firebase/firestore";
 import { db } from "@/firebase";
 import { toast } from "react-toastify";
 import { TApprove } from "@/const";
+import { useAppSelector } from "@/redux/hooks";
 
 const StyledMenu = styled((props: MenuProps) => (
   <Menu
@@ -54,11 +55,17 @@ const StyledMenu = styled((props: MenuProps) => (
 export default function ApproveMenu({
   requestId,
   approved,
+  member,
 }: {
   approved: TApprove;
   requestId: string;
+  member: Array<string>;
 }) {
+  const team = useAppSelector((state) => state.team);
+
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+
+  const [isLoading, setIsLoading] = React.useState(false);
 
   const open = Boolean(anchorEl);
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -70,12 +77,30 @@ export default function ApproveMenu({
 
   const handleUpdate = async (v: TApprove) => {
     try {
+      handleClose();
+      setIsLoading(true);
       const washingtonRef = doc(db, "requests", requestId);
 
       if (v === "Approved") {
         await updateDoc(washingtonRef, {
           approved: v,
           progress: "In Progress",
+        });
+        const to = [] as Array<string>;
+        for (const m of member) {
+          for (const m2 of team) {
+            if (m === m2.user) {
+              to.push(m2.email);
+            }
+          }
+        }
+
+        await fetch("/api/mail/newTask", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ to }),
         });
       }
       if (v === "On Hold") {
@@ -103,6 +128,8 @@ export default function ApproveMenu({
         theme: "colored",
       });
       handleClose();
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -125,8 +152,11 @@ export default function ApproveMenu({
             : "info"
         }
         fullWidth
+        disabled={isLoading}
       >
-        <Typography flex={1}>{approved}</Typography>
+        <Typography flex={1}>
+          {isLoading ? <CircularProgress size={20} /> : approved}
+        </Typography>
       </Button>
       <StyledMenu
         id="demo-customized-menu"
