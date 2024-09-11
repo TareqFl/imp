@@ -1,6 +1,6 @@
 import { Stack } from "@mui/material";
 import React from "react";
-import SoundCard from "../../soundCards/SoundCard";
+import SoundCard from "../../Cards/SoundCard";
 
 import { useAppSelector } from "@/redux/hooks";
 

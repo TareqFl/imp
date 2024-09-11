@@ -26,12 +26,25 @@ import {
   Assignment,
   RecentActors,
 } from "@mui/icons-material";
-import { ICLIENTS, RecieveRequestedText, TeamMember } from "@/const";
+import {
+  CategoriesType,
+  CategoryType,
+  CountriesCodeType,
+  CountryCodeType,
+  ICLIENTS,
+  LanguagesType,
+  LanguageType,
+  RecieveRequestedText,
+  TeamMember,
+} from "@/const";
 import { db } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
+  setCategory,
   setClients,
   setClientsRequests,
+  setCountryCode,
+  setLanugage,
   setManagementModal,
   setTeam,
 } from "@/redux/reducers";
@@ -42,6 +55,7 @@ import CustomModal from "../CustomModals.tsx/CustomModal";
 import TeamSoundCardsManagementComps from "../CustomModals.tsx/TeamSoundCardsManagementComps";
 import TeamManagementModalComps from "../CustomModals.tsx/TeamManagementModalComps";
 import UserAvatar from "../UserAvatar";
+import Logo from "../Logo";
 
 const drawerItems: Array<{
   text: string;
@@ -164,15 +178,16 @@ export default function ControlPanelDrawer({
   React.useEffect(() => {
     // Collection SnapShot
     onSnapshot(collection(db, "requests"), (docs) => {
-      let memberTasks = [] as Array<RecieveRequestedText>;
       let newDocs = [] as Array<RecieveRequestedText>;
       let pending = 0;
       docs.forEach((doc) => {
-        const newDock = doc.data() as RecieveRequestedText;
-        const docDate = newDock.date as unknown as Timestamp;
-        if (newDock.progress === "Pending") {
+        const request = doc.data() as RecieveRequestedText;
+        const docDate = request.date as unknown as Timestamp;
+        // to capture number of new requests or unhandled requests
+        if (request.progress === "Pending") {
           pending = pending + 1;
         }
+
         const {
           client,
           language,
@@ -184,7 +199,7 @@ export default function ControlPanelDrawer({
           assignedTo,
           category,
           approved,
-        } = newDock;
+        } = request;
         newDocs.push({
           id: doc.id,
           client,
@@ -229,6 +244,36 @@ export default function ControlPanelDrawer({
       dispatch(setTeam(team));
       dispatch(setClients(clients));
     });
+    // categories Snapshot
+    onSnapshot(collection(db, "categories"), (docs) => {
+      let categories = [] as CategoriesType;
+
+      docs.forEach((doc) => {
+        const { category } = doc.data() as CategoryType;
+        categories.push({ category, id: doc.id });
+      });
+      dispatch(setCategory(categories));
+    });
+    // countries codes Snapshot
+    onSnapshot(collection(db, "countriesCodes"), (docs) => {
+      let countryCodes = [] as CountriesCodeType;
+
+      docs.forEach((doc) => {
+        const { countryCode } = doc.data() as CountryCodeType;
+        countryCodes.push({ countryCode, id: doc.id });
+      });
+      dispatch(setCountryCode(countryCodes));
+    });
+    // languages Snapshot
+    onSnapshot(collection(db, "languages"), (docs) => {
+      let languages = [] as LanguagesType;
+
+      docs.forEach((doc) => {
+        const { language, languageCode } = doc.data() as LanguageType;
+        languages.push({ language, id: doc.id, languageCode });
+      });
+      dispatch(setLanugage(languages));
+    });
   }, []);
 
   return (
@@ -247,9 +292,12 @@ export default function ControlPanelDrawer({
           >
             <MenuIcon />
           </IconButton>
-          <Typography variant="h6" noWrap component="div">
-            IMP Studio Panel
-          </Typography>
+
+          <Logo
+            sx={{ color: "white", fontWeight: "bold" }}
+            color="#fff"
+            component="div"
+          />
 
           <Box flex={1} />
           <Button color="inherit" onClick={() => navigate.replace("/")}>

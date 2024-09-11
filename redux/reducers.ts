@@ -1,9 +1,12 @@
 import {
-  Data,
+  CategoriesType,
+  CountriesCodeType,
   ICLIENTS,
   IPanelModal,
+  LanguagesType,
   RecieveRequestedText,
   SOUNDCARDS,
+  TDocKeyView,
   TeamMember,
   TRequestedText,
   TTEAM_VIEWER,
@@ -53,9 +56,12 @@ export const team = teamSlice.reducer;
 
 const clientsRequestsSlice = createSlice({
   name: "ClientsRequests",
-  initialState: [] as Array<Data>,
+  initialState: [] as Array<RecieveRequestedText>,
   reducers: {
-    setClientsRequests: (_state, action: PayloadAction<Array<Data>>) => {
+    setClientsRequests: (
+      _state,
+      action: PayloadAction<Array<RecieveRequestedText>>
+    ) => {
       return action.payload;
     },
   },
@@ -133,7 +139,7 @@ export const mode = modeSlice.reducer;
 
 const teamViewerSlice = createSlice({
   name: "teamViewer",
-  initialState: "soundCard" as TTEAM_VIEWER,
+  initialState: "team" as TTEAM_VIEWER,
   reducers: {
     setTeamViewer: (state, action: PayloadAction<TTEAM_VIEWER>) => {
       const { payload } = action;
@@ -223,7 +229,6 @@ export const managementModal = panelModalSlice.reducer;
 const memberTasksSlice = createSlice({
   name: "Member Tasks",
   initialState: {
-    taskIndex: 0,
     memberTasks: [
       {
         text: "",
@@ -240,6 +245,14 @@ const memberTasksSlice = createSlice({
         progress: "Pending",
       },
     ] as Array<RecieveRequestedText>,
+    taskView: {
+      text: "",
+      note: "",
+      category: "",
+      theme: "",
+      id: "",
+      // approved: "On Hold",
+    },
   },
   reducers: {
     setMemberTasks: (
@@ -249,12 +262,85 @@ const memberTasksSlice = createSlice({
       const { payload } = action;
       state.memberTasks = payload;
     },
-    viewMemberTask: (state, action: PayloadAction<number>) => {
+    viewMemberTask: (state, action: PayloadAction<RecieveRequestedText>) => {
       const { payload } = action;
-      state.taskIndex = payload;
+      const { taskView } = state;
+      taskView.text = payload.text;
+      taskView.note = payload.note;
+      taskView.category = payload.category;
+      taskView.theme = payload.theme;
+      taskView.id = payload.id;
+      // taskView.approved = payload.approved
     },
   },
 });
 
 export const { setMemberTasks, viewMemberTask } = memberTasksSlice.actions;
 export const memberTasks = memberTasksSlice.reducer;
+
+const rowHandlerSlice = createSlice({
+  name: "Row Handler",
+  initialState: {
+    docKeyView: "TextView" as TDocKeyView,
+    viewedTableDoc: {
+      assignedTo: "",
+      client: "",
+      id: "",
+      date: "",
+      human: "Male",
+      language: "",
+      note: "",
+      progress: "Pending",
+      text: "",
+      theme: "",
+      category: "",
+      approved: "On Hold",
+    } as RecieveRequestedText,
+    openRowHandler: false,
+  },
+  reducers: {
+    setViewedTableDoc: (state, action: PayloadAction<RecieveRequestedText>) => {
+      const { payload } = action;
+      state.viewedTableDoc = payload;
+    },
+    setDocKeyView: (state, action: PayloadAction<TDocKeyView>) => {
+      const { payload } = action;
+      state.docKeyView = payload;
+    },
+    setOpenRowHandler: (state, action: PayloadAction<boolean>) => {
+      const { payload } = action;
+      state.openRowHandler = payload;
+    },
+  },
+});
+
+export const rowHandler = rowHandlerSlice.reducer;
+export const { setDocKeyView, setViewedTableDoc, setOpenRowHandler } =
+  rowHandlerSlice.actions;
+
+const categoryAndSettingsSlice = createSlice({
+  name: "Category And Settings",
+  initialState: {
+    category: [] as CategoriesType,
+    countryCode: [] as CountriesCodeType,
+    language: [] as LanguagesType,
+  },
+  reducers: {
+    setCategory: (state, action: PayloadAction<CategoriesType>) => {
+      const { payload } = action;
+      state.category = payload;
+    },
+    setCountryCode: (state, action: PayloadAction<CountriesCodeType>) => {
+      const { payload } = action;
+      state.countryCode = payload;
+    },
+    setLanugage: (state, action: PayloadAction<LanguagesType>) => {
+      const { payload } = action;
+      state.language = payload;
+    },
+  },
+});
+
+export const categoryAndSettings = categoryAndSettingsSlice.reducer;
+export const { setCategory, setCountryCode, setLanugage } =
+  categoryAndSettingsSlice.actions;

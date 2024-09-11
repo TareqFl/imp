@@ -1,7 +1,7 @@
 "use client";
 import { RecieveRequestedText } from "@/const";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { setMemberTasks } from "@/redux/reducers";
+import { setMemberTasks, viewMemberTask } from "@/redux/reducers";
 import { Stack } from "@mui/material";
 import React from "react";
 import MemberTaskTable from "./MemberTaskTable";
@@ -13,13 +13,23 @@ const TeamPage = () => {
     (state) => state.clientsRequests as Array<RecieveRequestedText>
   );
   const member = useAppSelector((state) => state.user);
+  const {
+    taskView: { id },
+  } = useAppSelector((state) => state.memberTasks);
   React.useEffect(() => {
     if (member) {
       let myTasks: Array<RecieveRequestedText> = [];
 
       for (const request of clientRequests) {
-        if (request.assignedTo === member.user) {
+        if (
+          // request.assignedTo === member.user &&
+          // request.approved === "Approved"
+          request.assignedTo === member.user
+        ) {
           myTasks.push(request);
+        }
+        if (request.id === id) {
+          dispatch(viewMemberTask(request));
         }
       }
 

@@ -6,8 +6,11 @@ import {
   Button,
   Checkbox,
   CircularProgress,
+  FormControl,
   FormControlLabel,
   FormGroup,
+  FormHelperText,
+  FormLabel,
   IconButton,
   InputAdornment,
   OutlinedInput,
@@ -26,6 +29,7 @@ const initialState: AddTeamMember = {
   isAdmin: false,
   isTeam: true,
   isClient: false,
+  isEditor: false,
   human: "Male",
   id: "",
 };
@@ -34,7 +38,7 @@ const AddTeamForm = () => {
   const [isLoading, setIsLoading] = React.useState(false);
   const [form, setForm] = React.useState<AddTeamMember>(initialState);
   const { id, ...others } = form;
-  const { email, isAdmin, isTeam, user, password, human } = others;
+  const { email, isAdmin, isTeam, user, password, human, isEditor } = others;
 
   React.useEffect(() => {}, [form]);
 
@@ -71,7 +75,7 @@ const AddTeamForm = () => {
     event.preventDefault();
   };
   return (
-    <Stack flex={1} gap={1}>
+    <Stack flex={1} gap={2}>
       <Typography variant="body1">Add a new member</Typography>
       <TextField
         label="Username"
@@ -111,43 +115,93 @@ const AddTeamForm = () => {
         }
       />
 
-      <Stack flexDirection={"row"} alignItems={"center"} gap={2}>
-        <Box>Team Type</Box>
+      <Stack flexDirection={"row"} gap={4}>
+        <FormControl>
+          <FormGroup>
+            <FormLabel component="legend">Authorization Level</FormLabel>
 
-        <FormGroup sx={{ flexDirection: "row" }}>
-          <FormControlLabel
-            control={<Checkbox />}
-            label="Admin"
-            checked={isAdmin}
-            onChange={(e, v) =>
-              setForm((prev) => ({ ...prev, isAdmin: v, isTeam: !v }))
-            }
-          />
-          <FormControlLabel
-            control={<Checkbox />}
-            label="Team"
-            checked={isTeam}
-            onChange={(e, v) =>
-              setForm((prev) => ({ ...prev, isTeam: v, isAdmin: !v }))
-            }
-          />
-          <FormControlLabel
-            control={<Checkbox />}
-            label="Male"
-            checked={human === "Male"}
-            onChange={(e, v) =>
-              setForm((prev) => ({ ...prev, human: v ? "Male" : "Female" }))
-            }
-          />
-          <FormControlLabel
-            control={<Checkbox />}
-            label="Female"
-            checked={human === "Female"}
-            onChange={(e, v) =>
-              setForm((prev) => ({ ...prev, human: v ? "Female" : "Male" }))
-            }
-          />
-        </FormGroup>
+            <FormControlLabel
+              control={<Checkbox />}
+              label="Admin"
+              checked={isAdmin}
+              onChange={(e, v) => {
+                if (v) {
+                  setForm((prev) => ({
+                    ...prev,
+                    isAdmin: v,
+                    isTeam: !v,
+                    isEditor: false,
+                  }));
+                } else {
+                  setForm((prev) => ({
+                    ...prev,
+                    isAdmin: v,
+                    isTeam: !v,
+                  }));
+                }
+              }}
+            />
+
+            <FormControlLabel
+              control={<Checkbox />}
+              label="Team"
+              checked={isTeam}
+              onChange={(e, v) => {
+                if (!v) {
+                  setForm((prev) => ({
+                    ...prev,
+                    isTeam: v,
+                    isAdmin: !v,
+                    isEditor: false,
+                  }));
+                } else {
+                  setForm((prev) => ({ ...prev, isTeam: v, isAdmin: !v }));
+                }
+              }}
+            />
+          </FormGroup>
+        </FormControl>
+
+        <FormControl variant="outlined">
+          <FormGroup>
+            <FormLabel component="legend">Editor</FormLabel>
+            <FormControlLabel
+              control={<Checkbox />}
+              label="Editor"
+              checked={isEditor}
+              onChange={(e, v) => {
+                if (isAdmin) {
+                  return;
+                } else {
+                  setForm((prev) => ({ ...prev, isEditor: v }));
+                }
+              }}
+            />
+            <FormHelperText>Admin can always edit texts.</FormHelperText>
+          </FormGroup>
+        </FormControl>
+
+        <FormControl>
+          <FormGroup>
+            <FormLabel component="legend">Team Type</FormLabel>
+            <FormControlLabel
+              control={<Checkbox />}
+              label="Male"
+              checked={human === "Male"}
+              onChange={(e, v) =>
+                setForm((prev) => ({ ...prev, human: v ? "Male" : "Female" }))
+              }
+            />
+            <FormControlLabel
+              control={<Checkbox />}
+              label="Female"
+              checked={human === "Female"}
+              onChange={(e, v) =>
+                setForm((prev) => ({ ...prev, human: v ? "Female" : "Male" }))
+              }
+            />
+          </FormGroup>
+        </FormControl>
       </Stack>
       <Button
         variant="contained"

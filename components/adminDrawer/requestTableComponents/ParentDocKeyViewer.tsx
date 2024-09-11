@@ -5,27 +5,39 @@ import NoteTableViewer from "./NoteTableViewer";
 import EventTableViewer from "./EventTableViewer";
 import AssignedTableViewer from "./AssignedTableViewer";
 import AllDocViewer from "./AllDocViewer";
+import { useAppSelector } from "@/redux/hooks";
 
-const ParentDocKeyViewer = ({
-  docKeyView,
-  viewedTableDoc,
-}: {
-  docKeyView: TDocKeyView;
-  viewedTableDoc: RecieveRequestedText;
-}) => {
+const ParentDocKeyViewer = () => {
+  const { viewedTableDoc, docKeyView } = useAppSelector(
+    (state) => state.rowHandler
+  );
   const { assignedTo, id, text, theme, note } = viewedTableDoc;
 
   let componentToRender;
-  if (docKeyView === "AssignedToView") {
-    componentToRender = <AssignedTableViewer assignedTo={assignedTo} requestId={id}/>;
-  } else if (docKeyView === "EventTypeView") {
-    componentToRender = <EventTableViewer eventType={theme} requestId={id}/>;
-  } else if (docKeyView === "NoteView") {
-    componentToRender = <NoteTableViewer originalText={note} requestId={id}/>;
-  } else if (docKeyView === "TextView") {
-    componentToRender = <TextTableViewer originalText={text} requestId={id}/>;
-  } else {
-    componentToRender = <AllDocViewer viewedTableDoc={viewedTableDoc} />;
+
+  switch (docKeyView) {
+    case "AssignedToView":
+      componentToRender = (
+        <AssignedTableViewer assignedTo={assignedTo} requestId={id} />
+      );
+      break;
+    case "EventTypeView":
+      componentToRender = <EventTableViewer eventType={theme} requestId={id} />;
+      break;
+    case "NoteView":
+      componentToRender = (
+        <NoteTableViewer originalText={note} requestId={id} />
+      );
+      break;
+    case "TextView":
+      componentToRender = (
+        <TextTableViewer originalText={text} requestId={id} />
+      );
+      break;
+
+    default:
+      componentToRender = <AllDocViewer viewedTableDoc={viewedTableDoc} />;
+      break;
   }
 
   return <React.Fragment>{componentToRender}</React.Fragment>;

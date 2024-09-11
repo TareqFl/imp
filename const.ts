@@ -279,6 +279,7 @@ export interface TeamMember {
   isAdmin: boolean;
   isClient: false;
   isTeam: boolean;
+  isEditor: boolean;
   human: THuman;
   id: string;
 }
@@ -329,3 +330,20 @@ export interface IPanelModal {
   open: boolean;
   id: string;
 }
+
+export interface CategoryType {
+  id: string;
+  category: string;
+}
+export type CategoriesType = Array<CategoryType>;
+export interface CountryCodeType {
+  id: string;
+  countryCode: string;
+}
+export type CountriesCodeType = Array<CountryCodeType>;
+export interface LanguageType {
+  id: string;
+  language: string;
+  languageCode: string;
+}
+export type LanguagesType = Array<LanguageType>;

@@ -102,7 +102,10 @@ const SoundCard = ({
           {human}
         </Paper>
         <Stack flex={1} flexDirection={"column"}>
-          <Typography ml={1}>{name}</Typography>
+          <Typography ml={1} textAlign="center">
+            {category}
+          </Typography>
+
           <Stack
             flexDirection={"row"}
             alignItems={"center"}
@@ -110,27 +113,26 @@ const SoundCard = ({
             paddingLeft={1}
             paddingRight={1}
           >
-            <Paper
-              variant="outlined"
-              sx={{ paddingLeft: 0.5, paddingRight: 0.5 }}
-            >
-              <Typography fontSize={12}>{category}</Typography>
+            <Paper variant="outlined" sx={{ paddingLeft: 1, paddingRight: 1 }}>
+              <Typography fontSize={10} fontWeight={0}>
+                {language}
+              </Typography>
             </Paper>
             <Paper
               variant="outlined"
-              sx={{ paddingLeft: 0.2, paddingRight: 0.2 }}
+              sx={{
+                paddingLeft: 1,
+                paddingRight: 1,
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 1,
+              }}
             >
-              <Stack
-                flexDirection={"row"}
-                alignItems={"center"}
-                justifyContent={"center"}
-                gap={0.5}
-              >
-                <Typography fontSize={10} fontWeight={0}>
-                  {language} {lang}
-                </Typography>
-                <Flag code={code} height={10} width={10} />
-              </Stack>
+              <Typography fontSize={10} fontWeight={0}>
+                {lang}
+              </Typography>
+              <Flag code={code} height={10} width={10} />
             </Paper>
           </Stack>
         </Stack>

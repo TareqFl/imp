@@ -1,17 +1,10 @@
-import {
-  Checkbox,
-  FormControlLabel,
-  FormGroup,
-  FormLabel,
-  Stack,
-  TextField,
-} from "@mui/material";
+import { Stack, TextField } from "@mui/material";
 import React from "react";
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setRequestedText } from "@/redux/reducers";
 import LanguagePicker from "./LanguagePicker";
-import RequestedSoundCard from "@/components/soundCards/RequestedSoundCard";
+import RequestedSoundCard from "@/components/Cards/RequestedSoundCard";
 
 const TextInfoSection = () => {
   const dispatch = useAppDispatch();
@@ -37,39 +30,7 @@ const TextInfoSection = () => {
           dispatch(setRequestedText({ ...requestedText, theme: value }));
         }}
       />
-      {/* <FormGroup>
-        <FormLabel component="legend">Assign voice type:</FormLabel>
-        <Stack flexDirection={"row"} alignItems={"center"}>
-          <FormControlLabel
-            required
-            control={
-              <Checkbox
-                checked={human === "Male" ? true : false}
-                onClick={() =>
-                  dispatch(
-                    setRequestedText({ ...requestedText, human: "Male" })
-                  )
-                }
-              />
-            }
-            label="Male"
-          />
-          <FormControlLabel
-            required
-            control={
-              <Checkbox
-                checked={human === "Female" ? true : false}
-                onClick={() =>
-                  dispatch(
-                    setRequestedText({ ...requestedText, human: "Female" })
-                  )
-                }
-              />
-            }
-            label="Female"
-          />
-        </Stack>
-      </FormGroup> */}
+
       <TextField
         autoComplete="off"
         autoCapitalize="off"

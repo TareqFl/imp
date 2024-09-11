@@ -19,7 +19,7 @@ import {
 
 import CustomModal from "../../CustomModals.tsx/CustomModal";
 
-import { useAppSelector } from "@/redux/hooks";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 
 import { FaDeleteLeft } from "react-icons/fa6";
 import { deleteDoc, doc } from "firebase/firestore";
@@ -31,6 +31,11 @@ import { RiProgress5Line } from "react-icons/ri";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { ImCancelCircle } from "react-icons/im";
 import ApproveMenu from "@/components/menuButtons/ApproveMenu";
+import {
+  setDocKeyView,
+  setOpenRowHandler,
+  setViewedTableDoc,
+} from "@/redux/reducers";
 
 const columns: readonly Column[] = [
   { id: "client", label: "Client" },
@@ -46,6 +51,10 @@ const columns: readonly Column[] = [
 ];
 
 export default function RequestsTable() {
+  const dispatch = useAppDispatch();
+  const { docKeyView, viewedTableDoc, openRowHandler } = useAppSelector(
+    (state) => state.rowHandler
+  );
   const clientsRequests = useAppSelector((state) => state.clientsRequests);
 
   const [page, setPage] = React.useState(0);
@@ -61,29 +70,6 @@ export default function RequestsTable() {
     setRowsPerPage(+event.target.value);
     setPage(0);
   };
-
-  // to view document information
-  const [open, setOpen] = React.useState(false);
-
-  // which key of the document to view
-  const [docKeyView, setDocKeyView] = React.useState<TDocKeyView>("TextView");
-
-  // to view the data of selected Key from Table
-  const [viewedTableDoc, setViewedTableDoc] =
-    React.useState<RecieveRequestedText>({
-      assignedTo: "",
-      client: "",
-      id: "",
-      date: "",
-      human: "Male",
-      language: "",
-      note: "",
-      progress: "Pending",
-      text: "",
-      theme: "",
-      category: "",
-      approved: "Denied",
-    });
 
   // modal to delete a document
   const [delete_, setDelete] = React.useState({
@@ -140,11 +126,12 @@ export default function RequestsTable() {
         </Stack>
       </CustomModal>
       {/* Tabel doc keys Viewer Modal */}
-      <CustomModal open={open} onClose={() => setOpen((prev) => !prev)}>
-        <ParentDocKeyViewer
-          docKeyView={docKeyView}
-          viewedTableDoc={viewedTableDoc}
-        />
+      <CustomModal
+        open={openRowHandler}
+        onClose={() => dispatch(setOpenRowHandler(false))}
+      >
+        {/* Modal viewer for each key in a document */}
+        <ParentDocKeyViewer />
       </CustomModal>
       <TableContainer sx={{ height: 660 }}>
         <Table stickyHeader aria-label="sticky table">
@@ -167,7 +154,7 @@ export default function RequestsTable() {
               .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
               .map((row) => {
                 // access row id through typedRow
-                const typedRow = row as RecieveRequestedText; // Cast row to RecieveRequestedText
+                const typedRow = row;
                 return (
                   <TableRow
                     hover
@@ -188,9 +175,9 @@ export default function RequestsTable() {
                           {column.id === "text" ? (
                             <Button
                               onClick={() => {
-                                setViewedTableDoc((prev) => (prev = typedRow));
-                                setDocKeyView("TextView");
-                                setOpen(true);
+                                dispatch(setViewedTableDoc(typedRow));
+                                dispatch(setDocKeyView("TextView"));
+                                dispatch(setOpenRowHandler(true));
                               }}
                               variant="text"
                               fullWidth
@@ -201,9 +188,9 @@ export default function RequestsTable() {
                           ) : column.id === "note" ? (
                             <Button
                               onClick={() => {
-                                setViewedTableDoc((prev) => (prev = typedRow));
-                                setDocKeyView("NoteView");
-                                setOpen(true);
+                                dispatch(setViewedTableDoc(typedRow));
+                                dispatch(setDocKeyView("NoteView"));
+                                dispatch(setOpenRowHandler(true));
                               }}
                               variant="text"
                               fullWidth
@@ -214,9 +201,9 @@ export default function RequestsTable() {
                           ) : column.id === "theme" ? (
                             <Button
                               onClick={() => {
-                                setViewedTableDoc((prev) => (prev = typedRow));
-                                setDocKeyView("EventTypeView");
-                                setOpen(true);
+                                dispatch(setViewedTableDoc(typedRow));
+                                dispatch(setDocKeyView("EventTypeView"));
+                                dispatch(setOpenRowHandler(true));
                               }}
                               variant="text"
                               fullWidth
@@ -227,9 +214,9 @@ export default function RequestsTable() {
                           ) : column.id === "assignedTo" ? (
                             <Button
                               onClick={() => {
-                                setViewedTableDoc((prev) => (prev = typedRow));
-                                setDocKeyView("AssignedToView");
-                                setOpen(true);
+                                dispatch(setViewedTableDoc(typedRow));
+                                dispatch(setDocKeyView("AssignedToView"));
+                                dispatch(setOpenRowHandler(true));
                               }}
                               variant="text"
                               fullWidth

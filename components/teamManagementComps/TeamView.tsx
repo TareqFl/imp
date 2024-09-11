@@ -28,8 +28,9 @@ const TeamView = () => {
         newFilter.push(t);
     });
     setFilterMember(newFilter);
-
-    setOpen(true);
+    if (newFilter.length > 0) {
+      setOpen(true);
+    }
   };
 
   return (

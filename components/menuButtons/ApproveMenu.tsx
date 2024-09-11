@@ -168,14 +168,18 @@ export default function ApproveMenu({
         onClose={() => handleClose()}
       >
         <MenuItem
-          onClick={() => handleUpdate("Approved")}
+          onClick={() => {
+            if (approved !== "Approved") handleUpdate("Approved");
+          }}
           disableRipple
           sx={{ gap: 2 }}
         >
           Approve
         </MenuItem>
         <MenuItem
-          onClick={() => handleUpdate("On Hold")}
+          onClick={() => {
+            if (approved !== "On Hold") handleUpdate("On Hold");
+          }}
           disableRipple
           sx={{ gap: 2 }}
         >
@@ -183,7 +187,7 @@ export default function ApproveMenu({
         </MenuItem>
         <MenuItem
           onClick={() => {
-            handleUpdate("Denied");
+            if (approved !== "Denied") handleUpdate("Denied");
           }}
           disableRipple
           sx={{ gap: 2 }}

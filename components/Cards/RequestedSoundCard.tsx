@@ -84,7 +84,9 @@ const RequestedSoundCard = () => {
             {soundCard!.human}
           </Paper>
           <Stack flex={1} flexDirection={"column"}>
-            <Typography ml={1}>{soundCard!.name}</Typography>
+            <Typography ml={1} textAlign={"center"}>
+              {soundCard!.category}
+            </Typography>
             <Stack
               flexDirection={"row"}
               alignItems={"center"}
@@ -96,20 +98,20 @@ const RequestedSoundCard = () => {
                 variant="outlined"
                 sx={{ paddingLeft: 0.5, paddingRight: 0.5 }}
               >
-                <Typography fontSize={12}>{soundCard!.category}</Typography>
+                <Typography fontSize={12}>{soundCard!.language}</Typography>
               </Paper>
               <Paper
                 variant="outlined"
-                sx={{ paddingLeft: 0.2, paddingRight: 0.2 }}
+                sx={{ paddingLeft: 1, paddingRight: 1 }}
               >
                 <Stack
                   flexDirection={"row"}
                   alignItems={"center"}
                   justifyContent={"center"}
-                  gap={0.5}
+                  gap={1}
                 >
                   <Typography fontSize={10} fontWeight={0}>
-                    {soundCard!.language} {soundCard!.lang}
+                    {soundCard!.lang}
                   </Typography>
                   <Flag code={soundCard!.code} height={10} width={10} />
                 </Stack>

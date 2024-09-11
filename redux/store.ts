@@ -12,10 +12,14 @@ import {
   audioPlayer,
   managementModal,
   memberTasks,
+  rowHandler,
+  categoryAndSettings,
 } from "./reducers";
 
 export const store = configureStore({
   reducer: {
+    categoryAndSettings,
+    rowHandler,
     memberTasks,
     managementModal,
     audioPlayer,

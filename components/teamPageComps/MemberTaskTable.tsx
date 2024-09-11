@@ -103,12 +103,19 @@ export default function RequestsTable() {
                             <Typography>{value.substring(0, 10)}...</Typography>
                           ) : column.id === "action" ? (
                             <Button
+                              disabled={
+                                typedRow.text.length === 0
+                                  ? true
+                                  : typedRow.approved === "On Hold"
+                              }
                               onClick={() => {
                                 const taskIndex = memberTasks.findIndex(
                                   (el) => el.id === typedRow.id
                                 );
 
-                                dispatch(viewMemberTask(taskIndex));
+                                dispatch(
+                                  viewMemberTask(memberTasks[taskIndex])
+                                );
                               }}
                             >
                               Open
@@ -117,6 +124,7 @@ export default function RequestsTable() {
                             <Typography>{value}</Typography>
                           ) : column.id === "progress" ? (
                             <Button
+                              disabled={typedRow.text.length === 0}
                               fullWidth
                               variant="contained"
                               color={

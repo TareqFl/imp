@@ -7,7 +7,7 @@ import dynamic from "next/dynamic";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "IMP Studio Control Panel",
+  title: "IMC Studio Control Panel",
   description: "Control Panel",
 };
 

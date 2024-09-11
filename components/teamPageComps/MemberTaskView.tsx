@@ -1,14 +1,13 @@
-import { RecieveRequestedText } from "@/const";
 import { useAppSelector } from "@/redux/hooks";
 import { Paper, Stack, Typography } from "@mui/material";
 import React from "react";
 
 const MemberTaskView = () => {
-  const { taskIndex, memberTasks } = useAppSelector(
-    (state) => state.memberTasks
-  );
+  const { taskView } = useAppSelector((state) => state.memberTasks);
 
-  const { text, note, category, theme } = memberTasks[taskIndex];
+  const { text, note, category, theme } = taskView;
+
+  if (text.length === 0) return <React.Fragment></React.Fragment>;
 
   return (
     <Stack gap={4}>

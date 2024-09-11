@@ -6,7 +6,7 @@ import RootProvider from "@/components/RootProvider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "IMP Studio",
+  title: "IMC Studio",
   description: "Voice over service",
 };
 
