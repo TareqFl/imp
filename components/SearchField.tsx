@@ -1,3 +1,4 @@
+import { InputName } from "@/const";
 import { Box, Button, Stack, TextField } from "@mui/material";
 import React from "react";
 
@@ -15,7 +16,7 @@ const SearchField = ({
   submitButton,
   disabled,
 }: {
-  name: string;
+  name: InputName;
   label: string;
   placeholder: string;
   open: boolean;
@@ -24,7 +25,7 @@ const SearchField = ({
   disabled?: boolean;
   children: React.ReactNode;
   onChange: (event: InputType) => void;
-  submit?: (value: string) => void;
+  submit?: (value: { name: string; value: string }) => void;
 }) => {
   const [inputValue, setInputValue] = React.useState("");
   const handleChange = (v: InputType) => {
@@ -33,7 +34,16 @@ const SearchField = ({
     const {
       target: { value },
     } = v;
-    setInputValue(value);
+
+    let newValue;
+
+    if (value.length > 0) {
+      newValue = value[0].toUpperCase() + value.slice(1);
+    } else {
+      newValue = value;
+    }
+
+    setInputValue(newValue);
   };
 
   return (
@@ -50,7 +60,7 @@ const SearchField = ({
         />
         <Button
           sx={{ display: submitButton ? "flex" : "none" }}
-          onClick={() => (submit ? submit(inputValue) : {})}
+          onClick={() => (submit ? submit({ name, value: inputValue }) : {})}
           disabled={disabled}
         >
           Submit

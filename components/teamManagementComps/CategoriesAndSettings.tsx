@@ -3,10 +3,18 @@ import React from "react";
 import SearchField from "../SearchField";
 import { useAppSelector } from "@/redux/hooks";
 import CategoryAndSettingsForm from "./CategoryAndSettingsForm";
-import { CategoriesType, CountriesCodeType, LanguagesType } from "@/const";
+import {
+  CategoriesType,
+  CountriesCodeType,
+  InputName,
+  LanguagesType,
+} from "@/const";
 import CategoryCard from "../Cards/CategoryCard";
+import { addDoc, collection } from "firebase/firestore";
+import { db } from "@/firebase";
+import { toast } from "react-toastify";
+import CustomAutoComplete from "../CustomAutoComplete";
 type INPUTTYPE = React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>;
-type InputName = "category" | "countryCode" | "language";
 
 const CategoriesAndSettings = () => {
   const categoryAndSettings = useAppSelector(
@@ -160,8 +168,81 @@ const CategoriesAndSettings = () => {
     }
   };
 
+  const handleSubmit = async (v: { name: string; value: string }) => {
+    const { name, value } = v;
+    let fact = false;
+
+    try {
+      switch (name as InputName) {
+        case "category":
+          category.forEach((el) => {
+            if (el.category === value) return (fact = true);
+          });
+
+          if (fact) {
+            toast("This category is already registered", {
+              position: "bottom-left",
+              theme: "colored",
+              type: "error",
+              autoClose: 1500,
+            });
+            break;
+          }
+
+          const categoryRef = collection(db, "categories");
+          await addDoc(categoryRef, {
+            category: value,
+          });
+          toast(`category "${value}" has been added succussfully`, {
+            position: "bottom-left",
+            theme: "colored",
+            type: "success",
+          });
+          break;
+
+        case "countryCode":
+          countryCode.forEach((el) => {
+            if (el.countryCode === value.toUpperCase()) return (fact = true);
+          });
+
+          if (fact) {
+            toast("This country code is already registered", {
+              position: "bottom-left",
+              theme: "colored",
+              type: "error",
+              autoClose: 1500,
+            });
+            break;
+          }
+
+          const codesRef = collection(db, "countriesCodes");
+          await addDoc(codesRef, {
+            countryCode: value.toUpperCase(),
+          });
+          toast(
+            `Country code "${value.toUpperCase()}" has been added succussfully`,
+            {
+              position: "bottom-left",
+              theme: "colored",
+              type: "success",
+            }
+          );
+          break;
+
+        case "language":
+          break;
+
+        default:
+          break;
+      }
+    } catch (error) {
+      alert(JSON.stringify(error));
+    }
+  };
+
   return (
     <Stack gap={4}>
+      <CustomAutoComplete label="Category" fullWidth={true} data={category.map((el=> ({id:el.id, title:el.category})))} />
       <SearchField
         name="category"
         label="Category"
@@ -170,7 +251,7 @@ const CategoriesAndSettings = () => {
         onChange={onChange}
         open={openCategory}
         submitButton={true}
-        submit={(value) => alert("submit " + value)}
+        submit={handleSubmit}
         disabled={disabledCategory}
       >
         {filteredCategory.map((el, idx) => (
@@ -185,7 +266,7 @@ const CategoriesAndSettings = () => {
         onChange={onChange}
         open={openCountryCode}
         submitButton={true}
-        submit={(value) => alert("submit " + value)}
+        submit={handleSubmit}
         disabled={disabledCountryCode}
       >
         {filteredCountryCode.map((el, idx) => (

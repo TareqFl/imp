@@ -347,3 +347,5 @@ export interface LanguageType {
   languageCode: string;
 }
 export type LanguagesType = Array<LanguageType>;
+
+export type InputName = "category" | "countryCode" | "language";
