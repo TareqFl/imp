@@ -10,7 +10,7 @@ import {
   InputName,
   LanguagesType,
 } from "@/const";
-import CategoryCard from "../Cards/CategoryCard";
+
 import {
   addDoc,
   collection,
@@ -21,7 +21,6 @@ import {
 import { db } from "@/firebase";
 import { toast } from "react-toastify";
 import CustomAutoComplete from "../CustomAutoComplete";
-type INPUTTYPE = React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>;
 
 const CategoriesAndSettings = () => {
   const categoryAndSettings = useAppSelector(
