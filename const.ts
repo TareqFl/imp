@@ -348,4 +348,13 @@ export interface LanguageType {
 }
 export type LanguagesType = Array<LanguageType>;
 
-export type InputName = "category" | "countryCode" | "language";
+export type InputName =
+  | "Category"
+  | "Country Code LB-US"
+  | "Language"
+  | "Language Code";
+
+export type AutoCompleteData = {
+  title: string;
+  id: string;
+};

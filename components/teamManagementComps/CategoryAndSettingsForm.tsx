@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
 const CategoryAndSettingsForm = () => {
-  return (
-    <div>CategoryAndSettingsForm</div>
-  )
-}
+  return <div>Category And Settings Form</div>;
+};
 
-export default CategoryAndSettingsForm
+export default CategoryAndSettingsForm;

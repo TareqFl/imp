@@ -2,11 +2,8 @@ import * as React from "react";
 import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
 import CircularProgress from "@mui/material/CircularProgress";
-
-interface Film {
-  title: string;
-  year: number;
-}
+import { Box, Stack } from "@mui/material";
+import { AutoCompleteData, InputName } from "@/const";
 
 function sleep(duration: number): Promise<void> {
   return new Promise<void>((resolve) => {
@@ -21,11 +18,19 @@ export default function CustomAutoComplete({
   width,
   fullWidth,
   data,
+  found,
+  height,
+  onChange,
+  children,
 }: {
-  label: string;
+  label: InputName;
   width?: number;
   fullWidth?: boolean;
-  data: Array<{ title: string; id: string }>;
+  data: Array<AutoCompleteData>;
+  found: boolean;
+  height: number;
+  onChange: (value: AutoCompleteData | null) => void;
+  children: React.ReactNode;
 }) {
   const [open, setOpen] = React.useState(false);
   const [options, setOptions] = React.useState<typeof data>([]);
@@ -35,58 +40,69 @@ export default function CustomAutoComplete({
     setOpen(true);
     (async () => {
       setLoading(true);
-      await sleep(1e3); // For demo purposes.
+      await sleep(1e3);
       setLoading(false);
 
-      // setOptions([...topFilms]);
       setOptions([...data]);
     })();
   };
 
   const handleClose = () => {
     setOpen(false);
-    // setOptions([]);
+    setOptions([]);
   };
 
   return (
-    <Autocomplete
-      open={open}
-      onOpen={handleOpen}
-      onClose={handleClose}
-      isOptionEqualToValue={(option, value) => option.title === value.title}
-      getOptionLabel={(option) => option.title}
-      options={options}
-      loading={loading}
-      fullWidth={fullWidth}
-      renderInput={(params) => (
-        <TextField
-          {...params}
-          label={label}
-           // @ts-ignore: Suppress TypeScript error for slotProps
-          slotProps={{
-            input: {
-              ...params.InputProps,
-              endAdornment: (
-                <React.Fragment>
-                  {loading ? (
-                    <CircularProgress color="inherit" size={20} />
-                  ) : null}
-                  {params.InputProps.endAdornment}
-                </React.Fragment>
-              ),
-            },
-          }}
-        />
-      )}
-    />
+    <Box>
+      <Autocomplete
+        sx={{ width: !fullWidth && width ? width : undefined }}
+        open={open}
+        onOpen={handleOpen}
+        onClose={handleClose}
+        isOptionEqualToValue={(option, value) => option.title === value.title}
+        getOptionLabel={(option) => option.title}
+        options={options}
+        loading={loading}
+        fullWidth={fullWidth}
+        onChange={(e, value) => {
+          onChange(value);
+        }}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            label={label}
+            // @ts-ignore: Suppress TypeScript error for slotProps
+            slotProps={{
+              input: {
+                ...params.InputProps,
+                endAdornment: (
+                  <React.Fragment>
+                    {loading ? (
+                      <CircularProgress color="inherit" size={20} />
+                    ) : null}
+                    {params.InputProps.endAdornment}
+                  </React.Fragment>
+                ),
+              },
+            }}
+          />
+        )}
+      />
+      <Stack
+        flexDirection={"row"}
+        flexWrap={"wrap"}
+        alignItems={"center"}
+        justifyContent={"start"}
+        gap={4}
+        sx={{
+          height: found ? height : 0,
+          overflowY: "auto",
+          transition: "0.35s",
+          mt: 2,
+        }}
+      >
+        {children}
+      </Stack>
+    </Box>
   );
 }
-
-const topFilms = [
-  { title: "The Shawshank Redemption", year: 1994 },
-
-  { title: "The Dark Knight", year: 2008 },
-  { title: "12 Angry Men", year: 1957 },
-  { title: "Schindler's List", year: 1993 },
-  { title: "Pulp Fiction", year: 1994 },
-];
