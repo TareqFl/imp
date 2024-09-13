@@ -1,6 +1,6 @@
 import { Stack, TextField } from "@mui/material";
 import React from "react";
-import TeamSoundCard from "./TeamSoundCard";
+import TeamSoundCard from "../Cards/TeamSoundCard";
 import AddSoundCardForm from "./AddSoundCardForm";
 import { useAppSelector } from "@/redux/hooks";
 import { SOUNDCARD, THuman } from "@/const";

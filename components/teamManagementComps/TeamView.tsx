@@ -34,6 +34,7 @@ const TeamView = () => {
     const { id } = value;
 
     const index = team.findIndex((el) => el.id === id);
+    console.log(index);
     setMember((prev) => (prev = team[index]));
   };
 

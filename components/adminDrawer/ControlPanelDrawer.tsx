@@ -227,7 +227,9 @@ export default function ControlPanelDrawer({
       let team = [] as Array<TeamMember>;
       let clients = [] as Array<ICLIENTS>;
       docs.forEach((doc) => {
-        const { email, isAdmin, isTeam, user, human, isClient } = doc.data();
+        const { email, isAdmin, isTeam, user, human, isClient, isEditor } =
+          doc.data();
+
         if (isAdmin || isTeam) {
           team.push({
             email,
@@ -236,6 +238,7 @@ export default function ControlPanelDrawer({
             user,
             human,
             id: doc.id,
+            isEditor,
           } as TeamMember);
         } else if (isClient) {
           clients.push({

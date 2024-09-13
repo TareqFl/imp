@@ -48,6 +48,7 @@ const teamSlice = createSlice({
   reducers: {
     setTeam: (state, action: PayloadAction<Array<TeamMember>>) => {
       state = action.payload;
+
       return state;
     },
   },

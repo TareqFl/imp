@@ -8,7 +8,6 @@ import {
   setIsLoading,
   setIsPlaying,
   setManagementModal,
-
 } from "@/redux/reducers";
 import { CSSObject } from "@emotion/react";
 import {
