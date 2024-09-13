@@ -22,7 +22,9 @@ import { IoPause, IoPlay } from "react-icons/io5";
 import { MdClear } from "react-icons/md";
 import { toast } from "react-toastify";
 import CustomTooltip from "../CustomTooltip";
-import { setCloseManagementModal,  } from "@/redux/reducers";
+import { setCloseManagementModal } from "@/redux/reducers";
+import CustomAutoComplete from "../CustomAutoComplete";
+import { VscDebugRestart } from "react-icons/vsc";
 
 const TeamSoundCardsManagementComps = () => {
   const fileRef = React.useRef<HTMLInputElement>(null);
@@ -31,6 +33,10 @@ const TeamSoundCardsManagementComps = () => {
   // this id is only to view the selected card
   //  to be edited, in case of team member name change
   //  the id must change to the new team member
+  const categoryAndSettings = useAppSelector(
+    (state) => state.categoryAndSettings
+  );
+
   const managementModal = useAppSelector((state) => state.managementModal);
 
   const team = useAppSelector((state) => state.team);
@@ -58,11 +64,19 @@ const TeamSoundCardsManagementComps = () => {
   const [isLoading, setIsLoading] = React.useState(false);
 
   const [isPlaying, setIsPlaying] = React.useState(false);
+  const [isUploading, setIsuploading] = React.useState(false);
+
+  const [resetForm, setResetForm] = React.useState({
+    categoryField: false,
+    countryCodeField: false,
+    languageField: false,
+    languageCodeField: false,
+  });
 
   const { category, code, human, lang, language, name } = form;
   const { id } = managementModal;
-
-  const handlePlayPause = () => {};
+  const { categoryField, countryCodeField, languageCodeField, languageField } =
+    resetForm;
 
   const handleCancelFile = () => {
     if (!fileRef.current) return;
@@ -74,6 +88,12 @@ const TeamSoundCardsManagementComps = () => {
 
   const handleResetForm = () => {
     setForm((prev) => (prev = initialCard));
+    setResetForm(() => ({
+      categoryField: !categoryField,
+      countryCodeField: !countryCodeField,
+      languageField: !languageField,
+      languageCodeField: !languageCodeField,
+    }));
     setFileName((prev) => (prev = ""));
     setFilterMember([]);
     setOpen(false);
@@ -96,16 +116,27 @@ const TeamSoundCardsManagementComps = () => {
 
   const handleSubmit = async () => {
     try {
+      setIsuploading(true);
+      const { audio, id, ...others } = form;
       const fireStoreRef = doc(db, "soundCards", id);
-      await updateDoc(fireStoreRef, { ...form });
+      await updateDoc(fireStoreRef, { ...others });
       // if (!fileRef.current?.files?.[0]) return;
       // const file = fileRef.current.files[0];
       // const audio_storage_ref = ref(storage, `audio/${id}`);
       // await uploadBytes(audio_storage_ref, file);
+      if (
+        fileRef.current !== null &&
+        fileRef.current.files &&
+        fileRef.current.files.length > 0
+      ) {
+        const file = fileRef.current.files[0];
+        const audio_storage_ref = ref(storage, `audio/${id}`);
+        await uploadBytes(audio_storage_ref, file);
+      }
 
       toast("Sound card updated Succussfully", {
         theme: "colored",
-        type: "error",
+        type: "success",
         position: "bottom-left",
       });
 
@@ -117,6 +148,8 @@ const TeamSoundCardsManagementComps = () => {
         theme: "colored",
         type: "error",
       });
+    } finally {
+      setIsuploading(false);
     }
   };
 
@@ -180,10 +213,96 @@ const TeamSoundCardsManagementComps = () => {
             setOpen(false);
           }}
         >
-          <RestartAlt />
+          <VscDebugRestart />
         </IconButton>
       </Stack>
-      <Stack
+
+      <CustomAutoComplete
+        data={categoryAndSettings.category.map((el) => ({
+          id: el.id,
+          title: el.category,
+        }))}
+        label="Category"
+        onChange={(value) => {
+          if (!value)
+            return setResetForm((prev) => ({
+              ...prev,
+              categoryField: !categoryField,
+            }));
+          setForm((prev) => ({ ...prev, category: value.title }));
+        }}
+        height={100}
+        fullWidth
+        found={false}
+        originalValue={initialCard.category}
+        resetToOriginal={categoryField}
+        // resetButton
+      />
+      <CustomAutoComplete
+        data={categoryAndSettings.countryCode.map((el) => ({
+          id: el.id,
+          title: el.countryCode,
+        }))}
+        label="Country Code LB-US"
+        onChange={(value) => {
+          if (!value)
+            return setResetForm((prev) => ({
+              ...prev,
+              countryCodeField: !countryCodeField,
+            }));
+          setForm((prev) => ({ ...prev, code: value.title }));
+        }}
+        height={100}
+        fullWidth
+        found={false}
+        originalValue={initialCard.code}
+        resetToOriginal={countryCodeField}
+        // resetButton
+      />
+      <CustomAutoComplete
+        data={categoryAndSettings.language.map((el) => ({
+          id: el.id,
+          title: el.language,
+        }))}
+        label="Language"
+        onChange={(value) => {
+          if (!value)
+            return setResetForm((prev) => ({
+              ...prev,
+              languageField: !languageField,
+            }));
+          setForm((prev) => ({ ...prev, language: value.title }));
+        }}
+        height={100}
+        fullWidth
+        found={false}
+        originalValue={initialCard.language}
+        resetToOriginal={languageField}
+        // resetButton
+      />
+      <CustomAutoComplete
+        data={categoryAndSettings.languageCode.map((el) => ({
+          id: el.id,
+          title: el.languageCode,
+        }))}
+        label="Language Code"
+        onChange={(value) => {
+          if (!value)
+            return setResetForm((prev) => ({
+              ...prev,
+              languageCodeField: !languageCodeField,
+            }));
+          setForm((prev) => ({ ...prev, lang: value.title }));
+        }}
+        height={100}
+        fullWidth
+        found={false}
+        originalValue={initialCard.lang}
+        resetToOriginal={languageCodeField}
+        // resetButton
+      />
+
+      {/* <Stack
         flexDirection={"row"}
         flexWrap={"wrap"}
         alignItems={"center"}
@@ -280,7 +399,7 @@ const TeamSoundCardsManagementComps = () => {
         >
           <RestartAlt />
         </IconButton>
-      </Stack>
+      </Stack> */}
 
       <FormGroup sx={{ flexDirection: "row" }}>
         <FormControlLabel
@@ -315,23 +434,6 @@ const TeamSoundCardsManagementComps = () => {
           gap={4}
           sx={{ input: { display: "none" } }}
         >
-          <IconButton size="small" onClick={handlePlayPause}>
-            {/* {audioId === id && isLoading ? (
-            <CircularProgress size={14} />
-          ) : audioId === id && isPlaying ? (
-            <IoPause fill="#303030" />
-          ) : (
-            <IoPlay fill="#303030" />
-            )} */}
-            {isLoading ? (
-              <CircularProgress size={14} />
-            ) : isPlaying ? (
-              <IoPause fill="#303030" />
-            ) : (
-              <IoPlay fill="#303030" />
-            )}
-          </IconButton>
-
           <Button onClick={() => fileRef.current?.click()} size="small">
             Change Audio
           </Button>
@@ -368,7 +470,13 @@ const TeamSoundCardsManagementComps = () => {
         </CustomTooltip>
       </Stack>
       <Button onClick={handleSubmit} size="small" disabled={disabled}>
-        Submit
+        {isUploading ? (
+          <React.Fragment>
+            <CircularProgress />
+          </React.Fragment>
+        ) : (
+          " Submit"
+        )}
       </Button>
     </Stack>
   );

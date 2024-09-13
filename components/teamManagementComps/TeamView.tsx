@@ -46,6 +46,7 @@ const TeamView = () => {
         height={200}
         label="Search Team Member"
         onChange={handleFilter}
+        fullWidth
       >
         <TeamCard
           member={member}

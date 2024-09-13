@@ -59,6 +59,7 @@ import TeamSoundCardsManagementComps from "../CustomModals.tsx/TeamSoundCardsMan
 import TeamManagementModalComps from "../CustomModals.tsx/TeamManagementModalComps";
 import UserAvatar from "../UserAvatar";
 import Logo from "../Logo";
+import AudioPlayer from "../AudioPlayer";
 
 const drawerItems: Array<{
   text: string;
@@ -530,6 +531,7 @@ export default function ControlPanelDrawer({
       </Drawer>
       <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
         <DrawerHeader />
+        <AudioPlayer />
         <CustomModal
           open={managementModal.open}
           onClose={() =>

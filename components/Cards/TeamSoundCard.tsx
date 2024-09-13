@@ -44,7 +44,7 @@ const SoundCard = ({
   id,
 }: SOUNDCARDPROPS) => {
   const dispatch = useAppDispatch();
-  const requestText = useAppSelector((state) => state.requestedText);
+
   const { isPlaying, audioId, isLoading } = useAppSelector(
     (state) => state.audioPlayer
   );
