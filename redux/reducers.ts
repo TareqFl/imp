@@ -3,6 +3,7 @@ import {
   CountriesCodeType,
   ICLIENTS,
   IPanelModal,
+  LanguagesCodesType,
   LanguagesType,
   RecieveRequestedText,
   SOUNDCARDS,
@@ -324,6 +325,7 @@ const categoryAndSettingsSlice = createSlice({
     category: [] as CategoriesType,
     countryCode: [] as CountriesCodeType,
     language: [] as LanguagesType,
+    languageCode: [] as LanguagesCodesType,
   },
   reducers: {
     setCategory: (state, action: PayloadAction<CategoriesType>) => {
@@ -338,9 +340,13 @@ const categoryAndSettingsSlice = createSlice({
       const { payload } = action;
       state.language = payload;
     },
+    setLanugageCode: (state, action: PayloadAction<LanguagesCodesType>) => {
+      const { payload } = action;
+      state.languageCode = payload;
+    },
   },
 });
 
 export const categoryAndSettings = categoryAndSettingsSlice.reducer;
-export const { setCategory, setCountryCode, setLanugage } =
+export const { setCategory, setCountryCode, setLanugage, setLanugageCode } =
   categoryAndSettingsSlice.actions;

@@ -53,16 +53,18 @@ export default function RootProvider({
 
       // SoundCards Collection
       onSnapshot(collection(db, "soundCards"), async (docs) => {
-        let soundCards = [] as SOUNDCARDS;
+        try {
+          let soundCards = [] as SOUNDCARDS;
 
-        for (const doc of docs.docs) {
-          const { id } = doc;
-          const cardData = doc.data() as SOUNDCARD;
-          const audio = await getDownloadURL(ref(storage, `audio/${id}`));
+          for (const doc of docs.docs) {
+            const { id } = doc;
+            const cardData = doc.data() as SOUNDCARD;
+            const audio = await getDownloadURL(ref(storage, `audio/${id}`));
 
-          soundCards.push({ ...cardData, audio, id });
-        }
-        dispatch(GenSoundCards(soundCards));
+            soundCards.push({ ...cardData, audio, id });
+          }
+          dispatch(GenSoundCards(soundCards));
+        } catch (error) {}
       });
     })();
   }, []);

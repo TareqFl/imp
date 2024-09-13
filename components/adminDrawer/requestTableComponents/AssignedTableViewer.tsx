@@ -1,5 +1,5 @@
 import AssignedToCard from "@/components/Cards/AssignedToCard";
-import TeamCard from "@/components/teamManagementComps/TeamCard";
+
 import { TeamMember } from "@/const";
 import { db } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";

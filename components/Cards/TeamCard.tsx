@@ -1,11 +1,23 @@
 import { TeamMember } from "@/const";
+import { db } from "@/firebase";
+import { useAppDispatch } from "@/redux/hooks";
+import { setManagementModal } from "@/redux/reducers";
 import { Box, Button, Paper, Stack, Typography } from "@mui/material";
+import { deleteDoc, doc } from "firebase/firestore";
 import React from "react";
 import { IconType } from "react-icons";
 import { FaFemale, FaMale } from "react-icons/fa";
+import { toast } from "react-toastify";
 
-const TeamCard = ({ member }: { member: TeamMember }) => {
-  const { email, isAdmin, user, human } = member;
+const TeamCard = ({
+  member,
+  onDelete,
+}: {
+  member: TeamMember;
+  onDelete: () => void;
+}) => {
+  const dispatch = useAppDispatch();
+  const { email, isAdmin, user, human, id } = member;
 
   const RepeatedRow = ({
     title1,
@@ -28,6 +40,25 @@ const TeamCard = ({ member }: { member: TeamMember }) => {
       {Icon}
     </Stack>
   );
+
+  const handleDelete = async () => {
+    try {
+      const docRef = doc(db, "members", id);
+      await deleteDoc(docRef);
+      onDelete();
+      toast("Succussfully deleted member", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "success",
+      });
+    } catch (error) {
+      toast("Could not delete member please try again", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+      });
+    }
+  };
 
   return (
     <Paper
@@ -54,10 +85,27 @@ const TeamCard = ({ member }: { member: TeamMember }) => {
       <RepeatedRow title1="Email" title2={email} />
       <RepeatedRow title1="Is Admin" title2={isAdmin ? "Yes" : "No"} />
       <Stack direction="row" alignItems={"center"} gap={2}>
-        <Button fullWidth variant="contained">
+        <Button
+          fullWidth
+          variant="contained"
+          onClick={() =>
+            dispatch(
+              setManagementModal({
+                id,
+                open: true,
+                type: "team",
+              })
+            )
+          }
+        >
           Edit
         </Button>
-        <Button fullWidth variant="contained" color="error">
+        <Button
+          fullWidth
+          variant="contained"
+          color="error"
+          onClick={handleDelete}
+        >
           Delete
         </Button>
       </Stack>

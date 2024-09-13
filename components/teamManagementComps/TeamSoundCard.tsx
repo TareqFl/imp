@@ -1,5 +1,6 @@
 "use client";
 import { SOUNDCARD } from "@/const";
+import { db, storage } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   setAudioId,
@@ -7,7 +8,7 @@ import {
   setIsLoading,
   setIsPlaying,
   setManagementModal,
-  setRequestedText,
+
 } from "@/redux/reducers";
 import { CSSObject } from "@emotion/react";
 import {
@@ -18,9 +19,12 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+import { deleteDoc, doc } from "firebase/firestore";
+import { deleteObject, ref } from "firebase/storage";
 import React from "react";
 import { GiCheckMark } from "react-icons/gi";
 import { IoPlay, IoPause } from "react-icons/io5";
+import { toast } from "react-toastify";
 import Flag from "react-world-flags";
 
 interface SOUNDCARDPROPS extends SOUNDCARD {
@@ -58,6 +62,27 @@ const SoundCard = ({
     }
   };
 
+  const handleDelete = async () => {
+    try {
+      const fileRef = ref(storage, `audio/${id}`);
+      await deleteObject(fileRef);
+
+      const docRef = doc(db, "soundCards", id);
+      await deleteDoc(docRef);
+
+      toast("Sound card deleted", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "success",
+      });
+    } catch (error) {
+      toast("Could not delete please try again", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+      });
+    }
+  };
   return (
     <Paper
       elevation={hovered ? 4 : 0}
@@ -141,25 +166,41 @@ const SoundCard = ({
         </IconButton>
       </Stack>
 
-      <Button
-        variant="contained"
-        sx={{
-          textTransform: "none",
-          padding: 0,
-          borderRadius: 0,
-        }}
-        onClick={() =>
-          dispatch(
-            setManagementModal({
-              id,
-              open: true,
-              type: "soundCard",
-            })
-          )
-        }
-      >
-        Edit
-      </Button>
+      <Stack direction={"row"} alignItems={"center"}>
+        <Button
+          variant="contained"
+          fullWidth
+          sx={{
+            textTransform: "none",
+            padding: 0,
+            borderRadius: 0,
+          }}
+          onClick={() =>
+            dispatch(
+              setManagementModal({
+                id,
+                open: true,
+                type: "soundCard",
+              })
+            )
+          }
+        >
+          Edit
+        </Button>
+        <Button
+          variant="contained"
+          fullWidth
+          color="error"
+          sx={{
+            textTransform: "none",
+            padding: 0,
+            borderRadius: 0,
+          }}
+          onClick={handleDelete}
+        >
+          Delete
+        </Button>
+      </Stack>
     </Paper>
   );
 };

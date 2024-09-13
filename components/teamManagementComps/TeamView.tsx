@@ -2,58 +2,58 @@ import { Stack, TextField } from "@mui/material";
 import React from "react";
 import AddTeamForm from "./AddTeamForm";
 
-import TeamCard from "./TeamCard";
-import { TeamMember } from "@/const";
+import TeamCard from "../Cards/TeamCard";
+import { AutoCompleteData, TeamMember } from "@/const";
 import { useAppSelector } from "@/redux/hooks";
+import CustomAutoComplete from "../CustomAutoComplete";
+
+const initialState: TeamMember = {
+  email: "",
+  human: "Male",
+  id: "",
+  isAdmin: false,
+  isClient: false,
+  isEditor: false,
+  isTeam: false,
+  user: "",
+};
 
 const TeamView = () => {
   const team = useAppSelector((state) => state.team);
-  const [filterMember, setFilterMember] =
-    React.useState<Array<TeamMember>>(team);
+  const [member, setMember] = React.useState<TeamMember>(initialState);
   const [open, setOpen] = React.useState(false);
 
-  const handleFilter = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const {
-      target: { value },
-    } = event;
-    if (value.length === 0) {
-      setFilterMember([]);
-      return setOpen(false);
+  const handleFilter = (value: AutoCompleteData | null) => {
+    setOpen(true);
+    if (!value) {
+      setMember(initialState);
+      setOpen(false);
+      return;
     }
-    const newFilter: Array<TeamMember> = [];
-    team.forEach((t) => {
-      t.user.toLocaleLowerCase().includes(value.toLocaleLowerCase()) &&
-        newFilter.push(t);
-    });
-    setFilterMember(newFilter);
-    if (newFilter.length > 0) {
-      setOpen(true);
-    }
+
+    const { id } = value;
+
+    const index = team.findIndex((el) => el.id === id);
+    setMember((prev) => (prev = team[index]));
   };
 
   return (
     <Stack gap={2}>
-      <TextField
-        autoComplete="off"
+      <CustomAutoComplete
+        data={team.map((el) => ({ id: el.id, title: el.user }))}
+        found={open}
+        height={200}
         label="Search Team Member"
-        placeholder="Search By Team Name"
         onChange={handleFilter}
-      />
-
-      <Stack
-        flexDirection={"row"}
-        flexWrap={"wrap"}
-        alignItems={"center"}
-        justifyContent={"start"}
-        gap={4}
-        sx={{ height: open ? 200 : 0, overflowY: "auto", transition: "0.35s" }}
       >
-        {filterMember.map((member, index) => (
-          <TeamCard key={index} member={member} />
-        ))}
-      </Stack>
+        <TeamCard
+          member={member}
+          onDelete={() => {
+            setOpen(false);
+            setMember(initialState);
+          }}
+        />
+      </CustomAutoComplete>
 
       <AddTeamForm />
     </Stack>

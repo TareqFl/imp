@@ -16,6 +16,7 @@ import { addDoc, collection } from "firebase/firestore";
 import { ref, uploadBytes } from "firebase/storage";
 import React from "react";
 import { toast } from "react-toastify";
+import CustomAutoComplete from "../CustomAutoComplete";
 
 interface UPLOAD_SOUNDCARD {
   category: string;
@@ -40,43 +41,53 @@ const AddSoundCardForm = () => {
   const fileRef = React.useRef<HTMLInputElement>(null);
 
   const team = useAppSelector((state) => state.team);
-
+  const categoryAndSettings = useAppSelector(
+    (state) => state.categoryAndSettings
+  );
   const [isLoading, setIsLoading] = React.useState(false);
   const [form, setForm] = React.useState<UPLOAD_SOUNDCARD>(initialState);
-  const [open, setOpen] = React.useState(false);
-  const [filterMember, setFilterMember] =
-    React.useState<Array<TeamMember>>(team);
+  const [open, setOpen] = React.useState({
+    openMemberName: false,
+    openCategory: false,
+    openCountryCode: false,
+    openLanguage: false,
+    openLanguageCode: false,
+  });
 
   const { category, code, lang, language, name, human } = form;
-
+  const {
+    openCategory,
+    openCountryCode,
+    openLanguage,
+    openLanguageCode,
+    openMemberName,
+  } = open;
   const handleSubmit = async () => {
     const file = fileRef.current?.files?.[0];
 
-    try {
-      if (
-        name === "" ||
-        language === "" ||
-        lang === "" ||
-        code === "" ||
-        category === "" ||
-        !file
-      ) {
-        return toast("Empty Fields", {
-          theme: "colored",
-          type: "error",
-          position: "bottom-left",
-        });
-      }
+    if (
+      name === "" ||
+      language === "" ||
+      lang === "" ||
+      code === "" ||
+      category === "" ||
+      !file
+    ) {
+      return toast("Empty Fields", {
+        theme: "colored",
+        type: "error",
+        position: "bottom-left",
+      });
+    }
 
+    try {
       setIsLoading(true);
       const docRef = collection(db, "soundCards");
 
       const doc = await addDoc(docRef, { ...form });
-
       const audio_storage_ref = ref(storage, `audio/${doc.id}`);
 
-      const snapshot = await uploadBytes(audio_storage_ref, file);
-      console.log(snapshot.metadata);
+      await uploadBytes(audio_storage_ref, file);
 
       setIsLoading(false);
       setForm(initialState);
@@ -90,87 +101,75 @@ const AddSoundCardForm = () => {
   return (
     <Stack flex={1} gap={1}>
       <Typography variant="body1">Add a new sound card</Typography>
-      <TextField
+
+      <CustomAutoComplete
+        data={team.map((el) => ({ id: el.id, title: el.user }))}
         label="Member Name"
-        value={name}
-        onChange={(e) => {
-          const {
-            target: { value },
-          } = e;
-          setForm((prev) => ({ ...prev, name: value }));
-          if (value.length === 0) {
-            setFilterMember([]);
-            return setOpen(false);
-          }
-
-          const newFilter: Array<TeamMember> = [];
-          team.forEach((t) => {
-            t.user.toLocaleLowerCase().includes(value.toLocaleLowerCase()) &&
-              newFilter.push(t);
-          });
-
-          if (
-            newFilter.length == 1 &&
-            newFilter[0].user.toLocaleLowerCase() === value.toLocaleLowerCase()
-          ) {
-            setForm((prev) => ({ ...prev, name: newFilter[0].user }));
-            setFilterMember([]);
-            setOpen(false);
-            return;
-          }
-
-          setFilterMember(newFilter);
-          setOpen(true);
+        onChange={(value) => {
+          if (!value) return setForm((prev) => ({ ...prev, name: "" }));
+          setForm((prev) => ({ ...prev, name: value.title }));
         }}
+        height={100}
+        fullWidth
+        found={false}
       />
-
-      <Stack
-        flexDirection={"row"}
-        flexWrap={"wrap"}
-        alignItems={"center"}
-        justifyContent={"start"}
-        gap={4}
-        sx={{ height: open ? 100 : 0, overflowY: "auto", transition: "0.35s" }}
-      >
-        {filterMember.map(({ user }, index) => (
-          <Button
-            variant="outlined"
-            key={index}
-            onClick={() => {
-              setForm((prev) => ({ ...prev, name: user }));
-              setOpen(false);
-              setFilterMember([]);
-            }}
-          >
-            {user}
-          </Button>
-        ))}
-      </Stack>
-
-      <TextField
+      <CustomAutoComplete
+        data={categoryAndSettings.category.map((el) => ({
+          id: el.id,
+          title: el.category,
+        }))}
         label="Category"
-        value={category}
-        onChange={(e) =>
-          setForm((prev) => ({ ...prev, category: e.target.value }))
-        }
+        onChange={(value) => {
+          if (!value) return setForm((prev) => ({ ...prev, category: "" }));
+          setForm((prev) => ({ ...prev, category: value.title }));
+        }}
+        height={100}
+        fullWidth
+        found={false}
       />
-      <TextField
-        label="Country Code LB-US-CA"
-        value={code}
-        onChange={(e) => setForm((prev) => ({ ...prev, code: e.target.value }))}
+      <CustomAutoComplete
+        data={categoryAndSettings.countryCode.map((el) => ({
+          id: el.id,
+          title: el.countryCode,
+        }))}
+        label="Country Code LB-US"
+        onChange={(value) => {
+          if (!value) return setForm((prev) => ({ ...prev, code: "" }));
+          setForm((prev) => ({ ...prev, code: value.title }));
+        }}
+        height={100}
+        fullWidth
+        found={false}
       />
-      <TextField
+      <CustomAutoComplete
+        data={categoryAndSettings.language.map((el) => ({
+          id: el.id,
+          title: el.language,
+        }))}
         label="Language"
-        value={language}
-        onChange={(e) =>
-          setForm((prev) => ({ ...prev, language: e.target.value }))
-        }
+        onChange={(value) => {
+          if (!value) return setForm((prev) => ({ ...prev, language: "" }));
+          setForm((prev) => ({ ...prev, language: value.title }));
+        }}
+        height={100}
+        fullWidth
+        found={false}
       />
-      <TextField
-        label="Language Code AR-EN-FR"
-        value={lang}
-        onChange={(e) => setForm((prev) => ({ ...prev, lang: e.target.value }))}
+      <CustomAutoComplete
+        data={categoryAndSettings.languageCode.map((el) => ({
+          id: el.id,
+          title: el.languageCode,
+        }))}
+        label="Language Code"
+        onChange={(value) => {
+          if (!value) return setForm((prev) => ({ ...prev, lang: "" }));
+          setForm((prev) => ({ ...prev, lang: value.title }));
+        }}
+        height={100}
+        fullWidth
+        found={false}
       />
+
       <Stack flexDirection={"row"} alignItems={"center"} gap={2}>
         <Box>Team Type</Box>
 
@@ -205,5 +204,3 @@ const AddSoundCardForm = () => {
 };
 
 export default AddSoundCardForm;
-
-

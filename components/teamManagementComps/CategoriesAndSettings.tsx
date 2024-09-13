@@ -55,7 +55,7 @@ const CategoriesAndSettings = () => {
       pickedValue: "",
     },
   });
-  const { category, countryCode, language } = categoryAndSettings;
+  const { category, countryCode, language, languageCode } = categoryAndSettings;
   const { openCategory, openCountryCode, openLanguage, openLanguageCode } =
     open;
   const { categoryField, countryCodeField, languageField, LanguageCodeField } =
@@ -323,7 +323,8 @@ const CategoriesAndSettings = () => {
     const { id, value, pickedValue } = LanguageCodeField;
 
     try {
-      const docRef = doc(db, "languages", id);
+      const docRef = doc(db, "languagesCodes", id);
+
       await updateDoc(docRef, { languageCode: value });
       toast(`Language Code ${pickedValue} changed to ${value}`, {
         position: "bottom-left",
@@ -350,7 +351,7 @@ const CategoriesAndSettings = () => {
   const handleDeleteLanguageCode = async () => {
     const { id, pickedValue } = LanguageCodeField;
     try {
-      const docRef = doc(db, "languages", id);
+      const docRef = doc(db, "languagesCodes", id);
       await deleteDoc(docRef);
       toast(`Language ${pickedValue} deleted succussfully`, {
         position: "bottom-left",
@@ -388,7 +389,12 @@ const CategoriesAndSettings = () => {
       >
         <TextField
           label="Update Category"
-          value={categoryField.value}
+          value={
+            categoryField.value.length > 0
+              ? categoryField.value[0].toUpperCase() +
+                categoryField.value.slice(1)
+              : categoryField.value
+          }
           onChange={(e) => {
             const {
               target: { value },
@@ -472,7 +478,12 @@ const CategoriesAndSettings = () => {
       >
         <TextField
           label={"Update Lanugage"}
-          value={languageField.value}
+          value={
+            languageField.value.length > 0
+              ? languageField.value[0].toUpperCase() +
+                languageField.value.slice(1)
+              : languageField.value
+          }
           onChange={(e) => {
             const {
               target: { value },
@@ -507,7 +518,7 @@ const CategoriesAndSettings = () => {
       <CustomAutoComplete
         label="Language Code"
         fullWidth={true}
-        data={language.map((el) => ({
+        data={languageCode.map((el) => ({
           id: el.id,
           title: el.languageCode,
         }))}
@@ -531,7 +542,6 @@ const CategoriesAndSettings = () => {
               },
             }));
           }}
-          helperText="By Deleting Language Code you delete the language too, be careful!."
         />
         <Button
           variant="contained"

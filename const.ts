@@ -344,15 +344,21 @@ export type CountriesCodeType = Array<CountryCodeType>;
 export interface LanguageType {
   id: string;
   language: string;
-  languageCode: string;
 }
 export type LanguagesType = Array<LanguageType>;
 
+export interface LanguageCodeType {
+  id: string;
+  languageCode: string;
+}
+export type LanguagesCodesType = Array<LanguageCodeType>;
 export type InputName =
   | "Category"
   | "Country Code LB-US"
   | "Language"
-  | "Language Code";
+  | "Language Code"
+  | "Member Name"
+  | "Search Team Member";
 
 export type AutoCompleteData = {
   title: string;

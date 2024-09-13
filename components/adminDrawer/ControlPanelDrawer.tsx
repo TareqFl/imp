@@ -32,6 +32,8 @@ import {
   CountriesCodeType,
   CountryCodeType,
   ICLIENTS,
+  LanguageCodeType,
+  LanguagesCodesType,
   LanguagesType,
   LanguageType,
   RecieveRequestedText,
@@ -45,6 +47,7 @@ import {
   setClientsRequests,
   setCountryCode,
   setLanugage,
+  setLanugageCode,
   setManagementModal,
   setTeam,
 } from "@/redux/reducers";
@@ -269,10 +272,20 @@ export default function ControlPanelDrawer({
       let languages = [] as LanguagesType;
 
       docs.forEach((doc) => {
-        const { language, languageCode } = doc.data() as LanguageType;
-        languages.push({ language, id: doc.id, languageCode });
+        const { language } = doc.data() as LanguageType;
+        languages.push({ language, id: doc.id });
       });
       dispatch(setLanugage(languages));
+    });
+    // languages Snapshot
+    onSnapshot(collection(db, "languagesCodes"), (docs) => {
+      let languagesCodes = [] as LanguagesCodesType;
+
+      docs.forEach((doc) => {
+        const { languageCode } = doc.data() as LanguageCodeType;
+        languagesCodes.push({ id: doc.id, languageCode });
+      });
+      dispatch(setLanugageCode(languagesCodes));
     });
   }, []);
 
@@ -520,11 +533,12 @@ export default function ControlPanelDrawer({
             dispatch(setManagementModal({ ...managementModal, open: false }))
           }
         >
-          {managementModal.type === "soundCard" ? (
+          {managementModal.type === "soundCard" && (
             <React.Fragment>
               <TeamSoundCardsManagementComps />
             </React.Fragment>
-          ) : (
+          )}
+          {managementModal.type === "team" && (
             <React.Fragment>
               <TeamManagementModalComps />
             </React.Fragment>

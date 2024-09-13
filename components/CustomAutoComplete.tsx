@@ -20,6 +20,7 @@ export default function CustomAutoComplete({
   data,
   found,
   height,
+  helperText,
   onChange,
   children,
 }: {
@@ -29,8 +30,9 @@ export default function CustomAutoComplete({
   data: Array<AutoCompleteData>;
   found: boolean;
   height: number;
+  helperText?: string;
   onChange: (value: AutoCompleteData | null) => void;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   const [open, setOpen] = React.useState(false);
   const [options, setOptions] = React.useState<typeof data>([]);
@@ -38,13 +40,13 @@ export default function CustomAutoComplete({
 
   const handleOpen = () => {
     setOpen(true);
-    (async () => {
-      setLoading(true);
-      await sleep(1e3);
-      setLoading(false);
+    // (async () => {
+    //   setLoading(true);
+    //   await sleep(1e3);
+    //   setLoading(false);
 
-      setOptions([...data]);
-    })();
+    // })();
+    setOptions([...data]);
   };
 
   const handleClose = () => {
@@ -71,6 +73,7 @@ export default function CustomAutoComplete({
           <TextField
             {...params}
             label={label}
+            helperText={helperText}
             // @ts-ignore: Suppress TypeScript error for slotProps
             slotProps={{
               input: {
