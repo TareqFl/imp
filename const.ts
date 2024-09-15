@@ -94,6 +94,8 @@ export interface SOUNDCARD {
    */
   audio: string;
 
+  audioStorageRef: string;
+
   /**
    * Unique identifier for the sound card.
    * Each soundCard share the same ID of the audio associated with, in order to retrieve from the storage and link the audio with its relative sound card.
@@ -238,9 +240,13 @@ export type TRequestedText = {
   audio: string;
 
   /**
-   * id associated team member of the sound card picked
+   * id associated with the audio from the storage
    */
-  audioId: string;
+  audioStorageRef: string;
+
+  /**
+   * id of soundCard */
+  id: string;
 };
 
 /**

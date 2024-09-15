@@ -7,6 +7,7 @@ import {
   setIsLoading,
   setIsPlaying,
 } from "@/redux/reducers";
+import { logoColor } from "@/theme";
 import {
   CircularProgress,
   IconButton,
@@ -16,47 +17,51 @@ import {
 } from "@mui/material";
 import React from "react";
 import { IoPlay, IoPause } from "react-icons/io5";
+import { Bars } from "react-loader-spinner";
 import Flag from "react-world-flags";
 
 type SC = SOUNDCARD | undefined;
-
+const initialState: SOUNDCARD = {
+  category: "",
+  code: "",
+  lang: "",
+  language: "",
+  name: "",
+  human: "Female",
+  audio: "",
+  id: "",
+  audioStorageRef: "",
+};
 const RequestedSoundCard = () => {
   const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedText);
   const { allCards } = useAppSelector((state) => state.soundCards);
   const audioPlayer = useAppSelector((state) => state.audioPlayer);
-  const [soundCard, setSoundCard] = React.useState<SC>({
-    category: "",
-    code: "",
-    lang: "",
-    language: "",
-    name: "",
-    human: "Female",
-    audio: "",
-    id: "",
-  });
+  const [soundCard, setSoundCard] = React.useState<SC>();
 
-  const { audio, audioId } = requestedText;
+  const { audio, audioStorageRef } = requestedText;
   const { isPlaying, isLoading } = audioPlayer;
 
   React.useEffect(() => {
-    const foundCardIndex = allCards.findIndex((c) => c.id === audioId);
+    const foundCardIndex = allCards.findIndex(
+      (c) => c.audioStorageRef === audioStorageRef
+    );
     const foundCard = allCards[foundCardIndex];
     setSoundCard((prev) => (prev = foundCard));
   }, [audio]);
 
   const handlePlayPause = () => {
-    if (audioId !== audioPlayer.audioId) {
+    if (audioStorageRef !== audioPlayer.audioId) {
       dispatch(setIsLoading(true));
       dispatch(setIsPlaying(false));
-      dispatch(setAudioId(audioId));
+      dispatch(setAudioId(audioStorageRef));
       dispatch(setAudioLink(audio));
     } else {
       dispatch(setIsPlaying(!isPlaying));
     }
   };
 
-  const RequestedCardContents = (soundCard: SC) => {
+  const RequestedCardContents = (soundCard: SOUNDCARD) => {
     React.useEffect(() => {}, [soundCard]);
 
     return (
@@ -119,10 +124,17 @@ const RequestedSoundCard = () => {
             </Stack>
           </Stack>
           <IconButton size="small" onClick={handlePlayPause}>
-            {audioId === audioPlayer.audioId && isLoading ? (
+            {audioStorageRef === audioPlayer.audioId && isLoading ? (
               <CircularProgress size={14} />
-            ) : audioId === audioPlayer.audioId && isPlaying ? (
-              <IoPause fill="#303030" />
+            ) : audioStorageRef === audioPlayer.audioId && isPlaying ? (
+              <Bars
+              height="20"
+              width="15"
+              color={logoColor}
+              ariaLabel="bars-loading"
+              wrapperStyle={{}}
+              visible={true}
+            />
             ) : (
               <IoPlay fill="#303030" />
             )}

@@ -13,11 +13,11 @@ import {
   Typography,
 } from "@mui/material";
 import { addDoc, collection } from "firebase/firestore";
-import { ref, uploadBytes } from "firebase/storage";
+import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import React from "react";
 import { toast } from "react-toastify";
 import CustomAutoComplete from "../CustomAutoComplete";
-
+import { v4 as uuidv4 } from "uuid";
 interface UPLOAD_SOUNDCARD {
   category: string;
   code: string;
@@ -83,18 +83,24 @@ const AddSoundCardForm = () => {
     try {
       setIsLoading(true);
       const docRef = collection(db, "soundCards");
+      const audio_storage_ref = ref(storage, `audio/${uuidv4()}`);
+      const response = await uploadBytes(audio_storage_ref, file);
+      const {
+        ref: { name },
+      } = response;
+      const audio = await getDownloadURL(audio_storage_ref);
+      await addDoc(docRef, { ...form, audio, audioId: name });
 
-      const doc = await addDoc(docRef, { ...form });
-      const audio_storage_ref = ref(storage, `audio/${doc.id}`);
-
-      await uploadBytes(audio_storage_ref, file);
-
-      setIsLoading(false);
       setForm(initialState);
       fileRef.current.value = "";
     } catch (error) {
+      toast("Something went wrong please try again", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+      });
+    } finally {
       setIsLoading(false);
-      const err = error as Error;
     }
   };
 

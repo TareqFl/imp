@@ -14,15 +14,6 @@ const AudioPlayer = () => {
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   React.useEffect(() => {
-    if (audioRef.current) {
-      dispatch(setIsPlaying(false));
-
-      dispatch(setAudioId(""));
-      dispatch(setAudioLink(""));
-    }
-  }, []);
-
-  React.useEffect(() => {
     const handleCanPlay = () => {
       dispatch(setIsPlaying(true));
       dispatch(setIsLoading(false));

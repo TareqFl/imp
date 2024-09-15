@@ -119,19 +119,19 @@ export default function CustomAutoComplete({
               label={label}
               helperText={helperText}
               // @ts-ignore
-              slotProps={{
-                input: {
-                  ...params.InputProps,
-                  endAdornment: (
-                    <React.Fragment>
-                      {loading ? (
-                        <CircularProgress color="inherit" size={20} />
-                      ) : null}
-                      {params.InputProps.endAdornment}
-                    </React.Fragment>
-                  ),
-                },
-              }}
+              // slotProps={{
+              //   input: {
+              //     ...params.InputProps,
+              //     endAdornment: (
+              //       <React.Fragment>
+              //         {loading ? (
+              //           <CircularProgress color="inherit" size={20} />
+              //         ) : null}
+              //         {params.InputProps.endAdornment}
+              //       </React.Fragment>
+              //     ),
+              //   },
+              // }}
             />
           )}
         />

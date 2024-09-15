@@ -23,7 +23,7 @@ const CustomContainer = () => {
   const requestedText = useAppSelector((state) => state.requestedText);
   const allSoundCards = useAppSelector((state) => state.soundCards.allCards);
   const user = useAppSelector((state) => state.user);
-  const { theme, text, audioId } = requestedText;
+  const { theme, text, audioStorageRef } = requestedText;
 
   const [isPending, setIsPending] = React.useState<boolean>(false);
 
@@ -44,7 +44,7 @@ const CustomContainer = () => {
         autoClose: 1500,
         hideProgressBar: true,
       });
-    if (audioId.length === 0)
+    if (audioStorageRef.length === 0)
       return toast("Please Pick Voice Card before you submit", {
         position: "bottom-left",
         theme: "colored",
@@ -72,7 +72,7 @@ const CustomContainer = () => {
       let human = "";
       let language = "";
       for (const soundCard of allSoundCards) {
-        if (soundCard.id === audioId) {
+        if (soundCard.audioStorageRef === audioStorageRef) {
           assignedTo = soundCard.name;
           category = soundCard.category;
           human = soundCard.human;

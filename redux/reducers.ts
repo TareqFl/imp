@@ -5,6 +5,7 @@ import {
   IPanelModal,
   LanguagesCodesType,
   LanguagesType,
+  PROGRESS,
   RecieveRequestedText,
   SOUNDCARDS,
   TDocKeyView,
@@ -77,36 +78,73 @@ const requestedTextSlice = createSlice({
   initialState: {
     client: "",
     text: "",
-
     note: "",
     theme: "",
     progress: "Pending",
     audio: "",
-    audioId: "",
+    audioStorageRef: "",
     date: "",
+    id: "",
   } as TRequestedText,
   reducers: {
-    setRequestedText: (state, action: PayloadAction<TRequestedText>) => {
-      state = action.payload;
+    setRequestedVoiceOver: (state, action: PayloadAction<TRequestedText>) => {
+      const { payload } = action;
+      state.client = payload.client;
+      state.text = payload.text;
+      state.note = payload.note;
+      state.theme = payload.theme;
+      state.progress = payload.progress;
+      state.date = payload.date;
+      state.audio = payload.audio;
+      state.audioStorageRef = payload.audioStorageRef;
+      state.id = payload.id;
+    },
+
+    setRequestedText: (
+      state,
+      action: PayloadAction<{
+        text: string;
+        note: string;
+        theme: string;
+      }>
+    ) => {
+      const { payload } = action;
+
+      state.text = payload.text;
+      state.note = payload.note;
+      state.theme = payload.theme;
+
       return state;
     },
+    setRequestedTextAudio: (
+      state,
+      action: PayloadAction<{ audioStorageRef: string; audio: string }>
+    ) => {
+      const {
+        payload: { audioStorageRef, audio },
+      } = action;
+      state.audioStorageRef = audioStorageRef;
+      state.audio = audio;
+    },
     resetRequestedText: (state) => {
-      state = {
-        client: "",
-        text: "",
-        note: "",
-        theme: "",
-        progress: "Pending",
-        date: "",
-        audio: "",
-        audioId: "",
-      };
-      return state;
+      state.client = "";
+      state.text = "";
+      state.note = "";
+      state.theme = "";
+      state.progress = "Pending";
+      state.date = "";
+      state.audio = "";
+      state.audioStorageRef = "";
+      state.id = "";
     },
   },
 });
-export const { setRequestedText, resetRequestedText } =
-  requestedTextSlice.actions;
+export const {
+  setRequestedText,
+  resetRequestedText,
+  setRequestedTextAudio,
+  setRequestedVoiceOver,
+} = requestedTextSlice.actions;
 export const requestedText = requestedTextSlice.reducer;
 
 const userSlice = createSlice({
@@ -146,7 +184,7 @@ const teamViewerSlice = createSlice({
     setTeamViewer: (state, action: PayloadAction<TTEAM_VIEWER>) => {
       const { payload } = action;
 
-      return payload;
+      state = payload;
     },
   },
 });

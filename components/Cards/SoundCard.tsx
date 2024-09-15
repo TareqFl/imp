@@ -7,7 +7,10 @@ import {
   setIsLoading,
   setIsPlaying,
   setRequestedText,
+  setRequestedTextAudio,
+  setRequestedVoiceOver,
 } from "@/redux/reducers";
+import { logoColor } from "@/theme";
 import { CSSObject } from "@emotion/react";
 import {
   Button,
@@ -20,6 +23,7 @@ import {
 import React from "react";
 import { GiCheckMark } from "react-icons/gi";
 import { IoPlay, IoPause } from "react-icons/io5";
+import { Bars } from "react-loader-spinner";
 import Flag from "react-world-flags";
 
 interface SOUNDCARDPROPS extends SOUNDCARD {
@@ -32,12 +36,13 @@ const SoundCard = ({
   code,
   lang,
   language,
-  name,
+  // name,
   human,
   sx,
   pickVoice,
   audio,
   id,
+  audioStorageRef,
 }: SOUNDCARDPROPS) => {
   const dispatch = useAppDispatch();
   const requestText = useAppSelector((state) => state.requestedText);
@@ -47,10 +52,10 @@ const SoundCard = ({
   const [hovered, setHovered] = React.useState(false);
 
   const handlePlayPause = () => {
-    if (audioId !== id) {
+    if (audioId !== audioStorageRef) {
       dispatch(setIsLoading(true));
       dispatch(setIsPlaying(false));
-      dispatch(setAudioId(id));
+      dispatch(setAudioId(audioStorageRef));
       dispatch(setAudioLink(audio));
     } else {
       dispatch(setIsPlaying(!isPlaying));
@@ -59,7 +64,21 @@ const SoundCard = ({
 
   // Select Voice Card for Client Requested Text
   const handleSelectVoice = () => {
-    dispatch(setRequestedText({ ...requestText, audioId: id, audio }));
+    const { client, date, note, progress, text, theme } = requestText;
+
+    dispatch(
+      setRequestedVoiceOver({
+        client,
+        date,
+        note,
+        progress,
+        text,
+        theme,
+        id,
+        audio,
+        audioStorageRef,
+      })
+    );
   };
 
   return (
@@ -137,35 +156,42 @@ const SoundCard = ({
           </Stack>
         </Stack>
         <IconButton size="small" onClick={handlePlayPause}>
-          {audioId === id && isLoading ? (
+          {audioId === audioStorageRef && isLoading ? (
             <CircularProgress size={14} />
-          ) : audioId === id && isPlaying ? (
-            <IoPause fill="#303030" />
+          ) : audioId === audioStorageRef && isPlaying ? (
+            <Bars
+              height="20"
+              width="15"
+              color={logoColor}
+              ariaLabel="bars-loading"
+              wrapperStyle={{}}
+              visible={true}
+            />
           ) : (
             <IoPlay fill="#303030" />
           )}
         </IconButton>
       </Stack>
       {/* Match Audio id with the voice Card Id */}
-      {requestText.audioId === id ? (
+      {requestText.id === id ? (
         <Button
           variant="contained"
           fullWidth
-          color="success"
+          color="primary"
           sx={{
             marginTop: "auto",
             borderRadius: 0,
             height: 20,
             textTransform: "none",
             display: pickVoice === undefined ? "flex" : "none",
-            backgroundColor: "#06bc0b",
+            // backgroundColor: "#06bc0b",
             ":hover": {
-              backgroundColor: "#06bc0b",
+              // backgroundColor: "#06bc0b",
             },
           }}
           endIcon={<GiCheckMark />}
         >
-          Picked
+          Selected
         </Button>
       ) : (
         <Button
@@ -180,7 +206,7 @@ const SoundCard = ({
           }}
           onClick={handleSelectVoice}
         >
-          Pick Voice
+          Select Voice
         </Button>
       )}
     </Paper>

@@ -3,13 +3,13 @@ import React from "react";
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setRequestedText } from "@/redux/reducers";
-import LanguagePicker from "./LanguagePicker";
+// import LanguagePicker from "./LanguagePicker";
 import RequestedSoundCard from "@/components/Cards/RequestedSoundCard";
 
 const TextInfoSection = () => {
   const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedText);
-  const { theme, note } = requestedText;
+  const { theme, note, ...others } = requestedText;
   return (
     <Stack flexDirection={"column"} width={400} height={"100%"} gap={2}>
       <RequestedSoundCard />
@@ -27,7 +27,7 @@ const TextInfoSection = () => {
             currentTarget: { value },
           } = e;
 
-          dispatch(setRequestedText({ ...requestedText, theme: value }));
+          dispatch(setRequestedText({ ...others, note, theme: value }));
         }}
       />
 
@@ -43,7 +43,7 @@ const TextInfoSection = () => {
             currentTarget: { value },
           } = e;
 
-          dispatch(setRequestedText({ ...requestedText, note: value }));
+          dispatch(setRequestedText({ ...others, theme, note: value }));
         }}
         multiline
         rows={6.5}

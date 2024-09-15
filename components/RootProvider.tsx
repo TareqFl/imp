@@ -9,9 +9,8 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { GenSoundCards, signInUser, signOutUser } from "@/redux/reducers";
 import CustomSnackBar from "./snackBars/CustomSnackBar";
 import { onAuthStateChanged, User } from "firebase/auth";
-import { auth, db, storage } from "@/firebase";
+import { auth, db } from "@/firebase";
 import { collection, onSnapshot } from "firebase/firestore";
-import { getDownloadURL, ref } from "firebase/storage";
 
 export default function RootProvider({
   children,
@@ -59,9 +58,8 @@ export default function RootProvider({
           for (const doc of docs.docs) {
             const { id } = doc;
             const cardData = doc.data() as SOUNDCARD;
-            const audio = await getDownloadURL(ref(storage, `audio/${id}`));
 
-            soundCards.push({ ...cardData, audio, id });
+            soundCards.push({ ...cardData, id });
           }
           dispatch(GenSoundCards(soundCards));
         } catch (error) {}
