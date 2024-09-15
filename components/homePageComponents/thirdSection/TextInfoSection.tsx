@@ -5,14 +5,16 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setRequestedText } from "@/redux/reducers";
 // import LanguagePicker from "./LanguagePicker";
 import RequestedSoundCard from "@/components/Cards/RequestedSoundCard";
+import SoundCardList from "@/components/Cards/SoundCardList";
 
 const TextInfoSection = () => {
   const dispatch = useAppDispatch();
-  const requestedText = useAppSelector((state) => state.requestedText);
+  const requestedText = useAppSelector((state) => state.requestedVoiceOver);
   const { theme, note, ...others } = requestedText;
   return (
-    <Stack flexDirection={"column"} width={400} height={"100%"} gap={2}>
-      <RequestedSoundCard />
+    <Stack flexDirection={"column"} height={"100%"} gap={2}>
+      {/* <RequestedSoundCard /> */}
+      <SoundCardList />
 
       <TextField
         autoComplete="off"

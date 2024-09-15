@@ -2,11 +2,11 @@
 import { SOUNDCARD } from "@/const";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
+  removeSoundCard,
   setAudioId,
   setAudioLink,
   setIsLoading,
   setIsPlaying,
-  setRequestedText,
   setRequestedTextAudio,
   setRequestedVoiceOver,
 } from "@/redux/reducers";
@@ -36,26 +36,29 @@ const SoundCard = ({
   code,
   lang,
   language,
-  // name,
   human,
   sx,
   pickVoice,
   audio,
   id,
-  audioStorageRef,
+  audioId,
 }: SOUNDCARDPROPS) => {
   const dispatch = useAppDispatch();
-  const requestText = useAppSelector((state) => state.requestedText);
-  const { isPlaying, audioId, isLoading } = useAppSelector(
-    (state) => state.audioPlayer
+  const requestedVoiceOver = useAppSelector(
+    (state) => state.requestedVoiceOver
   );
+  const audioPlayer = useAppSelector((state) => state.audioPlayer);
   const [hovered, setHovered] = React.useState(false);
 
+  const [isSelected, setIsSelected] = React.useState(false);
+
+  const { audiosSelected } = requestedVoiceOver;
+  const { isPlaying, audioId: playerAudioId, isLoading } = audioPlayer;
   const handlePlayPause = () => {
-    if (audioId !== audioStorageRef) {
+    if (playerAudioId !== audioId) {
       dispatch(setIsLoading(true));
       dispatch(setIsPlaying(false));
-      dispatch(setAudioId(audioStorageRef));
+      dispatch(setAudioId(audioId));
       dispatch(setAudioLink(audio));
     } else {
       dispatch(setIsPlaying(!isPlaying));
@@ -63,23 +66,20 @@ const SoundCard = ({
   };
 
   // Select Voice Card for Client Requested Text
-  const handleSelectVoice = () => {
-    const { client, date, note, progress, text, theme } = requestText;
+  const handleSelectVoice = () =>
+    dispatch(setRequestedTextAudio({ audio, audioId }));
 
-    dispatch(
-      setRequestedVoiceOver({
-        client,
-        date,
-        note,
-        progress,
-        text,
-        theme,
-        id,
-        audio,
-        audioStorageRef,
-      })
-    );
-  };
+  const handleRemoveSoundCard = () =>
+    dispatch(removeSoundCard({ audio, audioId }));
+
+  React.useEffect(() => {
+    const fact = audiosSelected.find((el) => el.audioId === audioId);
+    if (fact) {
+      setIsSelected(true);
+    } else {
+      setIsSelected(false);
+    }
+  }, [audiosSelected]);
 
   return (
     <Paper
@@ -156,9 +156,9 @@ const SoundCard = ({
           </Stack>
         </Stack>
         <IconButton size="small" onClick={handlePlayPause}>
-          {audioId === audioStorageRef && isLoading ? (
+          {audioId === playerAudioId && isLoading ? (
             <CircularProgress size={14} />
-          ) : audioId === audioStorageRef && isPlaying ? (
+          ) : audioId === playerAudioId && isPlaying ? (
             <Bars
               height="20"
               width="15"
@@ -173,7 +173,7 @@ const SoundCard = ({
         </IconButton>
       </Stack>
       {/* Match Audio id with the voice Card Id */}
-      {requestText.id === id ? (
+      {isSelected ? (
         <Button
           variant="contained"
           fullWidth
@@ -184,14 +184,11 @@ const SoundCard = ({
             height: 20,
             textTransform: "none",
             display: pickVoice === undefined ? "flex" : "none",
-            // backgroundColor: "#06bc0b",
-            ":hover": {
-              // backgroundColor: "#06bc0b",
-            },
           }}
           endIcon={<GiCheckMark />}
+          onClick={handleRemoveSoundCard}
         >
-          Selected
+          Selected Voice
         </Button>
       ) : (
         <Button

@@ -5,12 +5,11 @@ import {
   IPanelModal,
   LanguagesCodesType,
   LanguagesType,
-  PROGRESS,
   RecieveRequestedText,
   SOUNDCARDS,
   TDocKeyView,
   TeamMember,
-  TRequestedText,
+  TRequestedVoiceCard,
   TTEAM_VIEWER,
   UserType,
 } from "@/const";
@@ -81,13 +80,15 @@ const requestedTextSlice = createSlice({
     note: "",
     theme: "",
     progress: "Pending",
-    audio: "",
-    audioStorageRef: "",
+    audiosSelected: [],
     date: "",
     id: "",
-  } as TRequestedText,
+  } as TRequestedVoiceCard,
   reducers: {
-    setRequestedVoiceOver: (state, action: PayloadAction<TRequestedText>) => {
+    setRequestedVoiceOver: (
+      state,
+      action: PayloadAction<TRequestedVoiceCard>
+    ) => {
       const { payload } = action;
       state.client = payload.client;
       state.text = payload.text;
@@ -95,8 +96,7 @@ const requestedTextSlice = createSlice({
       state.theme = payload.theme;
       state.progress = payload.progress;
       state.date = payload.date;
-      state.audio = payload.audio;
-      state.audioStorageRef = payload.audioStorageRef;
+      state.audiosSelected = payload.audiosSelected;
       state.id = payload.id;
     },
 
@@ -118,13 +118,23 @@ const requestedTextSlice = createSlice({
     },
     setRequestedTextAudio: (
       state,
-      action: PayloadAction<{ audioStorageRef: string; audio: string }>
+      action: PayloadAction<{ audio: string; audioId: string }>
+    ) => {
+      const { payload } = action;
+
+      state.audiosSelected.push(payload);
+    },
+    removeSoundCard: (
+      state,
+      action: PayloadAction<{ audio: string; audioId: string }>
     ) => {
       const {
-        payload: { audioStorageRef, audio },
+        payload: { audio, audioId },
       } = action;
-      state.audioStorageRef = audioStorageRef;
-      state.audio = audio;
+
+      state.audiosSelected = state.audiosSelected.filter(
+        (el) => el.audioId !== audioId
+      );
     },
     resetRequestedText: (state) => {
       state.client = "";
@@ -133,19 +143,19 @@ const requestedTextSlice = createSlice({
       state.theme = "";
       state.progress = "Pending";
       state.date = "";
-      state.audio = "";
-      state.audioStorageRef = "";
+      state.audiosSelected = [];
       state.id = "";
     },
   },
 });
 export const {
+  removeSoundCard,
   setRequestedText,
   resetRequestedText,
   setRequestedTextAudio,
   setRequestedVoiceOver,
 } = requestedTextSlice.actions;
-export const requestedText = requestedTextSlice.reducer;
+export const requestedVoiceOver = requestedTextSlice.reducer;
 
 const userSlice = createSlice({
   name: "User",

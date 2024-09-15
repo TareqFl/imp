@@ -20,10 +20,11 @@ import { resetRequestedText } from "@/redux/reducers";
 
 const CustomContainer = () => {
   const dispatch = useAppDispatch();
-  const requestedText = useAppSelector((state) => state.requestedText);
+  const requestedText = useAppSelector((state) => state.requestedVoiceOver);
   const allSoundCards = useAppSelector((state) => state.soundCards.allCards);
   const user = useAppSelector((state) => state.user);
-  const { theme, text, audioStorageRef } = requestedText;
+  // const { theme, text, audioStorageRef } = requestedText;
+  const { theme, text, audiosSelected } = requestedText;
 
   const [isPending, setIsPending] = React.useState<boolean>(false);
 
@@ -44,7 +45,15 @@ const CustomContainer = () => {
         autoClose: 1500,
         hideProgressBar: true,
       });
-    if (audioStorageRef.length === 0)
+    // if (audioStorageRef.length === 0)
+    //   return toast("Please Pick Voice Card before you submit", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //     autoClose: 1500,
+    //     hideProgressBar: true,
+    //   });
+    if (audiosSelected.length === 0)
       return toast("Please Pick Voice Card before you submit", {
         position: "bottom-left",
         theme: "colored",
@@ -64,22 +73,22 @@ const CustomContainer = () => {
     setIsPending(true);
 
     const { email } = user;
-
+    return;
     try {
       const requestsCollectionRef = collection(db, "requests");
       let assignedTo = "";
       let category = "";
       let human = "";
       let language = "";
-      for (const soundCard of allSoundCards) {
-        if (soundCard.audioStorageRef === audioStorageRef) {
-          assignedTo = soundCard.name;
-          category = soundCard.category;
-          human = soundCard.human;
-          language = soundCard.language;
-          break;
-        }
-      }
+      // for (const soundCard of allSoundCards) {
+      //   if (soundCard.audioStorageRef === audioStorageRef) {
+      //     assignedTo = soundCard.name;
+      //     category = soundCard.category;
+      //     human = soundCard.human;
+      //     language = soundCard.language;
+      //     break;
+      //   }
+      // }
 
       await addDoc(requestsCollectionRef, {
         ...requestedText,

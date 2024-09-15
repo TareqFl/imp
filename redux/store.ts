@@ -3,7 +3,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import {
   clientsRequests,
   mode,
-  requestedText,
+  requestedVoiceOver,
   soundCards,
   team,
   teamViewer,
@@ -25,7 +25,7 @@ export const store = configureStore({
     audioPlayer,
     clients,
     soundCards,
-    requestedText,
+    requestedVoiceOver,
     team,
     clientsRequests,
     user,

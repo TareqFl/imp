@@ -7,7 +7,7 @@ import React from "react";
 
 const TextSection = () => {
   const dispatch = useAppDispatch();
-  const requestedText = useAppSelector((state) => state.requestedText);
+  const requestedText = useAppSelector((state) => state.requestedVoiceOver);
   const { text } = requestedText;
 
   return (
@@ -20,7 +20,7 @@ const TextSection = () => {
         } = event;
         dispatch(setRequestedText({ ...requestedText, text: value }));
       }}
-      rows={15}
+      rows={22}
       placeholder="Insert Text"
       multiline
     />

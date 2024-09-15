@@ -94,7 +94,7 @@ export interface SOUNDCARD {
    */
   audio: string;
 
-  audioStorageRef: string;
+  audioId: string;
 
   /**
    * Unique identifier for the sound card.
@@ -206,10 +206,11 @@ export interface Column {
 export type ThemeMode = boolean;
 export type TTEAM_VIEWER = "team" | "soundCard";
 
+
 /**
  * voice over requested by client
  */
-export type TRequestedText = {
+export type TRequestedVoiceCard = {
   /**
    * main context or text for voice over
    */
@@ -234,15 +235,8 @@ export type TRequestedText = {
    * clients email
    */
   client: string;
-  /**
-   * audio link of the picked sound card
-   */
-  audio: string;
 
-  /**
-   * id associated with the audio from the storage
-   */
-  audioStorageRef: string;
+  audiosSelected: Array<{ audio: string; audioId: string }>;
 
   /**
    * id of soundCard */
