@@ -13,7 +13,7 @@ const AssignedTableViewer = ({
   assignedTo,
   requestId,
 }: {
-  assignedTo: string;
+  assignedTo: Array<string>;
   requestId: string;
 }) => {
   const dispatch = useAppDispatch();
@@ -67,7 +67,7 @@ const AssignedTableViewer = ({
 
   return (
     <Stack gap={2}>
-      <Typography>Originally Assigned To: {assignedTo}</Typography>
+      <Typography>Originally Assigned To: {assignedTo.length}</Typography>
 
       <TextField
         autoComplete="off"
@@ -90,7 +90,7 @@ const AssignedTableViewer = ({
           <AssignedToCard
             key={index}
             member={member}
-            assignedTo={assignedTo}
+            assignedTo={assignedTo[0]}
             requestId={requestId}
             onClick={handleAssignTo}
           />

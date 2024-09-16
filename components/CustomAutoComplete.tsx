@@ -29,6 +29,7 @@ export default function CustomAutoComplete({
   clearButton,
   resetToOriginal,
   originalValue,
+  clearField,
 }: {
   label: InputName;
   width?: number;
@@ -43,6 +44,7 @@ export default function CustomAutoComplete({
   resetButton?: boolean;
   resetToOriginal?: boolean;
   originalValue?: string;
+  clearField?: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
   const [options, setOptions] = React.useState<typeof data>([]);
@@ -78,8 +80,9 @@ export default function CustomAutoComplete({
 
   // clear field
   React.useEffect(() => {
-    handleClearField();
-  }, [clearButton]);
+    setValue(null);
+    onChange(null);
+  }, [clearField]);
 
   // reset to orignal doc value
   React.useEffect(() => {

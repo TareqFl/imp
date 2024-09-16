@@ -1,11 +1,13 @@
 import {
   CategoriesType,
   CountriesCodeType,
+  EventsType,
   ICLIENTS,
   IPanelModal,
   LanguagesCodesType,
   LanguagesType,
   RecieveRequestedText,
+  SOUNDCARD,
   SOUNDCARDS,
   TDocKeyView,
   TeamMember,
@@ -75,7 +77,6 @@ export const clientsRequests = clientsRequestsSlice.reducer;
 const requestedTextSlice = createSlice({
   name: "RequestedText",
   initialState: {
-    client: "",
     text: "",
     note: "",
     theme: "",
@@ -83,6 +84,7 @@ const requestedTextSlice = createSlice({
     audiosSelected: [],
     date: "",
     id: "",
+    language: "",
   } as TRequestedVoiceCard,
   reducers: {
     setRequestedVoiceOver: (
@@ -90,7 +92,6 @@ const requestedTextSlice = createSlice({
       action: PayloadAction<TRequestedVoiceCard>
     ) => {
       const { payload } = action;
-      state.client = payload.client;
       state.text = payload.text;
       state.note = payload.note;
       state.theme = payload.theme;
@@ -106,6 +107,7 @@ const requestedTextSlice = createSlice({
         text: string;
         note: string;
         theme: string;
+        language: string;
       }>
     ) => {
       const { payload } = action;
@@ -113,6 +115,7 @@ const requestedTextSlice = createSlice({
       state.text = payload.text;
       state.note = payload.note;
       state.theme = payload.theme;
+      state.language = payload.language;
 
       return state;
     },
@@ -129,7 +132,7 @@ const requestedTextSlice = createSlice({
       action: PayloadAction<{ audio: string; audioId: string }>
     ) => {
       const {
-        payload: { audio, audioId },
+        payload: { audioId },
       } = action;
 
       state.audiosSelected = state.audiosSelected.filter(
@@ -137,7 +140,6 @@ const requestedTextSlice = createSlice({
       );
     },
     resetRequestedText: (state) => {
-      state.client = "";
       state.text = "";
       state.note = "";
       state.theme = "";
@@ -283,16 +285,27 @@ const memberTasksSlice = createSlice({
       {
         text: "",
         note: "",
-        category: "",
         theme: "",
         approved: "On Hold",
-        assignedTo: "",
+        assignedTo: [""],
         client: "",
         date: "",
-        human: "Male",
         id: "",
         language: "",
         progress: "Pending",
+        soundCardsSelected: [
+          {
+            audio: "",
+            audioId: "",
+            category: "",
+            code: "",
+            human: "Male",
+            id: "",
+            lang: "",
+            language: "",
+            name: "",
+          },
+        ],
       },
     ] as Array<RecieveRequestedText>,
     taskView: {
@@ -301,7 +314,6 @@ const memberTasksSlice = createSlice({
       category: "",
       theme: "",
       id: "",
-      // approved: "On Hold",
     },
   },
   reducers: {
@@ -317,7 +329,6 @@ const memberTasksSlice = createSlice({
       const { taskView } = state;
       taskView.text = payload.text;
       taskView.note = payload.note;
-      taskView.category = payload.category;
       taskView.theme = payload.theme;
       taskView.id = payload.id;
       // taskView.approved = payload.approved
@@ -328,24 +339,25 @@ const memberTasksSlice = createSlice({
 export const { setMemberTasks, viewMemberTask } = memberTasksSlice.actions;
 export const memberTasks = memberTasksSlice.reducer;
 
+const viewedTableDoc: RecieveRequestedText = {
+  assignedTo: [""],
+  client: "",
+  id: "",
+  date: "",
+  language: "",
+  note: "",
+  progress: "Pending",
+  text: "",
+  theme: "",
+  approved: "On Hold",
+  soundCardsSelected: [],
+};
+
 const rowHandlerSlice = createSlice({
   name: "Row Handler",
   initialState: {
     docKeyView: "TextView" as TDocKeyView,
-    viewedTableDoc: {
-      assignedTo: "",
-      client: "",
-      id: "",
-      date: "",
-      human: "Male",
-      language: "",
-      note: "",
-      progress: "Pending",
-      text: "",
-      theme: "",
-      category: "",
-      approved: "On Hold",
-    } as RecieveRequestedText,
+    viewedTableDoc,
     openRowHandler: false,
   },
   reducers: {
@@ -375,6 +387,7 @@ const categoryAndSettingsSlice = createSlice({
     countryCode: [] as CountriesCodeType,
     language: [] as LanguagesType,
     languageCode: [] as LanguagesCodesType,
+    eventTypes: [] as EventsType,
   },
   reducers: {
     setCategory: (state, action: PayloadAction<CategoriesType>) => {
@@ -393,9 +406,18 @@ const categoryAndSettingsSlice = createSlice({
       const { payload } = action;
       state.languageCode = payload;
     },
+    setEventType: (state, action: PayloadAction<EventsType>) => {
+      const { payload } = action;
+      state.eventTypes = payload;
+    },
   },
 });
 
 export const categoryAndSettings = categoryAndSettingsSlice.reducer;
-export const { setCategory, setCountryCode, setLanugage, setLanugageCode } =
-  categoryAndSettingsSlice.actions;
+export const {
+  setCategory,
+  setCountryCode,
+  setLanugage,
+  setLanugageCode,
+  setEventType,
+} = categoryAndSettingsSlice.actions;

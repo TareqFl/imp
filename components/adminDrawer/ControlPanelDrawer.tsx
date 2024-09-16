@@ -31,6 +31,8 @@ import {
   CategoryType,
   CountriesCodeType,
   CountryCodeType,
+  EventsType,
+  EventType,
   ICLIENTS,
   LanguageCodeType,
   LanguagesCodesType,
@@ -46,6 +48,7 @@ import {
   setClients,
   setClientsRequests,
   setCountryCode,
+  setEventType,
   setLanugage,
   setLanugageCode,
   setManagementModal,
@@ -187,6 +190,7 @@ export default function ControlPanelDrawer({
       docs.forEach((doc) => {
         const request = doc.data() as RecieveRequestedText;
         const docDate = request.date as unknown as Timestamp;
+
         // to capture number of new requests or unhandled requests
         if (request.progress === "Pending") {
           pending = pending + 1;
@@ -197,12 +201,11 @@ export default function ControlPanelDrawer({
           language,
           note,
           progress,
-          human,
           theme,
           text,
           assignedTo,
-          category,
           approved,
+          soundCardsSelected,
         } = request;
         newDocs.push({
           id: doc.id,
@@ -210,12 +213,11 @@ export default function ControlPanelDrawer({
           language,
           note,
           progress,
-          human,
           theme,
           text,
           assignedTo,
-          category,
           approved,
+          soundCardsSelected,
           date: new Date(docDate.seconds * 1000).toLocaleDateString(),
         });
       });
@@ -290,6 +292,16 @@ export default function ControlPanelDrawer({
         languagesCodes.push({ id: doc.id, languageCode });
       });
       dispatch(setLanugageCode(languagesCodes));
+    });
+    // languages Snapshot
+    onSnapshot(collection(db, "eventsTypes"), (docs) => {
+      let eventsTypes = [] as EventsType;
+
+      docs.forEach((doc) => {
+        const { eventType } = doc.data() as EventType;
+        eventsTypes.push({ id: doc.id, eventType });
+      });
+      dispatch(setEventType(eventsTypes));
     });
   }, []);
 

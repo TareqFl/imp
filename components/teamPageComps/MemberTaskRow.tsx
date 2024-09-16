@@ -7,7 +7,8 @@ const MemberTaskRow = (props: RecieveRequestedText) => {
     <Stack direction="row" alignItems="center" gap={2}>
       {Object.keys(props).map((el, index) => (
         <Button key={index} variant="contained" fullWidth>
-          {el}:{props[el as keyof RecieveRequestedText]}
+          {/* {el}:{props[el as keyof RecieveRequestedText]} */}
+          must fix
         </Button>
       ))}
     </Stack>

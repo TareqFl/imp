@@ -3,10 +3,24 @@ import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import { usePathname } from "next/navigation";
 import React from "react";
-import { SOUNDCARD, SOUNDCARDS, UserType } from "@/const";
+import {
+  EventsType,
+  EventType,
+  LanguagesType,
+  LanguageType,
+  SOUNDCARD,
+  SOUNDCARDS,
+  UserType,
+} from "@/const";
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { GenSoundCards, signInUser, signOutUser } from "@/redux/reducers";
+import {
+  GenSoundCards,
+  setEventType,
+  setLanugage,
+  signInUser,
+  signOutUser,
+} from "@/redux/reducers";
 import CustomSnackBar from "./snackBars/CustomSnackBar";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { auth, db } from "@/firebase";
@@ -63,6 +77,27 @@ export default function RootProvider({
           }
           dispatch(GenSoundCards(soundCards));
         } catch (error) {}
+      });
+
+      // languages Snapshot
+      onSnapshot(collection(db, "eventsTypes"), (docs) => {
+        let eventsTypes = [] as EventsType;
+
+        docs.forEach((doc) => {
+          const { eventType } = doc.data() as EventType;
+          eventsTypes.push({ id: doc.id, eventType });
+        });
+        dispatch(setEventType(eventsTypes));
+      });
+      // languages Snapshot
+      onSnapshot(collection(db, "languages"), (docs) => {
+        let languages = [] as LanguagesType;
+
+        docs.forEach((doc) => {
+          const { language } = doc.data() as LanguageType;
+          languages.push({ language, id: doc.id });
+        });
+        dispatch(setLanugage(languages));
       });
     })();
   }, []);

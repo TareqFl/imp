@@ -2,7 +2,7 @@
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setRequestedText } from "@/redux/reducers";
-import { TextareaAutosize, TextField } from "@mui/material";
+import { TextField } from "@mui/material";
 import React from "react";
 
 const TextSection = () => {
@@ -20,7 +20,7 @@ const TextSection = () => {
         } = event;
         dispatch(setRequestedText({ ...requestedText, text: value }));
       }}
-      rows={22}
+      rows={25}
       placeholder="Insert Text"
       multiline
     />

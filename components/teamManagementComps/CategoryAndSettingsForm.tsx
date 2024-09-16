@@ -16,9 +16,10 @@ const CategoryAndSettingsForm = () => {
     countryCode: "",
     language: "",
     languageCode: "",
+    eventType: "",
   });
 
-  const { category, countryCode, language, languageCode } = fields;
+  const { category, countryCode, language, languageCode, eventType } = fields;
 
   const handleChange = (e: INPUTTYPE) => {
     const {
@@ -46,13 +47,20 @@ const CategoryAndSettingsForm = () => {
         setFields((prev) => ({ ...prev, languageCode: value.toUpperCase() }));
         break;
 
+      case "Event Type":
+        setFields((prev) => ({
+          ...prev,
+          eventType: value[0].toUpperCase() + value.slice(1),
+        }));
+        break;
+
       default:
         break;
     }
   };
 
   const submitCategory = async () => {
-    // find an existing category in order to prevent duplication.
+    // find a registered category in order to prevent duplication.
     const capturedValue = categoryAndSettings.category.find(
       (el) => el.category === category
     );
@@ -81,7 +89,7 @@ const CategoryAndSettingsForm = () => {
     }
   };
   const submitCountryCode = async () => {
-    // find an existing country code in order to prevent duplication.
+    // find a registered country code in order to prevent duplication.
     const capturedValue = categoryAndSettings.countryCode.find(
       (el) => el.countryCode === countryCode
     );
@@ -109,7 +117,7 @@ const CategoryAndSettingsForm = () => {
     }
   };
   const submitLanguage = async () => {
-    // find an existing country code in order to prevent duplication.
+    // find a registered language in order to prevent duplication.
     const capturedValue = categoryAndSettings.language.find(
       (el) => el.language === language
     );
@@ -137,7 +145,7 @@ const CategoryAndSettingsForm = () => {
     }
   };
   const submitLanguageCode = async () => {
-    // find an existing country code in order to prevent duplication.
+    // find a registered language code in order to prevent duplication.
     const capturedValue = categoryAndSettings.languageCode.find(
       (el) => el.languageCode === languageCode
     );
@@ -158,6 +166,34 @@ const CategoryAndSettingsForm = () => {
       setFields((prev) => ({ ...prev, languageCode: "" }));
     } catch (error) {
       toast(`Failed to add  ${languageCode}`, {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+      });
+    }
+  };
+  const submitEventType = async () => {
+    // find a registered event type in order to prevent duplication.
+    const capturedValue = categoryAndSettings.eventTypes.find(
+      (el) => el.eventType === eventType
+    );
+    if (capturedValue)
+      return toast(`${eventType}   already exists`, {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+      });
+    try {
+      const docRef = collection(db, "eventsTypes");
+      await addDoc(docRef, { eventType });
+      toast(`New Event Type added  ${eventType}`, {
+        position: "bottom-left",
+        theme: "colored",
+        type: "success",
+      });
+      setFields((prev) => ({ ...prev, eventType: "" }));
+    } catch (error) {
+      toast(`Failed to add  ${eventType}`, {
         position: "bottom-left",
         theme: "colored",
         type: "error",
@@ -236,6 +272,23 @@ const CategoryAndSettingsForm = () => {
             variant="contained"
             disabled={languageCode.length < 2}
             onClick={submitLanguageCode}
+          >
+            Add
+          </Button>
+        </Stack>
+        {/* Language code */}
+        <Stack direction={"row"} alignItems={"center"} gap={1}>
+          <TextField
+            autoComplete="off"
+            value={eventType}
+            label="Add Event Type"
+            name="Event Type"
+            onChange={handleChange}
+          />
+          <Button
+            variant="contained"
+            disabled={eventType.length < 1}
+            onClick={submitEventType}
           >
             Add
           </Button>

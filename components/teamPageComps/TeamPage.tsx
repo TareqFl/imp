@@ -21,13 +21,15 @@ const TeamPage = () => {
       let myTasks: Array<RecieveRequestedText> = [];
 
       for (const request of clientRequests) {
-        if (
-          // request.assignedTo === member.user &&
-          // request.approved === "Approved"
-          request.assignedTo === member.user
-        ) {
+        // if (
+        //   request.assignedTo === member.user
+        // ) {
+        //   myTasks.push(request);
+        // }
+        if (request.assignedTo.find((el) => el === member.user)) {
           myTasks.push(request);
         }
+
         if (request.id === id) {
           dispatch(viewMemberTask(request));
         }

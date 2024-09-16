@@ -17,17 +17,19 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 
 import { toast } from "react-toastify";
 import { resetRequestedText } from "@/redux/reducers";
+import { SOUNDCARDS } from "@/const";
 
 const CustomContainer = () => {
   const dispatch = useAppDispatch();
   const requestedText = useAppSelector((state) => state.requestedVoiceOver);
   const allSoundCards = useAppSelector((state) => state.soundCards.allCards);
   const user = useAppSelector((state) => state.user);
-  // const { theme, text, audioStorageRef } = requestedText;
-  const { theme, text, audiosSelected } = requestedText;
+
+  const { theme, text, audiosSelected, note, progress, language, ...others } =
+    requestedText;
 
   const [isPending, setIsPending] = React.useState<boolean>(false);
-
+  const [clearEventType, setClearEventType] = React.useState(false);
   const handleRequest = async () => {
     if (user === null)
       return toast("Please sign in to make a request", {
@@ -45,14 +47,7 @@ const CustomContainer = () => {
         autoClose: 1500,
         hideProgressBar: true,
       });
-    // if (audioStorageRef.length === 0)
-    //   return toast("Please Pick Voice Card before you submit", {
-    //     position: "bottom-left",
-    //     theme: "colored",
-    //     type: "error",
-    //     autoClose: 1500,
-    //     hideProgressBar: true,
-    //   });
+
     if (audiosSelected.length === 0)
       return toast("Please Pick Voice Card before you submit", {
         position: "bottom-left",
@@ -69,32 +64,41 @@ const CustomContainer = () => {
         autoClose: 1500,
         hideProgressBar: true,
       });
+    if (language.length === 0)
+      return toast("Please select a langauge  before you submit", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+        autoClose: 1500,
+        hideProgressBar: true,
+      });
 
     setIsPending(true);
 
     const { email } = user;
-    return;
+
     try {
       const requestsCollectionRef = collection(db, "requests");
-      let assignedTo = "";
-      let category = "";
-      let human = "";
-      let language = "";
-      // for (const soundCard of allSoundCards) {
-      //   if (soundCard.audioStorageRef === audioStorageRef) {
-      //     assignedTo = soundCard.name;
-      //     category = soundCard.category;
-      //     human = soundCard.human;
-      //     language = soundCard.language;
-      //     break;
-      //   }
-      // }
+
+      let assignedTo: Array<string> = [];
+      let soundCardsSelected: SOUNDCARDS = [];
+      for (const { audioId } of audiosSelected) {
+        const memberAssignedTo = allSoundCards.find(
+          (el) => el.audioId === audioId
+        );
+        if (memberAssignedTo) {
+          assignedTo.push(memberAssignedTo.name);
+          soundCardsSelected.push(memberAssignedTo);
+        }
+      }
 
       await addDoc(requestsCollectionRef, {
-        ...requestedText,
+        theme,
+        text,
         assignedTo,
-        category,
-        human,
+        soundCardsSelected,
+        note,
+        progress,
         language,
         client: email!,
         date: Timestamp.now(),
@@ -127,6 +131,7 @@ const CustomContainer = () => {
       });
 
       dispatch(resetRequestedText());
+      setClearEventType((prev) => !prev);
     } catch (error) {
       const err = error as Error;
       alert(err.message);
@@ -140,7 +145,7 @@ const CustomContainer = () => {
         {/* Text for Voice over */}
         <TextSection />
         {/* Voice over and voice over theme */}
-        <TextInfoSection />
+        <TextInfoSection clearEventType={clearEventType} />
       </Stack>
       <Button variant="contained" onClick={handleRequest}>
         {isPending ? (

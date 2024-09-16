@@ -15,7 +15,7 @@ const ITEM_HEIGHT = 48;
 
 export default function LanguagePicker() {
   const dispatch = useAppDispatch();
-  const requestedText = useAppSelector((state) => state.requestedText);
+  const requestedText = useAppSelector((state) => state.requestedVoiceOver);
   // const { language } = requestedText;
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);

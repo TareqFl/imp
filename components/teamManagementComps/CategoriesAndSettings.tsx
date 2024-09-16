@@ -32,6 +32,7 @@ const CategoriesAndSettings = () => {
     openCountryCode: false,
     openLanguage: false,
     openLanguageCode: false,
+    openEventType: false,
   });
   const [fields, setfields] = React.useState({
     categoryField: {
@@ -54,12 +55,28 @@ const CategoriesAndSettings = () => {
       value: "",
       pickedValue: "",
     },
+    eventTypeField: {
+      id: "",
+      value: "",
+      pickedValue: "",
+    },
   });
-  const { category, countryCode, language, languageCode } = categoryAndSettings;
-  const { openCategory, openCountryCode, openLanguage, openLanguageCode } =
-    open;
-  const { categoryField, countryCodeField, languageField, LanguageCodeField } =
-    fields;
+  const { category, countryCode, language, languageCode, eventTypes } =
+    categoryAndSettings;
+  const {
+    openCategory,
+    openCountryCode,
+    openLanguage,
+    openLanguageCode,
+    openEventType,
+  } = open;
+  const {
+    categoryField,
+    countryCodeField,
+    languageField,
+    LanguageCodeField,
+    eventTypeField,
+  } = fields;
 
   // category
   const handleCategory = (value: AutoCompleteData | null) => {
@@ -376,6 +393,84 @@ const CategoriesAndSettings = () => {
     }
   };
 
+  // eventsTypes
+  const handleEventType = async (value: AutoCompleteData | null) => {
+    if (!value) {
+      setOpen((prev) => ({ ...prev, openEventType: false }));
+      setfields((prev) => ({
+        ...prev,
+        eventTypeField: {
+          id: "",
+          pickedValue: "",
+          value: "",
+        },
+      }));
+      return;
+    }
+
+    const { id, title } = value;
+
+    setfields((prev) => ({
+      ...prev,
+      eventTypeField: { id, value: title, pickedValue: title },
+    }));
+    setOpen((prev) => ({ ...prev, openEventType: true }));
+  };
+  const handleUpdateEventType = async () => {
+    const { id, value, pickedValue } = eventTypeField;
+    try {
+      const docRef = doc(db, "eventsTypes", id);
+      await updateDoc(docRef, { eventType: value });
+      toast(`Event Type ${pickedValue} changed to ${value}`, {
+        position: "bottom-left",
+        theme: "colored",
+        type: "success",
+      });
+      setfields((prev) => ({
+        ...prev,
+        eventTypeField: {
+          id: "",
+          pickedValue: "",
+          value: "",
+        },
+      }));
+      setOpen((prev) => ({ ...prev, openEventType: false }));
+    } catch (error) {
+      toast("Failed to update Event Type", {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+      });
+    }
+  };
+  const handleDeleteEventType = async () => {
+    const { id, pickedValue } = eventTypeField;
+    try {
+      const docRef = doc(db, "eventsTypes", id);
+      await deleteDoc(docRef);
+      toast(`Event Type ${pickedValue} deleted succussfully`, {
+        position: "bottom-left",
+        theme: "colored",
+        type: "success",
+      });
+      setfields((prev) => ({
+        ...prev,
+        eventTypeField: {
+          id: "",
+          pickedValue: "",
+          value: "",
+        },
+      }));
+      setOpen((prev) => ({ ...prev, openEventType: false }));
+    } catch (error) {
+      toast(`Failed to delete Event Tyep ${pickedValue}`, {
+        position: "bottom-left",
+        theme: "colored",
+        type: "error",
+      });
+    }
+  };
+
   return (
     <Stack gap={4}>
       {/* Category */}
@@ -554,6 +649,50 @@ const CategoriesAndSettings = () => {
           variant="contained"
           color="error"
           onClick={handleDeleteLanguageCode}
+        >
+          Delete
+        </Button>
+      </CustomAutoComplete>
+      {/* Event Type*/}
+      <CustomAutoComplete
+        label="Event Type"
+        fullWidth={true}
+        data={eventTypes.map((el) => ({
+          id: el.id,
+          title: el.eventType,
+        }))}
+        onChange={handleEventType}
+        found={openEventType}
+        height={100}
+      >
+        <TextField
+          label={"Update Event Type"}
+          value={eventTypeField.value}
+          onChange={(e) => {
+            const {
+              target: { value },
+            } = e;
+
+            setfields((prev) => ({
+              ...prev,
+              eventTypeField: {
+                ...eventTypeField,
+                value: value.toUpperCase(),
+              },
+            }));
+          }}
+        />
+        <Button
+          variant="contained"
+          onClick={handleUpdateEventType}
+          disabled={eventTypeField.value === eventTypeField.pickedValue}
+        >
+          Update
+        </Button>
+        <Button
+          variant="contained"
+          color="error"
+          onClick={handleDeleteEventType}
         >
           Delete
         </Button>

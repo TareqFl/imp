@@ -73,7 +73,15 @@ export default function TableMenu({
 
   const handleUpdate = async (progress: PROGRESS) => {
     try {
-      if (originalDoc.assignedTo === "Not Assigned") {
+      // if (originalDoc.assignedTo === "Not Assigned") {
+      //   toast(`Not Updated! Assign a Team Member First`, {
+      //     theme: "colored",
+      //     type: "error",
+      //     position: "bottom-left",
+      //   });
+      //   return;
+      // }
+      if (originalDoc.assignedTo.length === 0) {
         toast(`Not Updated! Assign a Team Member First`, {
           theme: "colored",
           type: "error",

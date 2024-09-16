@@ -1,7 +1,13 @@
 //If Someone Said
 "use client";
 import * as React from "react";
-import { Column, RecieveRequestedText, TApprove, TDocKeyView } from "@/const";
+import {
+  Column,
+  RecieveRequestedText,
+  SOUNDCARDS,
+  TApprove,
+  TDocKeyView,
+} from "@/const";
 import {
   Button,
   IconButton,
@@ -42,8 +48,8 @@ const columns: readonly Column[] = [
   { id: "language", label: "Language" },
   { id: "text", label: "Text" },
   { id: "theme", label: "Event Type" },
-  { id: "category", label: "Category" },
   { id: "assignedTo", label: "Assigned To" },
+  { id: "soundCardsSelected", label: "Cards" },
   { id: "progress", label: "Progress" },
   { id: "note", label: "Note" },
   { id: "date", label: "Date" },
@@ -212,18 +218,25 @@ export default function RequestsTable() {
                               {(value as string).substring(0, 8)}...
                             </Button>
                           ) : column.id === "assignedTo" ? (
-                            <Button
-                              onClick={() => {
-                                dispatch(setViewedTableDoc(typedRow));
-                                dispatch(setDocKeyView("AssignedToView"));
-                                dispatch(setOpenRowHandler(true));
-                              }}
-                              variant="text"
-                              fullWidth
-                              sx={{ justifyContent: "start", padding: 0 }}
-                            >
-                              {value}
-                            </Button>
+                            // (value as Array<string>).map((el) => {
+                            //   return (
+                            //     <Button
+                            //       onClick={() => {
+                            //         dispatch(setViewedTableDoc(typedRow));
+                            //         dispatch(setDocKeyView("AssignedToView"));
+                            //         dispatch(setOpenRowHandler(true));
+                            //       }}
+                            //       variant="text"
+                            //       fullWidth
+                            //       sx={{ justifyContent: "start", padding: 0 }}
+                            //     >
+                            //       {el}
+                            //     </Button>
+                            //   );
+                            // })
+                            <IconButton size="small">
+                              {(value as Array<string>).length}
+                            </IconButton>
                           ) : column.id === "action" ? (
                             <Stack
                               direction={"row"}
@@ -233,7 +246,7 @@ export default function RequestsTable() {
                               <ApproveMenu
                                 requestId={typedRow.id}
                                 approved={typedRow.approved}
-                                member={[typedRow.assignedTo]}
+                                member={typedRow.assignedTo}
                               />
                               <IconButton
                                 onClick={() =>
@@ -247,7 +260,7 @@ export default function RequestsTable() {
                               </IconButton>
                             </Stack>
                           ) : column.id === "date" ? (
-                            <Typography>{value}</Typography>
+                            <Typography>{value as string}</Typography>
                           ) : column.id === "progress" ? (
                             <Button
                               fullWidth
@@ -277,10 +290,12 @@ export default function RequestsTable() {
                                 )
                               }
                             >
-                              {value}
+                              {value as string}
                             </Button>
-                          ) : column.id === "category" ? (
-                            <Typography>{value}</Typography>
+                          ) : column.id === "soundCardsSelected" ? (
+                            <IconButton size="small">
+                              {(value as SOUNDCARDS).length}
+                            </IconButton>
                           ) : (
                             (value as React.ReactNode)
                           )}

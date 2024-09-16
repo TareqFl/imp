@@ -122,19 +122,88 @@ export type PROGRESS = "Done" | "Pending" | "In Progress" | "Denied";
  */
 export type TApprove = "Approved" | "Denied" | "On Hold";
 
+// /**
+//  * Single table row to display in admin panel client requests.
+//  */
+// export interface Data {
+//   /**
+//    * main context or text for voice over
+//    */
+//   text: string;
+
+//   /**
+//    * assigned for Male or Female by the sound card.
+//    */
+//   human: THuman;
+
+//   /**
+//    * theme helps to add more context to the request text by the client for example(for Celebration, Wedding, Advertisement ...etc)
+//    */
+//   theme: string;
+
+//   /**
+//    * Progress of the request, if its in progress or denied or pending...
+//    */
+//   progress: PROGRESS;
+
+//   /**
+//    * category picked by the client upon request
+//    */
+//   category: string;
+
+//   /**
+//    * date requested by the client, in order to check for admin scheduling.
+//    */
+//   date: string;
+
+//   /**
+//    * note added by the client for added special points for the text.
+//    */
+//   note: string;
+
+//   /**
+//    * Language picked by the customer for the voice over
+//    */
+//   language: string;
+
+//   /**
+//    * clients email
+//    */
+//   client: string;
+
+//   /**
+//    * if its approved or denied by the admin
+//    */
+//   approved: TApprove;
+// }
+
+// /**
+//  * get the client request from the db with more data
+//  */
+// export interface RecieveRequestedText extends Data {
+//   /**
+//    * capturing the id in order to update in db
+//    */
+//   id: string;
+
+//   /**
+//    * which team assigned to
+//    */
+//   assignedTo: string;
+// }
+
 /**
- * Single table row to display in admin panel client requests.
+ * get the client request from the db with more data
  */
-export interface Data {
+export interface RecieveRequestedText {
+  /**
+   * Client request id
+   */
+  id: string;
   /**
    * main context or text for voice over
    */
   text: string;
-
-  /**
-   * assigned for Male or Female by the sound card.
-   */
-  human: THuman;
 
   /**
    * theme helps to add more context to the request text by the client for example(for Celebration, Wedding, Advertisement ...etc)
@@ -145,11 +214,6 @@ export interface Data {
    * Progress of the request, if its in progress or denied or pending...
    */
   progress: PROGRESS;
-
-  /**
-   * category picked by the client upon request
-   */
-  category: string;
 
   /**
    * date requested by the client, in order to check for admin scheduling.
@@ -175,21 +239,12 @@ export interface Data {
    * if its approved or denied by the admin
    */
   approved: TApprove;
-}
-
-/**
- * get the client request from the db with more data
- */
-export interface RecieveRequestedText extends Data {
-  /**
-   * capturing the id in order to update in db
-   */
-  id: string;
 
   /**
    * which team assigned to
    */
-  assignedTo: string;
+  assignedTo: Array<string>;
+  soundCardsSelected: SOUNDCARDS;
 }
 
 /**
@@ -205,7 +260,6 @@ export interface Column {
 }
 export type ThemeMode = boolean;
 export type TTEAM_VIEWER = "team" | "soundCard";
-
 
 /**
  * voice over requested by client
@@ -234,13 +288,15 @@ export type TRequestedVoiceCard = {
   /**
    * clients email
    */
-  client: string;
+  // client: string;
 
   audiosSelected: Array<{ audio: string; audioId: string }>;
 
   /**
    * id of soundCard */
   id: string;
+
+  language: string;
 };
 
 /**
@@ -352,13 +408,22 @@ export interface LanguageCodeType {
   languageCode: string;
 }
 export type LanguagesCodesType = Array<LanguageCodeType>;
+
+export type TEventType = "Wedding" | "Advertisement" | "Celebration";
+export interface EventType {
+  id: string;
+  eventType: TEventType;
+}
+export type EventsType = Array<EventType>;
+
 export type InputName =
   | "Category"
   | "Country Code LB-US"
   | "Language"
   | "Language Code"
   | "Member Name"
-  | "Search Team Member";
+  | "Search Team Member"
+  | "Event Type";
 
 export type AutoCompleteData = {
   title: string;

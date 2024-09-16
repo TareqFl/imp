@@ -3,36 +3,65 @@ import React from "react";
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setRequestedText } from "@/redux/reducers";
-// import LanguagePicker from "./LanguagePicker";
-import RequestedSoundCard from "@/components/Cards/RequestedSoundCard";
-import SoundCardList from "@/components/Cards/SoundCardList";
+import LanguagePicker from "./LanguagePicker";
 
-const TextInfoSection = () => {
+import SoundCardList from "@/components/Cards/SoundCardList";
+import CustomAutoComplete from "@/components/CustomAutoComplete";
+
+const TextInfoSection = ({ clearEventType }: { clearEventType: boolean }) => {
   const dispatch = useAppDispatch();
+  const { eventTypes, language } = useAppSelector(
+    (state) => state.categoryAndSettings
+  );
   const requestedText = useAppSelector((state) => state.requestedVoiceOver);
   const { theme, note, ...others } = requestedText;
+
   return (
     <Stack flexDirection={"column"} height={"100%"} gap={2}>
-      {/* <RequestedSoundCard /> */}
       <SoundCardList />
 
-      <TextField
-        autoComplete="off"
-        autoCapitalize="off"
-        required
-        placeholder="For a wedding, graduation, celebration, advertise...."
+      {/* Event Type*/}
+      <CustomAutoComplete
         label="Event Type"
-        fullWidth
-        value={theme}
-        onChange={(e) => {
-          const {
-            currentTarget: { value },
-          } = e;
+        fullWidth={true}
+        data={eventTypes.map((el) => ({
+          id: el.id,
+          title: el.eventType,
+        }))}
+        onChange={(value) => {
+          if (!value) {
+            return dispatch(setRequestedText({ ...others, note, theme: "" }));
+          }
 
-          dispatch(setRequestedText({ ...others, note, theme: value }));
+          dispatch(setRequestedText({ ...others, note, theme: value.title }));
         }}
+        found={false}
+        height={100}
+        clearField={clearEventType}
       />
-
+      {/* <LanguagePicker /> */}
+      <CustomAutoComplete
+        label="Language"
+        fullWidth={true}
+        data={language.map((el) => ({
+          id: el.id,
+          title: el.language,
+        }))}
+        onChange={(value) => {
+          if (!value) {
+            return dispatch(
+              setRequestedText({ ...others, theme, note, language: "" })
+            );
+          }
+          alert(value.title);
+          dispatch(
+            setRequestedText({ ...others, note, theme, language: value.title })
+          );
+        }}
+        found={false}
+        height={100}
+        clearField={clearEventType}
+      />
       <TextField
         autoComplete="off"
         autoCapitalize="off"
@@ -50,7 +79,6 @@ const TextInfoSection = () => {
         multiline
         rows={6.5}
       />
-      {/* <LanguagePicker /> */}
     </Stack>
   );
 };

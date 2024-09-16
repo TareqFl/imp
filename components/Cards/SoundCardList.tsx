@@ -12,19 +12,17 @@ export default function SoundCardList() {
 
   if (audiosSelected.length < 1) {
     return (
-      <Paper variant="outlined">
-        <ImageList
-          sx={{
-            width: 525,
-            height: 225,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-          cols={2}
-          rowHeight={120}
-        >
-          <Typography ml={"auto"}>Select A Voice Card</Typography>
-        </ImageList>
+      <Paper
+        variant="outlined"
+        sx={{
+          width: 500,
+          height: 225,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Typography>Select A Voice Card</Typography>
       </Paper>
     );
   }

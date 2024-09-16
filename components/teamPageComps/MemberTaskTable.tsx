@@ -1,7 +1,7 @@
 //If Someone Said
 "use client";
 import * as React from "react";
-import { Column, RecieveRequestedText } from "@/const";
+import { Column, PROGRESS, RecieveRequestedText } from "@/const";
 import {
   Button,
   Paper,
@@ -27,7 +27,6 @@ const columns: readonly Column[] = [
   { id: "text", label: "Text" },
   { id: "note", label: "Note" },
   { id: "language", label: "Language" },
-  { id: "category", label: "Category" },
   { id: "theme", label: "Event Type" },
   { id: "assignedTo", label: "Assigned To" },
   { id: "progress", label: "Progress" },
@@ -98,9 +97,13 @@ export default function RequestsTable() {
                           sx={{ button: { textTransform: "none" } }}
                         >
                           {column.id === "text" ? (
-                            <Typography>{value.substring(0, 10)}...</Typography>
+                            <Typography>
+                              {(value as string).substring(0, 10)}...
+                            </Typography>
                           ) : column.id === "note" ? (
-                            <Typography>{value.substring(0, 10)}...</Typography>
+                            <Typography>
+                              {(value as string).substring(0, 10)}...
+                            </Typography>
                           ) : column.id === "action" ? (
                             <Button
                               disabled={
@@ -121,7 +124,11 @@ export default function RequestsTable() {
                               Open
                             </Button>
                           ) : column.id === "date" ? (
-                            <Typography>{value}</Typography>
+                            <Typography>{value as string}</Typography>
+                          ) : column.id === "assignedTo" ? (
+                            (value as Array<string>).map((el, idx) => {
+                              return <Typography key={idx}>{el}</Typography>;
+                            })
                           ) : column.id === "progress" ? (
                             <Button
                               disabled={typedRow.text.length === 0}
@@ -152,7 +159,7 @@ export default function RequestsTable() {
                                 )
                               }
                             >
-                              {value}
+                              {value as PROGRESS}
                             </Button>
                           ) : (
                             (value as React.ReactNode)
