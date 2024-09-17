@@ -1,13 +1,7 @@
 //If Someone Said
 "use client";
 import * as React from "react";
-import {
-  Column,
-  RecieveRequestedText,
-  SOUNDCARDS,
-  TApprove,
-  TDocKeyView,
-} from "@/const";
+import { Column, RecieveRequestedText, SOUNDCARDS } from "@/const";
 import {
   Button,
   IconButton,
@@ -45,22 +39,21 @@ import {
 
 const columns: readonly Column[] = [
   { id: "client", label: "Client" },
-  { id: "language", label: "Language" },
   { id: "text", label: "Text" },
+  { id: "note", label: "Note" },
+  { id: "language", label: "Language" },
   { id: "theme", label: "Event Type" },
+  { id: "editor", label: "Editor" },
   { id: "assignedTo", label: "Assigned To" },
   { id: "soundCardsSelected", label: "Cards" },
   { id: "progress", label: "Progress" },
-  { id: "note", label: "Note" },
   { id: "date", label: "Date" },
   { id: "action", label: "Action" },
 ];
 
 export default function RequestsTable() {
   const dispatch = useAppDispatch();
-  const { docKeyView, viewedTableDoc, openRowHandler } = useAppSelector(
-    (state) => state.rowHandler
-  );
+  const { openRowHandler } = useAppSelector((state) => state.rowHandler);
   const clientsRequests = useAppSelector((state) => state.clientsRequests);
 
   const [page, setPage] = React.useState(0);
@@ -131,12 +124,12 @@ export default function RequestsTable() {
           </Button>
         </Stack>
       </CustomModal>
-      {/* Tabel doc keys Viewer Modal */}
+
+      {/* Modal viewer for each key in a document */}
       <CustomModal
         open={openRowHandler}
         onClose={() => dispatch(setOpenRowHandler(false))}
       >
-        {/* Modal viewer for each key in a document */}
         <ParentDocKeyViewer />
       </CustomModal>
       <TableContainer sx={{ height: 660 }}>
@@ -218,23 +211,14 @@ export default function RequestsTable() {
                               {(value as string).substring(0, 8)}...
                             </Button>
                           ) : column.id === "assignedTo" ? (
-                            // (value as Array<string>).map((el) => {
-                            //   return (
-                            //     <Button
-                            //       onClick={() => {
-                            //         dispatch(setViewedTableDoc(typedRow));
-                            //         dispatch(setDocKeyView("AssignedToView"));
-                            //         dispatch(setOpenRowHandler(true));
-                            //       }}
-                            //       variant="text"
-                            //       fullWidth
-                            //       sx={{ justifyContent: "start", padding: 0 }}
-                            //     >
-                            //       {el}
-                            //     </Button>
-                            //   );
-                            // })
-                            <IconButton size="small">
+                            <IconButton
+                              size="small"
+                              onClick={() => {
+                                dispatch(setViewedTableDoc(typedRow));
+                                dispatch(setDocKeyView("AssignedToView"));
+                                dispatch(setOpenRowHandler(true));
+                              }}
+                            >
                               {(value as Array<string>).length}
                             </IconButton>
                           ) : column.id === "action" ? (
@@ -296,6 +280,16 @@ export default function RequestsTable() {
                             <IconButton size="small">
                               {(value as SOUNDCARDS).length}
                             </IconButton>
+                          ) : column.id === "editor" ? (
+                            <Button
+                              onClick={() => {
+                                dispatch(setViewedTableDoc(typedRow));
+                                dispatch(setDocKeyView("Editor View"));
+                                dispatch(setOpenRowHandler(true));
+                              }}
+                            >
+                              {value as string}
+                            </Button>
                           ) : (
                             (value as React.ReactNode)
                           )}

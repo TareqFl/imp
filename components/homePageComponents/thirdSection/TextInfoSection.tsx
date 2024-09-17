@@ -3,7 +3,6 @@ import React from "react";
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setRequestedText } from "@/redux/reducers";
-import LanguagePicker from "./LanguagePicker";
 
 import SoundCardList from "@/components/Cards/SoundCardList";
 import CustomAutoComplete from "@/components/CustomAutoComplete";
@@ -39,7 +38,7 @@ const TextInfoSection = ({ clearEventType }: { clearEventType: boolean }) => {
         height={100}
         clearField={clearEventType}
       />
-      {/* <LanguagePicker /> */}
+
       <CustomAutoComplete
         label="Language"
         fullWidth={true}
@@ -53,7 +52,7 @@ const TextInfoSection = ({ clearEventType }: { clearEventType: boolean }) => {
               setRequestedText({ ...others, theme, note, language: "" })
             );
           }
-          alert(value.title);
+
           dispatch(
             setRequestedText({ ...others, note, theme, language: value.title })
           );

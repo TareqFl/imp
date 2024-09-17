@@ -35,7 +35,7 @@ export default function CustomAutoComplete({
   width?: number;
   fullWidth?: boolean;
   data: Array<AutoCompleteData>;
-  found: boolean;
+  found?: boolean;
   height: number;
   helperText?: string;
   onChange: (value: AutoCompleteData | null) => void;

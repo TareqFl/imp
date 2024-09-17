@@ -206,6 +206,7 @@ export default function ControlPanelDrawer({
           assignedTo,
           approved,
           soundCardsSelected,
+          editor,
         } = request;
         newDocs.push({
           id: doc.id,
@@ -218,6 +219,7 @@ export default function ControlPanelDrawer({
           assignedTo,
           approved,
           soundCardsSelected,
+          editor,
           date: new Date(docDate.seconds * 1000).toLocaleDateString(),
         });
       });

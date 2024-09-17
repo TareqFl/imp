@@ -4,7 +4,7 @@ import React from "react";
 import TextSection from "./TextSection";
 import TextInfoSection from "./TextInfoSection";
 import { db } from "@/firebase";
-
+import _ from "lodash";
 import {
   addDoc,
   collection,
@@ -93,14 +93,15 @@ const CustomContainer = () => {
       }
 
       await addDoc(requestsCollectionRef, {
-        theme,
-        text,
-        assignedTo,
-        soundCardsSelected,
-        note,
-        progress,
-        language,
         client: email!,
+        text,
+        note,
+        theme,
+        language,
+        editor: "Not Assigned",
+        assignedTo: _.uniq(assignedTo),
+        soundCardsSelected,
+        progress,
         date: Timestamp.now(),
         approved: "On Hold",
       });
@@ -119,7 +120,10 @@ const CustomContainer = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ to: admins }),
+        body: JSON.stringify({
+          to: admins,
+          text: "Hello theres a new Client Request",
+        }),
       });
 
       toast("Request Sent Sccussfully", {

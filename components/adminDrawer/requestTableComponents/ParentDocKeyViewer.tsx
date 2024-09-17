@@ -6,12 +6,13 @@ import EventTableViewer from "./EventTableViewer";
 import AssignedTableViewer from "./AssignedTableViewer";
 import AllDocViewer from "./AllDocViewer";
 import { useAppSelector } from "@/redux/hooks";
+import EditorTableView from "./EditorTableView";
 
 const ParentDocKeyViewer = () => {
   const { viewedTableDoc, docKeyView } = useAppSelector(
     (state) => state.rowHandler
   );
-  const { assignedTo, id, text, theme, note } = viewedTableDoc;
+  const { assignedTo, id, text, theme, note, editor } = viewedTableDoc;
 
   let componentToRender;
 
@@ -33,6 +34,10 @@ const ParentDocKeyViewer = () => {
       componentToRender = (
         <TextTableViewer originalText={text} requestId={id} />
       );
+      break;
+
+    case "Editor View":
+      componentToRender = <EditorTableView editor={editor} requestId={id} />;
       break;
 
     default:

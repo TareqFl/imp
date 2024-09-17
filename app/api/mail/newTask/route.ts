@@ -18,13 +18,14 @@ const transport = nodemailer.createTransport({
 
 export async function POST(request: Request) {
   try {
-    const { to }: { to: Array<string> } = await request.json();
+    const { to, text }: { to: Array<string>; text: string } =
+      await request.json();
 
     const result = await transport.sendMail({
       from: process.env.G_mail,
       to,
       subject: "IMP Studio New Task",
-      text: "Hello theres a new Task for you head over to the dashboard to check it out!.",
+      text,
     });
     return Response.json(result.accepted);
   } catch (error) {

@@ -351,6 +351,7 @@ const viewedTableDoc: RecieveRequestedText = {
   theme: "",
   approved: "On Hold",
   soundCardsSelected: [],
+  editor: "",
 };
 
 const rowHandlerSlice = createSlice({

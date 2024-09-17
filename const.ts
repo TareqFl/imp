@@ -245,6 +245,7 @@ export interface RecieveRequestedText {
    */
   assignedTo: Array<string>;
   soundCardsSelected: SOUNDCARDS;
+  editor: string;
 }
 
 /**
@@ -369,7 +370,8 @@ export type TDocKeyView =
   | "EventTypeView"
   | "AssignedToView"
   | "NoteView"
-  | "AllDocViewer";
+  | "AllDocViewer"
+  | "Editor View";
 
 /**
  * client to show in ui
