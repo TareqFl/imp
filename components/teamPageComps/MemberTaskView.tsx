@@ -1,53 +1,81 @@
 import { useAppSelector } from "@/redux/hooks";
-import { Paper, Stack, Typography } from "@mui/material";
+import { Paper, Stack, TextField, Typography } from "@mui/material";
 import React from "react";
 
 const MemberTaskView = () => {
-  const { taskView } = useAppSelector((state) => state.memberTasks);
+  const { taskView, team, user } = useAppSelector((state) => {
+    return {
+      taskView: state.memberTasks.taskView,
+      team: state.team,
+      user: state.user,
+    };
+  });
 
-  const { text, note, category, theme } = taskView;
+  const { theme,id } = taskView;
 
-  if (text.length === 0) return <React.Fragment></React.Fragment>;
+  const [updatedForm, setUpdatedForm] = React.useState({
+    text: taskView.text,
+    note: taskView.note,
+  });
+
+  const { note, text } = updatedForm;
+
+  if (!user || id.length === 0) return <React.Fragment></React.Fragment>;
+
+  const isEditor = team.some((el) => el.user === user.user);
 
   return (
-    <Stack gap={4}>
-      <Stack direction={"row"} alignItems={"center"} gap={2}>
-        <Paper variant="outlined" sx={{ flex: 0.5 }}>
-          <Typography variant="button">Client Text</Typography>
-          <Typography>{text}</Typography>
-        </Paper>
+    <Stack direction={"row"} alignItems={"center"} gap={2}>
+      <TextField
+        value={text}
+        label="CLient Text"
+        multiline
+        maxRows={20}
+        minRows={5}
+        sx={{ flex: 1 }}
+        // disabled={isEditor}
+        onChange={(e) => {
+          const {
+            currentTarget: { value },
+          } = e;
+          setUpdatedForm((prev) => ({ ...prev, text: value }));
+        }}
+      />
 
-        <Paper
-          variant="outlined"
-          sx={{
-            flex: 0.5,
-
-            display: "flex",
-            flexDirection: "column",
-          }}
+      <Paper
+        variant="outlined"
+        sx={{
+          flex: 1,
+          padding:2,
+          display: "flex",
+          flexDirection: "column",
+          gap:2
+        }}
+      >
+        <Stack
+          direction={"row"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
         >
-          <Stack
-            direction={"row"}
-            alignItems={"center"}
-            justifyContent={"space-between"}
-          >
-            <Typography variant="h6">Category</Typography>
-            <Typography>{category}</Typography>
-          </Stack>
-          <Stack
-            direction={"row"}
-            alignItems={"center"}
-            justifyContent={"space-between"}
-          >
-            <Typography variant="h6">Event type</Typography>
-            <Typography>{theme}</Typography>
-          </Stack>
-          <Stack>
-            <Typography variant="h4">Client Note</Typography>
-            <Typography>{note}</Typography>
-          </Stack>
-        </Paper>
-      </Stack>
+          <Typography variant="h6">Event type</Typography>
+          <Typography>{theme}</Typography>
+        </Stack>
+        <TextField
+          value={note}
+          label="CLient Note"
+          multiline
+          maxRows={20}
+          minRows={5}
+          fullWidth
+          // disabled={isEditor}
+          onChange={(e) => {
+            const {
+              currentTarget: { value },
+            } = e;
+            setUpdatedForm((prev) => ({ ...prev, note: value }));
+          }}
+        />
+      </Paper>
     </Stack>
   );
 };

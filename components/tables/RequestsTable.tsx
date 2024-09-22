@@ -17,7 +17,7 @@ import {
   Typography,
 } from "@mui/material";
 
-import CustomModal from "../../CustomModals.tsx/CustomModal";
+import CustomModal from "../CustomModals.tsx/CustomModal";
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 
@@ -25,7 +25,7 @@ import { FaDeleteLeft } from "react-icons/fa6";
 import { deleteDoc, doc } from "firebase/firestore";
 import { db } from "@/firebase";
 import { toast } from "react-toastify";
-import ParentDocKeyViewer from "./ParentDocKeyViewer";
+import ParentDocKeyViewer from "../adminDrawer/requestTableComponents/ParentDocKeyViewer";
 import { MdOutlinePendingActions } from "react-icons/md";
 import { RiProgress5Line } from "react-icons/ri";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
@@ -277,7 +277,14 @@ export default function RequestsTable() {
                               {value as string}
                             </Button>
                           ) : column.id === "soundCardsSelected" ? (
-                            <IconButton size="small">
+                            <IconButton
+                              size="small"
+                              onClick={() => {
+                                dispatch(setViewedTableDoc(typedRow));
+                                dispatch(setDocKeyView("Card View"));
+                                dispatch(setOpenRowHandler(true));
+                              }}
+                            >
                               {(value as SOUNDCARDS).length}
                             </IconButton>
                           ) : column.id === "editor" ? (

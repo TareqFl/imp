@@ -4,9 +4,9 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setMemberTasks, viewMemberTask } from "@/redux/reducers";
 import { Stack } from "@mui/material";
 import React from "react";
-import MemberTaskTable from "./MemberTaskTable";
+import MemberTaskTable from "../tables/MemberTaskTable";
 import MemberTaskView from "./MemberTaskView";
-
+import _ from "lodash";
 const TeamPage = () => {
   const dispatch = useAppDispatch();
   const clientRequests = useAppSelector(
@@ -21,12 +21,10 @@ const TeamPage = () => {
       let myTasks: Array<RecieveRequestedText> = [];
 
       for (const request of clientRequests) {
-        // if (
-        //   request.assignedTo === member.user
-        // ) {
-        //   myTasks.push(request);
-        // }
-        if (request.assignedTo.find((el) => el === member.user)) {
+        if (request.assignedTo.some((el) => el === member.user)) {
+          myTasks.push(request);
+        }
+        if (request.editor === member.user) {
           myTasks.push(request);
         }
 
@@ -35,7 +33,7 @@ const TeamPage = () => {
         }
       }
 
-      dispatch(setMemberTasks(myTasks));
+      dispatch(setMemberTasks(_.uniq(myTasks)));
     }
   }, [clientRequests]);
 

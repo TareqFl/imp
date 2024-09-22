@@ -24,7 +24,7 @@ import {
 import CustomSnackBar from "./snackBars/CustomSnackBar";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { auth, db } from "@/firebase";
-import { collection, onSnapshot } from "firebase/firestore";
+import { collection, doc, getDoc, onSnapshot } from "firebase/firestore";
 
 export default function RootProvider({
   children,
@@ -44,24 +44,51 @@ export default function RootProvider({
   useEffect(() => {
     (async () => {
       // Authentication Change
-      onAuthStateChanged(auth, (user) => {
+      onAuthStateChanged(auth, async (user) => {
         if (!user) {
           dispatch(signOutUser());
 
           return;
         }
+        let signedInUser;
         const { displayName, email, photoURL } = user as User;
-        const signedInUser = {
-          email,
-          photoURL:
-            photoURL !== null
-              ? photoURL
-              : displayName !== null
-              ? displayName
-              : email![0],
-          user: displayName ?? email,
-        } as UserType;
-        dispatch(signInUser(signedInUser));
+
+        const docRef = doc(db, "members", email!);
+        const docSnap = await getDoc(docRef);
+        // if snap exists check if client or not
+
+        const { user: username, isClient } = docSnap.data() as {
+          user: string;
+          email: string;
+          isAdmin: boolean;
+          isTeam: boolean;
+          isClient: boolean;
+        };
+        if (isClient) {
+          signedInUser = {
+            email,
+            photoURL:
+              photoURL !== null
+                ? photoURL
+                : displayName !== null
+                ? displayName
+                : email![0],
+            user: displayName ?? email,
+          } as UserType;
+          dispatch(signInUser(signedInUser));
+        } else {
+          signedInUser = {
+            email,
+            photoURL:
+              photoURL !== null
+                ? photoURL
+                : displayName !== null
+                ? displayName
+                : email![0],
+            user: username,
+          } as UserType;
+          dispatch(signInUser(signedInUser));
+        }
       });
 
       // SoundCards Collection

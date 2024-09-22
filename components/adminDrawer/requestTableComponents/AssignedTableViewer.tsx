@@ -155,7 +155,7 @@ const AssignedTableViewer = ({
 
             {/* Edit member input */}
             {editingMemberIndex === idx && (
-              <Box height={100} sx={{ transition: "1s" }} overflow="hidden">
+              <Box height={100} overflow="hidden">
                 <CustomAutoComplete
                   data={team.map((el) => ({ id: el.id, title: el.user }))}
                   label="Member Name"
@@ -165,16 +165,7 @@ const AssignedTableViewer = ({
                   }
                   height={100}
                 />
-                {/* <Button
-                  fullWidth
-                  onClick={() => handleAssignTo()}
-                  disabled={
-                    assignedTo[idx] !== undefined &&
-                    assignedTo[idx] === members[idx]
-                  }
-                >
-                  Submit
-                </Button> */}
+
                 <Divider
                   variant="fullWidth"
                   orientation="horizontal"

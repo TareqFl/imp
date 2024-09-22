@@ -7,12 +7,14 @@ import AssignedTableViewer from "./AssignedTableViewer";
 import AllDocViewer from "./AllDocViewer";
 import { useAppSelector } from "@/redux/hooks";
 import EditorTableView from "./EditorTableView";
+import CardTableViewer from "./CardTableViewer";
 
 const ParentDocKeyViewer = () => {
   const { viewedTableDoc, docKeyView } = useAppSelector(
     (state) => state.rowHandler
   );
-  const { assignedTo, id, text, theme, note, editor } = viewedTableDoc;
+  const { assignedTo, id, text, theme, note, editor, soundCardsSelected } =
+    viewedTableDoc;
 
   let componentToRender;
 
@@ -40,8 +42,15 @@ const ParentDocKeyViewer = () => {
       componentToRender = <EditorTableView editor={editor} requestId={id} />;
       break;
 
-    default:
+    case "AllDocViewer":
       componentToRender = <AllDocViewer viewedTableDoc={viewedTableDoc} />;
+      break;
+
+    case "Card View":
+      componentToRender = (
+        <CardTableViewer soundCardsSelected={soundCardsSelected} id={id} />
+      );
+    default:
       break;
   }
 

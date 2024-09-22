@@ -240,10 +240,11 @@ export interface RecieveRequestedText {
    */
   approved: TApprove;
 
-  /**
-   * which team assigned to
-   */
+    /** names of the members assigned to this task */
   assignedTo: Array<string>;
+
+
+  
   soundCardsSelected: SOUNDCARDS;
   editor: string;
 }
@@ -371,7 +372,8 @@ export type TDocKeyView =
   | "AssignedToView"
   | "NoteView"
   | "AllDocViewer"
-  | "Editor View";
+  | "Editor View"
+  | "Card View";
 
 /**
  * client to show in ui

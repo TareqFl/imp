@@ -4,10 +4,10 @@ import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import { Button, Container, Stack } from "@mui/material";
 import NavButton from "./NavButton";
-import UserAvatar from "../UserAvatar";
-import Services from "../menuButtons/Services";
-import UseCases from "../menuButtons/UseCases";
-import Logo from "../Logo";
+import UserAvatar from "../../UserAvatar";
+import Services from "../../menuButtons/Services";
+import UseCases from "../../menuButtons/UseCases";
+import Logo from "../../Logo";
 
 export default function NavBar() {
   return (

@@ -14,7 +14,7 @@ const ThirdSection = dynamic(
   () => import("@/components/homePageComponents/ThirdSection"),
   { ssr: false }
 );
-const NavBar = dynamic(() => import("@/components/navBar/NavBar"), {
+const NavBar = dynamic(() => import("@/components/navBar/home/NavBar"), {
   ssr: false,
 });
 const AudioPlayer = dynamic(() => import("@/components/AudioPlayer"), {

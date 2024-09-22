@@ -29,6 +29,7 @@ import Flag from "react-world-flags";
 interface SOUNDCARDPROPS extends SOUNDCARD {
   sx?: CSSObject;
   pickVoice?: boolean;
+  disabled?: boolean;
 }
 
 const SoundCard = ({
@@ -42,19 +43,23 @@ const SoundCard = ({
   pickVoice,
   audio,
   id,
+  audioId,
+  disabled,
 }: SOUNDCARDPROPS) => {
   const dispatch = useAppDispatch();
 
-  const { isPlaying, audioId, isLoading } = useAppSelector(
-    (state) => state.audioPlayer
-  );
+  const {
+    isPlaying,
+    audioId: playerAudioId,
+    isLoading,
+  } = useAppSelector((state) => state.audioPlayer);
   const [hovered, setHovered] = React.useState(false);
 
   const handlePlayPause = () => {
-    if (audioId !== id) {
+    if (playerAudioId !== audioId) {
       dispatch(setIsLoading(true));
       dispatch(setIsPlaying(false));
-      dispatch(setAudioId(id));
+      dispatch(setAudioId(audioId));
       dispatch(setAudioLink(audio));
     } else {
       dispatch(setIsPlaying(!isPlaying));
@@ -63,12 +68,10 @@ const SoundCard = ({
 
   const handleDelete = async () => {
     try {
-      const fileRef = ref(storage, `audio/${id}`);
+      const fileRef = ref(storage, `audio/${audioId}`);
       await deleteObject(fileRef);
-
       const docRef = doc(db, "soundCards", id);
       await deleteDoc(docRef);
-
       toast("Sound card deleted", {
         position: "bottom-left",
         theme: "colored",
@@ -155,9 +158,9 @@ const SoundCard = ({
           </Stack>
         </Stack>
         <IconButton size="small" onClick={handlePlayPause}>
-          {audioId === id && isLoading ? (
+          {playerAudioId === audioId && isLoading ? (
             <CircularProgress size={14} />
-          ) : audioId === id && isPlaying ? (
+          ) : playerAudioId === audioId && isPlaying ? (
             <IoPause fill="#303030" />
           ) : (
             <IoPlay fill="#303030" />
@@ -167,6 +170,7 @@ const SoundCard = ({
 
       <Stack direction={"row"} alignItems={"center"}>
         <Button
+          disabled={disabled}
           variant="contained"
           fullWidth
           sx={{
@@ -187,6 +191,7 @@ const SoundCard = ({
           Edit
         </Button>
         <Button
+          disabled={disabled}
           variant="contained"
           fullWidth
           color="error"

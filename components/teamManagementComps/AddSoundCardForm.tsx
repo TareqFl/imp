@@ -113,7 +113,14 @@ const AddSoundCardForm = () => {
         label="Member Name"
         onChange={(value) => {
           if (!value) return setForm((prev) => ({ ...prev, name: "" }));
-          setForm((prev) => ({ ...prev, name: value.title }));
+          const found = team.find((el) => el.user === value.title);
+          if (found) {
+            setForm((prev) => ({
+              ...prev,
+              name: value.title,
+              human: found.human,
+            }));
+          }
         }}
         height={100}
         fullWidth
@@ -177,16 +184,18 @@ const AddSoundCardForm = () => {
       />
 
       <Stack flexDirection={"row"} alignItems={"center"} gap={2}>
-        <Box>Team Type</Box>
+        <Typography color="GrayText">Team Type</Typography>
 
         <FormGroup sx={{ flexDirection: "row" }}>
           <FormControlLabel
+            disabled
             control={<Checkbox />}
             label="Male"
             checked={human === "Male" ? true : false}
             onChange={(e, v) => setForm((prev) => ({ ...prev, human: "Male" }))}
           />
           <FormControlLabel
+            disabled
             control={<Checkbox />}
             label="Female"
             checked={human === "Female" ? true : false}

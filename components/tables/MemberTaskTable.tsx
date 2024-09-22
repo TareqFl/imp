@@ -3,8 +3,11 @@
 import * as React from "react";
 import { Column, PROGRESS, RecieveRequestedText } from "@/const";
 import {
+  Box,
   Button,
+  IconButton,
   Paper,
+  Stack,
   Table,
   TableBody,
   TableCell,
@@ -22,6 +25,9 @@ import { RiProgress5Line } from "react-icons/ri";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { ImCancelCircle } from "react-icons/im";
 import { viewMemberTask } from "@/redux/reducers";
+import _ from "lodash";
+import ApproveMenu from "../menuButtons/ApproveMenu";
+import { FaDeleteLeft } from "react-icons/fa6";
 
 const columns: readonly Column[] = [
   { id: "text", label: "Text" },
@@ -36,7 +42,13 @@ const columns: readonly Column[] = [
 
 export default function RequestsTable() {
   const dispatch = useAppDispatch();
-  const { memberTasks } = useAppSelector((state) => state.memberTasks);
+  const { team, user, memberTasks } = useAppSelector((state) => {
+    return {
+      user: state.user,
+      team: state.team,
+      memberTasks: state.memberTasks.memberTasks,
+    };
+  });
 
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
@@ -44,6 +56,8 @@ export default function RequestsTable() {
   const handleChangePage = (_event: unknown, newPage: number) => {
     setPage(newPage);
   };
+
+  const isEditor = _.some(team, { isEditor: true, email: user?.email });
 
   const handleChangeRowsPerPage = (
     event: React.ChangeEvent<HTMLInputElement>
@@ -105,24 +119,40 @@ export default function RequestsTable() {
                               {(value as string).substring(0, 10)}...
                             </Typography>
                           ) : column.id === "action" ? (
-                            <Button
-                              disabled={
-                                typedRow.text.length === 0
-                                  ? true
-                                  : typedRow.approved === "On Hold"
-                              }
-                              onClick={() => {
-                                const taskIndex = memberTasks.findIndex(
-                                  (el) => el.id === typedRow.id
-                                );
-
-                                dispatch(
-                                  viewMemberTask(memberTasks[taskIndex])
-                                );
-                              }}
+                            <Stack
+                              direction={"row"}
+                              alignItems={"center"}
+                              gap={1}
                             >
-                              Open
-                            </Button>
+                              <React.Fragment>
+                                {isEditor && (
+                                  <ApproveMenu
+                                    requestId={typedRow.id}
+                                    approved={typedRow.approved}
+                                    member={typedRow.assignedTo}
+                                  />
+                                )}
+                              </React.Fragment>
+
+                              <Button
+                                disabled={
+                                 isEditor? false:
+                                  typedRow.text.length === 0 ||
+                                  typedRow.approved === "On Hold"
+                                }
+                                onClick={() => {
+                                  const taskIndex = memberTasks.findIndex(
+                                    (el) => el.id === typedRow.id
+                                  );
+
+                                  dispatch(
+                                    viewMemberTask(memberTasks[taskIndex])
+                                  );
+                                }}
+                              >
+                                Open
+                              </Button>
+                            </Stack>
                           ) : column.id === "date" ? (
                             <Typography>{value as string}</Typography>
                           ) : column.id === "assignedTo" ? (

@@ -7,7 +7,6 @@ import {
   LanguagesCodesType,
   LanguagesType,
   RecieveRequestedText,
-  SOUNDCARD,
   SOUNDCARDS,
   TDocKeyView,
   TeamMember,
@@ -311,7 +310,6 @@ const memberTasksSlice = createSlice({
     taskView: {
       text: "",
       note: "",
-      category: "",
       theme: "",
       id: "",
     },
@@ -340,6 +338,7 @@ export const { setMemberTasks, viewMemberTask } = memberTasksSlice.actions;
 export const memberTasks = memberTasksSlice.reducer;
 
 const viewedTableDoc: RecieveRequestedText = {
+
   assignedTo: [""],
   client: "",
   id: "",
