@@ -131,50 +131,50 @@ export default function RootProvider({
     })();
   }, []);
 
-  React.useEffect(() => {
-    (async () => {
-      if (account) {
-        const docRef = doc(db, "members", account.email);
-        const foundDoc = await getDoc(docRef);
-        const data = foundDoc.data() as {
-          isClient: boolean;
-          isAdmin: boolean;
-          isTeam: boolean;
-        };
-        const { isClient, isAdmin, isTeam } = data;
+  // React.useEffect(() => {
+  //   (async () => {
+  //     if (account) {
+  //       const docRef = doc(db, "members", account.email);
+  //       const foundDoc = await getDoc(docRef);
+  //       const data = foundDoc.data() as {
+  //         isClient: boolean;
+  //         isAdmin: boolean;
+  //         isTeam: boolean;
+  //       };
+  //       const { isClient, isAdmin, isTeam } = data;
 
-        // Handle client redirection
-        if (isClient) {
-          if (
-            pathname?.includes("/controlPanel") ||
-            pathname?.includes("team")
-          ) {
-            navigate.replace("/");
-          }
-          return;
-        }
+  //       // Handle client redirection
+  //       if (isClient) {
+  //         if (
+  //           pathname?.includes("/controlPanel") ||
+  //           pathname?.includes("team")
+  //         ) {
+  //           navigate.replace("/");
+  //         }
+  //         return;
+  //       }
 
-        // Handle team redirection
-        if (isTeam) {
-          if (
-            pathname?.includes("/client") ||
-            pathname?.includes("/controlPanel")
-          ) {
-            navigate.replace("/team");
-          }
-          return;
-        }
+  //       // Handle team redirection
+  //       if (isTeam) {
+  //         if (
+  //           pathname?.includes("/client") ||
+  //           pathname?.includes("/controlPanel")
+  //         ) {
+  //           navigate.replace("/team");
+  //         }
+  //         return;
+  //       }
 
-        // Handle admin redirection
-        if (isAdmin) {
-          if (pathname?.includes("/client")) {
-            navigate.replace("/controlPanel");
-          }
-          return;
-        }
-      }
-    })();
-  }, [pathname, account]);
+  //       // Handle admin redirection
+  //       if (isAdmin) {
+  //         if (pathname?.includes("/client")) {
+  //           navigate.replace("/controlPanel");
+  //         }
+  //         return;
+  //       }
+  //     }
+  //   })();
+  // }, [pathname, account]);
 
   return (
     <ThemeProvider theme={darkTheme}>

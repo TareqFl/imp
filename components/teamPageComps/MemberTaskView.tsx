@@ -38,7 +38,8 @@ const MemberTaskView = () => {
 
   if (
     (!isEditor && progress === "Pending") ||
-    (!isEditor && progress === "Denied")
+    (!isEditor && progress === "Denied") ||
+    id.length === 0
   ) {
     return <React.Fragment></React.Fragment>;
   }

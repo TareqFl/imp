@@ -35,7 +35,7 @@ const TeamPage = () => {
 
       dispatch(setMemberTasks(_.uniq(myTasks)));
     }
-  }, [clientRequests]);
+  }, [clientRequests, member]);
 
   return (
     <Stack gap={2} padding={4}>
