@@ -100,7 +100,7 @@ export default function ApproveMenu({
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ to }),
+          body: JSON.stringify({ to, text:`New Task!, \nTask ID: ${requestId}` }),
         });
       }
       if (v === "On Hold") {

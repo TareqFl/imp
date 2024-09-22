@@ -50,7 +50,7 @@ const EditorTableView = ({
           },
           body: JSON.stringify({
             to: [member.email],
-            text: "Hello there! head over the dashboard for your new task",
+            text: `New Edit Task \nTask ID: ${requestId}`,
           }),
         });
       }

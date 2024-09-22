@@ -92,7 +92,7 @@ const CustomContainer = () => {
         }
       }
 
-      await addDoc(requestsCollectionRef, {
+      const { id } = await addDoc(requestsCollectionRef, {
         client: email!,
         text,
         note,
@@ -122,7 +122,7 @@ const CustomContainer = () => {
         },
         body: JSON.stringify({
           to: admins,
-          text: "Hello theres a new Client Request",
+          text: `Hello theres a new Client Request \nRequest ID: ${id}`,
         }),
       });
 
