@@ -4,7 +4,13 @@ import { RecieveRequestedText, TeamMember } from "@/const";
 import { db } from "@/firebase";
 import { useAppDispatch } from "@/redux/hooks";
 import { setClientsRequests, setTeam } from "@/redux/reducers";
-import { collection, onSnapshot, Timestamp } from "firebase/firestore";
+import {
+  collection,
+  onSnapshot,
+  orderBy,
+  query,
+  Timestamp,
+} from "firebase/firestore";
 
 import TeamNavBar from "../navBar/teamNavBar/TeamNavBar";
 
@@ -17,9 +23,10 @@ export default function TeamWrapper({
 
   React.useEffect(() => {
     // Collection SnapShot
-    onSnapshot(collection(db, "requests"), (docs) => {
+    const q = query(collection(db, "requests"), orderBy("date", "desc"));
+    onSnapshot(q, (docs) => {
       let newDocs = [] as Array<RecieveRequestedText>;
-
+      console.log(docs);
       docs.forEach((doc) => {
         const request = doc.data() as RecieveRequestedText;
         const docDate = request.date as unknown as Timestamp;

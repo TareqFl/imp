@@ -14,6 +14,7 @@ import {
   TableHead,
   TablePagination,
   TableRow,
+  TextField,
   Typography,
 } from "@mui/material";
 
@@ -33,9 +34,11 @@ import { ImCancelCircle } from "react-icons/im";
 import ApproveMenu from "@/components/menuButtons/ApproveMenu";
 import {
   setDocKeyView,
+  setFiltereClientsRequests,
   setOpenRowHandler,
   setViewedTableDoc,
 } from "@/redux/reducers";
+import _ from "lodash";
 
 const columns: readonly Column[] = [
   { id: "client", label: "Client" },
@@ -54,7 +57,9 @@ const columns: readonly Column[] = [
 export default function RequestsTable() {
   const dispatch = useAppDispatch();
   const { openRowHandler } = useAppSelector((state) => state.rowHandler);
-  const clientsRequests = useAppSelector((state) => state.clientsRequests);
+  const { filterClientsRequests, clientsRequests } = useAppSelector(
+    (state) => state.clientsRequests
+  );
 
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
@@ -132,6 +137,22 @@ export default function RequestsTable() {
       >
         <ParentDocKeyViewer />
       </CustomModal>
+      <TextField
+        fullWidth
+        label="Search ID"
+        sx={{ m: "8px 0px 0px 8px" }}
+        onChange={(e) => {
+          const {
+            currentTarget: { value },
+          } = e;
+          const newFilter = clientsRequests.filter(
+            (el) =>
+              el.id.toLowerCase().includes(value.toLowerCase()) ||
+              el.client.toLowerCase().includes(value.toLowerCase())
+          );
+          dispatch(setFiltereClientsRequests(_.uniq(newFilter)));
+        }}
+      />
       <TableContainer sx={{ height: 660 }}>
         <Table stickyHeader aria-label="sticky table">
           <TableHead>
@@ -149,7 +170,7 @@ export default function RequestsTable() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {clientsRequests
+            {filterClientsRequests
               .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
               .map((row) => {
                 // access row id through typedRow
@@ -312,7 +333,7 @@ export default function RequestsTable() {
       <TablePagination
         rowsPerPageOptions={[10, 25, 100]}
         component="div"
-        count={clientsRequests.length}
+        count={filterClientsRequests.length}
         rowsPerPage={rowsPerPage}
         page={page}
         onPageChange={handleChangePage}

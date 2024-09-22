@@ -54,7 +54,13 @@ import {
   setManagementModal,
   setTeam,
 } from "@/redux/reducers";
-import { collection, onSnapshot, Timestamp } from "firebase/firestore";
+import {
+  collection,
+  onSnapshot,
+  orderBy,
+  query,
+  Timestamp,
+} from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import ThemeButton from "../ThemeButton";
 import CustomModal from "../CustomModals.tsx/CustomModal";
@@ -184,7 +190,8 @@ export default function ControlPanelDrawer({
 
   React.useEffect(() => {
     // Collection SnapShot
-    onSnapshot(collection(db, "requests"), (docs) => {
+    const q = query(collection(db, "requests"), orderBy("date", "desc"));
+    onSnapshot(q, (docs) => {
       let newDocs = [] as Array<RecieveRequestedText>;
       let pending = 0;
       docs.forEach((doc) => {

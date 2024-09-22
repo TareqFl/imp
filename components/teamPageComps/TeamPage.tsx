@@ -10,7 +10,7 @@ import _ from "lodash";
 const TeamPage = () => {
   const dispatch = useAppDispatch();
   const clientRequests = useAppSelector(
-    (state) => state.clientsRequests as Array<RecieveRequestedText>
+    (state) => state.clientsRequests.clientsRequests as Array<RecieveRequestedText>
   );
   const member = useAppSelector((state) => state.user);
   const {

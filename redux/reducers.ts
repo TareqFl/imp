@@ -59,18 +59,38 @@ export const team = teamSlice.reducer;
 
 const clientsRequestsSlice = createSlice({
   name: "ClientsRequests",
-  initialState: [] as Array<RecieveRequestedText>,
+  initialState: {
+    clientsRequests: [] as Array<RecieveRequestedText>,
+    filterClientsRequests: [] as Array<RecieveRequestedText>,
+  },
   reducers: {
     setClientsRequests: (
-      _state,
+      state,
       action: PayloadAction<Array<RecieveRequestedText>>
     ) => {
-      return action.payload;
+      const { payload } = action;
+      state.clientsRequests = payload;
+      state.filterClientsRequests = payload;
+    },
+    setFiltereClientsRequests: (
+      state,
+      action: PayloadAction<Array<RecieveRequestedText>>
+    ) => {
+      const { payload } = action;
+
+      state.filterClientsRequests = payload;
+    },
+    setResetFilterClientsRequests: (state) => {
+      state.filterClientsRequests = state.clientsRequests;
     },
   },
 });
 
-export const { setClientsRequests } = clientsRequestsSlice.actions;
+export const {
+  setClientsRequests,
+  setFiltereClientsRequests,
+  setResetFilterClientsRequests,
+} = clientsRequestsSlice.actions;
 export const clientsRequests = clientsRequestsSlice.reducer;
 
 const requestedTextSlice = createSlice({
@@ -307,6 +327,33 @@ const memberTasksSlice = createSlice({
         ],
       },
     ] as Array<RecieveRequestedText>,
+    filterMemberTasks: [
+      {
+        text: "",
+        note: "",
+        theme: "",
+        approved: "On Hold",
+        assignedTo: [""],
+        client: "",
+        date: "",
+        id: "",
+        language: "",
+        progress: "Pending",
+        soundCardsSelected: [
+          {
+            audio: "",
+            audioId: "",
+            category: "",
+            code: "",
+            human: "Male",
+            id: "",
+            lang: "",
+            language: "",
+            name: "",
+          },
+        ],
+      },
+    ] as Array<RecieveRequestedText>,
     taskView: {
       text: "",
       note: "",
@@ -314,7 +361,7 @@ const memberTasksSlice = createSlice({
       id: "",
       updatedText: "",
       updatedNote: "",
-      progress :"Pending"
+      progress: "Pending",
     },
   },
   reducers: {
@@ -324,6 +371,7 @@ const memberTasksSlice = createSlice({
     ) => {
       const { payload } = action;
       state.memberTasks = payload;
+      state.filterMemberTasks = payload;
     },
     viewMemberTask: (state, action: PayloadAction<RecieveRequestedText>) => {
       const { payload } = action;
@@ -334,7 +382,7 @@ const memberTasksSlice = createSlice({
       taskView.id = payload.id;
       taskView.updatedText = payload.text;
       taskView.updatedNote = payload.note;
-      taskView.progress = payload.progress
+      taskView.progress = payload.progress;
       // taskView.approved = payload.approved
     },
     setUpdateText_Note: (
@@ -347,10 +395,22 @@ const memberTasksSlice = createSlice({
       state.taskView.updatedNote = updatedNote;
       state.taskView.updatedText = updatedText;
     },
+    setFilterMemberTasks: (
+      state,
+      action: PayloadAction<Array<RecieveRequestedText>>
+    ) => {
+      const { payload } = action;
+      state.filterMemberTasks = payload;
+    },
   },
 });
 
-export const { setMemberTasks, viewMemberTask,setUpdateText_Note } = memberTasksSlice.actions;
+export const {
+  setMemberTasks,
+  viewMemberTask,
+  setUpdateText_Note,
+  setFilterMemberTasks,
+} = memberTasksSlice.actions;
 export const memberTasks = memberTasksSlice.reducer;
 
 const viewedTableDoc: RecieveRequestedText = {

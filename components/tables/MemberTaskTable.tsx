@@ -15,6 +15,7 @@ import {
   TableHead,
   TablePagination,
   TableRow,
+  TextField,
   Typography,
 } from "@mui/material";
 
@@ -24,7 +25,7 @@ import { MdOutlinePendingActions } from "react-icons/md";
 import { RiProgress5Line } from "react-icons/ri";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { ImCancelCircle } from "react-icons/im";
-import { viewMemberTask } from "@/redux/reducers";
+import { setFilterMemberTasks, viewMemberTask } from "@/redux/reducers";
 import _ from "lodash";
 import ApproveMenu from "../menuButtons/ApproveMenu";
 
@@ -43,8 +44,10 @@ export default function RequestsTable() {
   const dispatch = useAppDispatch();
   const team = useAppSelector((state) => state.team);
   const user = useAppSelector((state) => state.user);
-  const { memberTasks } = useAppSelector((state) => state.memberTasks);
-
+  const { memberTasks, filterMemberTasks } = useAppSelector(
+    (state) => state.memberTasks
+  );
+  const { clientsRequests } = useAppSelector((state) => state.clientsRequests);
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
@@ -70,6 +73,21 @@ export default function RequestsTable() {
       variant="outlined"
       sx={{ width: "100%", overflow: "hidden", maxHeight: 400 }}
     >
+      <TextField
+        fullWidth
+        label="Search ID"
+        sx={{ m: "8px 0px 0px 8px" }}
+        onChange={(e) => {
+          const {
+            currentTarget: { value },
+          } = e;
+          const newFilter = memberTasks.filter((el) =>
+            el.id.toLowerCase().includes(value.toLowerCase())
+          );
+
+          dispatch(setFilterMemberTasks(_.uniq(newFilter)));
+        }}
+      />
       <TableContainer sx={{ height: 660 }}>
         <Table stickyHeader aria-label="sticky table">
           <TableHead>
@@ -87,7 +105,7 @@ export default function RequestsTable() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {memberTasks
+            {filterMemberTasks
               .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
               .map((row) => {
                 // access row id through typedRow
