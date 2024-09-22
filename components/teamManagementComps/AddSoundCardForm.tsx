@@ -30,7 +30,6 @@ interface UPLOAD_SOUNDCARD {
 const initialState: UPLOAD_SOUNDCARD = {
   category: "",
   code: "",
-
   human: "Female",
   lang: "",
   language: "",
@@ -46,22 +45,10 @@ const AddSoundCardForm = () => {
   );
   const [isLoading, setIsLoading] = React.useState(false);
   const [form, setForm] = React.useState<UPLOAD_SOUNDCARD>(initialState);
-  const [open, setOpen] = React.useState({
-    openMemberName: false,
-    openCategory: false,
-    openCountryCode: false,
-    openLanguage: false,
-    openLanguageCode: false,
-  });
+  const [clearFields, setClearFields] = React.useState(false);
 
   const { category, code, lang, language, name, human } = form;
-  const {
-    openCategory,
-    openCountryCode,
-    openLanguage,
-    openLanguageCode,
-    openMemberName,
-  } = open;
+
   const handleSubmit = async () => {
     const file = fileRef.current?.files?.[0];
 
@@ -93,6 +80,7 @@ const AddSoundCardForm = () => {
 
       setForm(initialState);
       fileRef.current.value = "";
+      setClearFields((prev) => !prev);
     } catch (error) {
       toast("Something went wrong please try again", {
         position: "bottom-left",
@@ -113,18 +101,16 @@ const AddSoundCardForm = () => {
         label="Member Name"
         onChange={(value) => {
           if (!value) return setForm((prev) => ({ ...prev, name: "" }));
-          const found = team.find((el) => el.user === value.title);
-          if (found) {
-            setForm((prev) => ({
-              ...prev,
-              name: value.title,
-              human: found.human,
-            }));
-          }
+
+          setForm((prev) => ({
+            ...prev,
+            name: value.title,
+          }));
         }}
         height={100}
         fullWidth
         found={false}
+        clearField={clearFields}
       />
       <CustomAutoComplete
         data={categoryAndSettings.category.map((el) => ({
@@ -139,6 +125,7 @@ const AddSoundCardForm = () => {
         height={100}
         fullWidth
         found={false}
+        clearField={clearFields}
       />
       <CustomAutoComplete
         data={categoryAndSettings.countryCode.map((el) => ({
@@ -153,6 +140,7 @@ const AddSoundCardForm = () => {
         height={100}
         fullWidth
         found={false}
+        clearField={clearFields}
       />
       <CustomAutoComplete
         data={categoryAndSettings.language.map((el) => ({
@@ -167,6 +155,7 @@ const AddSoundCardForm = () => {
         height={100}
         fullWidth
         found={false}
+        clearField={clearFields}
       />
       <CustomAutoComplete
         data={categoryAndSettings.languageCode.map((el) => ({
@@ -181,6 +170,7 @@ const AddSoundCardForm = () => {
         height={100}
         fullWidth
         found={false}
+        clearField={clearFields}
       />
 
       <Stack flexDirection={"row"} alignItems={"center"} gap={2}>
@@ -206,12 +196,7 @@ const AddSoundCardForm = () => {
         </FormGroup>
       </Stack>
       <TextField type="file" inputRef={fileRef} />
-      <Button
-        variant="contained"
-        fullWidth
-        onClick={handleSubmit}
-        disabled={isLoading}
-      >
+      <Button variant="contained" fullWidth onClick={handleSubmit}>
         {isLoading ? <CircularProgress /> : "Submit"}
       </Button>
     </Stack>

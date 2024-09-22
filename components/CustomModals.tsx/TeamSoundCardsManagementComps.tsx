@@ -61,22 +61,25 @@ const TeamSoundCardsManagementComps = () => {
   const [filterMember, setFilterMember] =
     React.useState<Array<TeamMember>>(team);
 
-  const [isLoading, setIsLoading] = React.useState(false);
-
-  const [isPlaying, setIsPlaying] = React.useState(false);
   const [isUploading, setIsuploading] = React.useState(false);
 
   const [resetForm, setResetForm] = React.useState({
+    nameField: false,
     categoryField: false,
     countryCodeField: false,
     languageField: false,
     languageCodeField: false,
   });
 
-  const { category, code, human, lang, name } = form;
-  const { id } = managementModal;
-  const { categoryField, countryCodeField, languageCodeField, languageField } =
-    resetForm;
+  const { human, name } = form;
+
+  const {
+    categoryField,
+    countryCodeField,
+    languageCodeField,
+    languageField,
+    nameField,
+  } = resetForm;
 
   const handleCancelFile = () => {
     if (!fileRef.current) return;
@@ -93,6 +96,7 @@ const TeamSoundCardsManagementComps = () => {
       countryCodeField: !countryCodeField,
       languageField: !languageField,
       languageCodeField: !languageCodeField,
+      nameField: !nameField,
     }));
     setFileName((prev) => (prev = ""));
     setFilterMember([]);
@@ -165,7 +169,7 @@ const TeamSoundCardsManagementComps = () => {
           Reset Form
         </Button>
       </CustomTooltip>
-      <Stack direction={"row"} alignItems={"center"}>
+      {/* <Stack direction={"row"} alignItems={"center"}>
         <TextField
           fullWidth
           autoComplete="off"
@@ -212,8 +216,25 @@ const TeamSoundCardsManagementComps = () => {
         >
           <VscDebugRestart />
         </IconButton>
-      </Stack>
-
+      </Stack> */}
+      <CustomAutoComplete
+        data={team.map((el) => ({ id: el.id, title: el.user }))}
+        label="Member Name"
+        onChange={(value) => {
+          if (!value)
+            return setResetForm((prev) => ({
+              ...prev,
+              nameField: !nameField,
+            }));
+          setForm((prev) => ({ ...prev, name: value.title }));
+        }}
+        height={100}
+        fullWidth
+        found={false}
+        originalValue={initialCard.name}
+        resetToOriginal={nameField}
+        resetButton
+      />
       <CustomAutoComplete
         data={categoryAndSettings.category.map((el) => ({
           id: el.id,
@@ -233,7 +254,7 @@ const TeamSoundCardsManagementComps = () => {
         found={false}
         originalValue={initialCard.category}
         resetToOriginal={categoryField}
-        // resetButton
+        resetButton
       />
       <CustomAutoComplete
         data={categoryAndSettings.countryCode.map((el) => ({
@@ -254,7 +275,6 @@ const TeamSoundCardsManagementComps = () => {
         found={false}
         originalValue={initialCard.code}
         resetToOriginal={countryCodeField}
-        // resetButton
       />
       <CustomAutoComplete
         data={categoryAndSettings.language.map((el) => ({
@@ -275,7 +295,6 @@ const TeamSoundCardsManagementComps = () => {
         found={false}
         originalValue={initialCard.language}
         resetToOriginal={languageField}
-        // resetButton
       />
       <CustomAutoComplete
         data={categoryAndSettings.languageCode.map((el) => ({
@@ -296,7 +315,6 @@ const TeamSoundCardsManagementComps = () => {
         found={false}
         originalValue={initialCard.lang}
         resetToOriginal={languageCodeField}
-        // resetButton
       />
 
       <FormGroup sx={{ flexDirection: "row" }}>

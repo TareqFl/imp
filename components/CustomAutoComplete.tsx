@@ -69,7 +69,7 @@ export default function CustomAutoComplete({
       setValue(null);
       onChange(null);
     }
-  }, [clearField, onChange]);
+  }, [clearField]);
 
   React.useEffect(() => {
     if (originalValue) {
