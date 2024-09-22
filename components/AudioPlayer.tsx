@@ -1,8 +1,6 @@
 "use client";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
-  setAudioId,
-  setAudioLink,
   setIsLoading,
   setIsPlaying,
 } from "@/redux/reducers";
@@ -21,28 +19,32 @@ const AudioPlayer = () => {
     const handleEnded = () => {
       dispatch(setIsPlaying(false));
     };
-    if (audioRef.current) {
-      audioRef.current.src = audioLink;
-      audioRef.current.addEventListener("canplay", handleCanPlay);
-      audioRef.current.addEventListener("ended", handleEnded);
-    }
-    return () => {
-      audioRef.current?.removeEventListener("canplay", handleCanPlay);
-      audioRef.current?.addEventListener("ended", handleEnded);
-      audioRef.current?.pause();
 
+    // Store audio element in a local variable to avoid ref issues
+    const currentAudio = audioRef.current;
+    
+    if (currentAudio) {
+      currentAudio.src = audioLink;
+      currentAudio.addEventListener("canplay", handleCanPlay);
+      currentAudio.addEventListener("ended", handleEnded);
+    }
+
+    return () => {
+      // Use the local reference to ensure consistency
+      currentAudio?.removeEventListener("canplay", handleCanPlay);
+      currentAudio?.removeEventListener("ended", handleEnded);
+      currentAudio?.pause();
       dispatch(setIsPlaying(false));
     };
-  }, [audioLink]);
+  }, [audioLink, dispatch]);
+
   React.useEffect(() => {
-    if (audioRef.current) {
-      // Play audio
+    const currentAudio = audioRef.current;
+    if (currentAudio) {
       if (isPlaying) {
-        audioRef.current.play();
-      }
-      // PauseAudio
-      if (!isPlaying) {
-        audioRef.current.pause();
+        currentAudio.play();
+      } else {
+        currentAudio.pause();
       }
     }
   }, [isPlaying]);

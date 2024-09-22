@@ -115,7 +115,7 @@ const AuthForm = () => {
             autoClose: 2000,
           });
         } else if (isTeam) {
-          router.replace("/controlPanel/team");
+          router.replace("/team");
           return toast(`Welcome ${user} 🎉🎊`, {
             position: "bottom-left",
             hideProgressBar: false,

@@ -8,7 +8,6 @@ import {
   setIsLoading,
   setIsPlaying,
   setRequestedTextAudio,
-  setRequestedVoiceOver,
 } from "@/redux/reducers";
 import { logoColor } from "@/theme";
 import { CSSObject } from "@emotion/react";
@@ -22,16 +21,16 @@ import {
 } from "@mui/material";
 import React from "react";
 import { GiCheckMark } from "react-icons/gi";
-import { IoPlay, IoPause } from "react-icons/io5";
+import { IoPlay } from "react-icons/io5";
 import { Bars } from "react-loader-spinner";
 import Flag from "react-world-flags";
 
-interface SOUNDCARDPROPS extends SOUNDCARD {
+interface SoundCardProps extends SOUNDCARD {
   sx?: CSSObject;
   pickVoice?: boolean;
 }
 
-const SoundCard = ({
+const SoundCard: React.FC<SoundCardProps> = ({
   category,
   code,
   lang,
@@ -42,18 +41,16 @@ const SoundCard = ({
   audio,
   id,
   audioId,
-}: SOUNDCARDPROPS) => {
+}) => {
   const dispatch = useAppDispatch();
-  const requestedVoiceOver = useAppSelector(
-    (state) => state.requestedVoiceOver
-  );
+  const requestedVoiceOver = useAppSelector((state) => state.requestedVoiceOver);
   const audioPlayer = useAppSelector((state) => state.audioPlayer);
   const [hovered, setHovered] = React.useState(false);
-
   const [isSelected, setIsSelected] = React.useState(false);
 
   const { audiosSelected } = requestedVoiceOver;
   const { isPlaying, audioId: playerAudioId, isLoading } = audioPlayer;
+
   const handlePlayPause = () => {
     if (playerAudioId !== audioId) {
       dispatch(setIsLoading(true));
@@ -65,21 +62,13 @@ const SoundCard = ({
     }
   };
 
-  // Select Voice Card for Client Requested Text
-  const handleSelectVoice = () =>
-    dispatch(setRequestedTextAudio({ audio, audioId }));
-
-  const handleRemoveSoundCard = () =>
-    dispatch(removeSoundCard({ audio, audioId }));
+  const handleSelectVoice = () => dispatch(setRequestedTextAudio({ audio, audioId }));
+  const handleRemoveSoundCard = () => dispatch(removeSoundCard({ audio, audioId }));
 
   React.useEffect(() => {
-    const fact = audiosSelected.find((el) => el.audioId === audioId);
-    if (fact) {
-      setIsSelected(true);
-    } else {
-      setIsSelected(false);
-    }
-  }, [audiosSelected]);
+    const fact = audiosSelected.some((el) => el.audioId === audioId);
+    setIsSelected(fact);
+  }, [audiosSelected, audioId]);
 
   return (
     <Paper
@@ -99,9 +88,9 @@ const SoundCard = ({
       onMouseLeave={() => setHovered(false)}
     >
       <Stack
-        flexDirection={"row"}
-        alignItems={"center"}
-        justifyContent={"space-between"}
+        flexDirection="row"
+        alignItems="center"
+        justifyContent="space-between"
         paddingLeft={1}
         paddingRight={1}
         flex={1}
@@ -111,7 +100,7 @@ const SoundCard = ({
           sx={{
             width: 48,
             height: 48,
-            borderRadius: 50,
+            borderRadius: "50%",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -120,22 +109,17 @@ const SoundCard = ({
         >
           {human}
         </Paper>
-        <Stack flex={1} flexDirection={"column"}>
-          <Typography ml={1} textAlign="center">
-            {category}
-          </Typography>
-
+        <Stack flex={1} flexDirection="column">
+          <Typography ml={1} textAlign="center">{category}</Typography>
           <Stack
-            flexDirection={"row"}
-            alignItems={"center"}
-            justifyContent={"space-between"}
+            flexDirection="row"
+            alignItems="center"
+            justifyContent="space-between"
             paddingLeft={1}
             paddingRight={1}
           >
             <Paper variant="outlined" sx={{ paddingLeft: 1, paddingRight: 1 }}>
-              <Typography fontSize={10} fontWeight={0}>
-                {language}
-              </Typography>
+              <Typography fontSize={10}>{language}</Typography>
             </Paper>
             <Paper
               variant="outlined"
@@ -148,9 +132,7 @@ const SoundCard = ({
                 gap: 1,
               }}
             >
-              <Typography fontSize={10} fontWeight={0}>
-                {lang}
-              </Typography>
+              <Typography fontSize={10}>{lang}</Typography>
               <Flag code={code} height={10} width={10} />
             </Paper>
           </Stack>
@@ -159,53 +141,27 @@ const SoundCard = ({
           {audioId === playerAudioId && isLoading ? (
             <CircularProgress size={14} />
           ) : audioId === playerAudioId && isPlaying ? (
-            <Bars
-              height="20"
-              width="15"
-              color={logoColor}
-              ariaLabel="bars-loading"
-              wrapperStyle={{}}
-              visible={true}
-            />
+            <Bars height="20" width="15" color={logoColor} ariaLabel="bars-loading" />
           ) : (
             <IoPlay fill="#303030" />
           )}
         </IconButton>
       </Stack>
-      {/* Match Audio id with the voice Card Id */}
-      {isSelected ? (
-        <Button
-          variant="contained"
-          fullWidth
-          color="primary"
-          sx={{
-            marginTop: "auto",
-            borderRadius: 0,
-            height: 20,
-            textTransform: "none",
-            display: pickVoice === undefined ? "flex" : "none",
-          }}
-          endIcon={<GiCheckMark />}
-          onClick={handleRemoveSoundCard}
-        >
-          Selected Voice
-        </Button>
-      ) : (
-        <Button
-          variant="contained"
-          fullWidth
-          sx={{
-            marginTop: "auto",
-            borderRadius: 0,
-            height: 20,
-            textTransform: "none",
-            display: pickVoice === undefined ? "flex" : "none",
-          }}
-          onClick={handleSelectVoice}
-        >
-          Select Voice
-        </Button>
-      )}
+      <Button
+        variant="contained"
+        fullWidth
+        sx={{
+          marginTop: "auto",
+          borderRadius: 0,
+          height: 20,
+          textTransform: "none",
+          display: pickVoice === undefined ? "flex" : "none",
+        }}
+        endIcon={isSelected ? <GiCheckMark /> : undefined}
+        onClick={isSelected ? handleRemoveSoundCard : handleSelectVoice}
+      >
+        {isSelected ? "Selected Voice" : "Select Voice"}
+      </Button>
     </Paper>
   );
 };

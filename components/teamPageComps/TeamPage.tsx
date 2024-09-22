@@ -38,7 +38,7 @@ const TeamPage = () => {
   }, [clientRequests]);
 
   return (
-    <Stack gap={2}>
+    <Stack gap={2} padding={4}>
       <MemberTaskTable />
       <MemberTaskView />
     </Stack>

@@ -1,8 +1,8 @@
 "use client";
 
 import { auth } from "@/firebase";
-import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-
+import { useAppSelector } from "@/redux/hooks";
+import { useRouter } from "next/navigation";
 import {
   Avatar,
   Box,
@@ -17,7 +17,7 @@ import { signOut } from "firebase/auth";
 import React from "react";
 
 const UserAvatar = () => {
-  const dispatch = useAppDispatch();
+  const router = useRouter();
   const userUI = useAppSelector((state) => state.user);
 
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(
@@ -67,7 +67,10 @@ const UserAvatar = () => {
             <MenuItem
               key={setting}
               onClick={handleCloseUserMenu}
-              onClickCapture={() => signOut(auth)}
+              onClickCapture={async () => {
+                router.replace("/");
+                await signOut(auth);
+              }}
             >
               <Typography textAlign="center">{setting}</Typography>
             </MenuItem>

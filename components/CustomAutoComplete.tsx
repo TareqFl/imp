@@ -1,19 +1,10 @@
 import * as React from "react";
 import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
-import CircularProgress from "@mui/material/CircularProgress";
-import { Box, Button, IconButton, Stack } from "@mui/material";
+import { Box, IconButton, Stack } from "@mui/material";
 import { AutoCompleteData, InputName } from "@/const";
-import { MdClear, MdOutlineClear } from "react-icons/md";
+import { MdOutlineClear } from "react-icons/md";
 import { VscDebugRestart } from "react-icons/vsc";
-
-function sleep(duration: number): Promise<void> {
-  return new Promise<void>((resolve) => {
-    setTimeout(() => {
-      resolve();
-    }, duration);
-  });
-}
 
 export default function CustomAutoComplete({
   label,
@@ -47,18 +38,11 @@ export default function CustomAutoComplete({
   clearField?: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
-  const [options, setOptions] = React.useState<typeof data>([]);
-  const [loading, setLoading] = React.useState(false);
+  const [options, setOptions] = React.useState<Array<AutoCompleteData>>(data);
   const [value, setValue] = React.useState<AutoCompleteData | null>(null);
 
   const handleOpen = () => {
     setOpen(true);
-    // (async () => {
-    //   setLoading(true);
-    //   await sleep(1e3);
-    //   setLoading(false);
-
-    // })();
     setOptions([...data]);
   };
 
@@ -66,39 +50,37 @@ export default function CustomAutoComplete({
     setOpen(false);
     setOptions([]);
   };
+
   const handleClearField = () => {
-    setValue(null); // Reset the Autocomplete value
-    onChange(null); // Call onChange to reset parent state if needed
+    setValue(null);
+    onChange(null);
   };
+
   const handleResetButton = () => {
     if (originalValue) {
-      const original = data.filter((el) => el.title === originalValue)[0];
+      const original = data.find((el) => el.title === originalValue) || null;
       setValue(original);
       onChange(original);
     }
   };
 
-  // clear field
   React.useEffect(() => {
-    setValue(null);
-    onChange(null);
-  }, [clearField]);
+    if (clearField) {
+      setValue(null);
+      onChange(null);
+    }
+  }, [clearField, onChange]);
 
-  // reset to orignal doc value
   React.useEffect(() => {
     if (originalValue) {
-      const original = data.filter((el) => el.title === originalValue)[0];
+      const original = data.find((el) => el.title === originalValue) || null;
       setValue(original);
     }
-  }, [resetToOriginal]);
+  }, [resetToOriginal, originalValue, data]);
+
   return (
     <Box>
-      <Stack
-        direction={"row"}
-        flex={1}
-        alignItems={"center"}
-        justifyContent="space-between"
-      >
+      <Stack direction="row" alignItems="center" justifyContent="space-between">
         <Autocomplete
           sx={{ width: !fullWidth && width ? width : undefined }}
           open={open}
@@ -109,7 +91,6 @@ export default function CustomAutoComplete({
           isOptionEqualToValue={(option, value) => option.title === value.title}
           getOptionLabel={(option) => option.title}
           options={options}
-          loading={loading}
           fullWidth={fullWidth}
           clearOnEscape
           onChange={(_e, newValue) => {
@@ -117,47 +98,25 @@ export default function CustomAutoComplete({
             onChange(newValue);
           }}
           renderInput={(params) => (
-            <TextField
-              {...params}
-              label={label}
-              helperText={helperText}
-              // @ts-ignore
-              // slotProps={{
-              //   input: {
-              //     ...params.InputProps,
-              //     endAdornment: (
-              //       <React.Fragment>
-              //         {loading ? (
-              //           <CircularProgress color="inherit" size={20} />
-              //         ) : null}
-              //         {params.InputProps.endAdornment}
-              //       </React.Fragment>
-              //     ),
-              //   },
-              // }}
-            />
+            <TextField {...params} label={label} helperText={helperText} />
           )}
         />
         {resetButton && (
-          <React.Fragment>
-            <IconButton onClick={handleResetButton}>
-              <VscDebugRestart />
-            </IconButton>
-          </React.Fragment>
+          <IconButton onClick={handleResetButton}>
+            <VscDebugRestart />
+          </IconButton>
         )}
         {clearButton && (
-          <React.Fragment>
-            <IconButton onClick={handleClearField}>
-              <MdOutlineClear />
-            </IconButton>
-          </React.Fragment>
+          <IconButton onClick={handleClearField}>
+            <MdOutlineClear />
+          </IconButton>
         )}
       </Stack>
       <Stack
-        flexDirection={"row"}
-        flexWrap={"wrap"}
-        alignItems={"center"}
-        justifyContent={"start"}
+        flexDirection="row"
+        flexWrap="wrap"
+        alignItems="center"
+        justifyContent="start"
         gap={4}
         sx={{
           height: found ? height : 0,

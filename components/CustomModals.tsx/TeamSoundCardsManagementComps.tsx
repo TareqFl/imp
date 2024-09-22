@@ -73,7 +73,7 @@ const TeamSoundCardsManagementComps = () => {
     languageCodeField: false,
   });
 
-  const { category, code, human, lang, language, name } = form;
+  const { category, code, human, lang, name } = form;
   const { id } = managementModal;
   const { categoryField, countryCodeField, languageCodeField, languageField } =
     resetForm;
@@ -120,10 +120,7 @@ const TeamSoundCardsManagementComps = () => {
       const { audio, id, ...others } = form;
       const fireStoreRef = doc(db, "soundCards", id);
       await updateDoc(fireStoreRef, { ...others });
-      // if (!fileRef.current?.files?.[0]) return;
-      // const file = fileRef.current.files[0];
-      // const audio_storage_ref = ref(storage, `audio/${id}`);
-      // await uploadBytes(audio_storage_ref, file);
+
       if (
         fileRef.current !== null &&
         fileRef.current.files &&
@@ -301,105 +298,6 @@ const TeamSoundCardsManagementComps = () => {
         resetToOriginal={languageCodeField}
         // resetButton
       />
-
-      {/* <Stack
-        flexDirection={"row"}
-        flexWrap={"wrap"}
-        alignItems={"center"}
-        justifyContent={"start"}
-        gap={4}
-        sx={{ height: open ? 100 : 0, overflowY: "auto", transition: "0.35s" }}
-      >
-        {filterMember.map(({ user }, index) => (
-          <Button
-            variant="outlined"
-            key={index}
-            onClick={() => {
-              setForm((prev) => ({ ...prev, name: user }));
-              setOpen(false);
-              setFilterMember([]);
-            }}
-          >
-            {user}
-          </Button>
-        ))}
-      </Stack>
-      <Stack direction="row" alignItems="center">
-        <TextField
-          fullWidth
-          autoComplete="off"
-          label="Category"
-          value={category}
-          onChange={(e) => {
-            const {
-              currentTarget: { value },
-            } = e;
-            setForm((prev) => ({ ...prev, category: value }));
-          }}
-        />
-        <IconButton
-          disabled={category === initialCard.category}
-          onClick={() =>
-            setForm((prev) => ({ ...prev, category: initialCard.category }))
-          }
-        >
-          <RestartAlt />
-        </IconButton>
-      </Stack>
-      <Stack direction="row" alignItems="center">
-        <TextField
-          fullWidth
-          label="Country Code LB-US-CA"
-          value={code}
-          onChange={(e) =>
-            setForm((prev) => ({ ...prev, code: e.target.value }))
-          }
-        />
-        <IconButton
-          disabled={code === initialCard.code}
-          onClick={() =>
-            setForm((prev) => ({ ...prev, code: initialCard.code }))
-          }
-        >
-          <RestartAlt />
-        </IconButton>
-      </Stack>
-      <Stack direction="row" alignItems="center">
-        <TextField
-          fullWidth
-          label="Language"
-          value={language}
-          onChange={(e) =>
-            setForm((prev) => ({ ...prev, language: e.target.value }))
-          }
-        />
-        <IconButton
-          disabled={language === initialCard.language}
-          onClick={() =>
-            setForm((prev) => ({ ...prev, language: initialCard.language }))
-          }
-        >
-          <RestartAlt />
-        </IconButton>
-      </Stack>
-      <Stack direction="row" alignItems="center">
-        <TextField
-          fullWidth
-          label="Language Code AR-EN-FR"
-          value={lang}
-          onChange={(e) =>
-            setForm((prev) => ({ ...prev, lang: e.target.value }))
-          }
-        />
-        <IconButton
-          disabled={lang === initialCard.lang}
-          onClick={() =>
-            setForm((prev) => ({ ...prev, lang: initialCard.lang }))
-          }
-        >
-          <RestartAlt />
-        </IconButton>
-      </Stack> */}
 
       <FormGroup sx={{ flexDirection: "row" }}>
         <FormControlLabel

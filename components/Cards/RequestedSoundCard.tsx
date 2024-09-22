@@ -50,7 +50,7 @@ const RequestedSoundCard = ({
     if (foundCard) {
       setSoundCard(foundCard);
     }
-  }, []);
+  }, [audioId, allCards]);
 
   const handlePlayPause = () => {
     if (playerAudioId !== audioId) {

@@ -312,6 +312,9 @@ const memberTasksSlice = createSlice({
       note: "",
       theme: "",
       id: "",
+      updatedText: "",
+      updatedNote: "",
+      progress :"Pending"
     },
   },
   reducers: {
@@ -329,16 +332,28 @@ const memberTasksSlice = createSlice({
       taskView.note = payload.note;
       taskView.theme = payload.theme;
       taskView.id = payload.id;
+      taskView.updatedText = payload.text;
+      taskView.updatedNote = payload.note;
+      taskView.progress = payload.progress
       // taskView.approved = payload.approved
+    },
+    setUpdateText_Note: (
+      state,
+      action: PayloadAction<{ updatedText: string; updatedNote: string }>
+    ) => {
+      const {
+        payload: { updatedNote, updatedText },
+      } = action;
+      state.taskView.updatedNote = updatedNote;
+      state.taskView.updatedText = updatedText;
     },
   },
 });
 
-export const { setMemberTasks, viewMemberTask } = memberTasksSlice.actions;
+export const { setMemberTasks, viewMemberTask,setUpdateText_Note } = memberTasksSlice.actions;
 export const memberTasks = memberTasksSlice.reducer;
 
 const viewedTableDoc: RecieveRequestedText = {
-
   assignedTo: [""],
   client: "",
   id: "",
