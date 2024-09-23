@@ -31,7 +31,8 @@ const CategoryAndSettingsForm = () => {
       case "Category":
         setFields((prev) => ({
           ...prev,
-          category: value[0].toUpperCase() + value.slice(1),
+          category:
+            value.length > 0 ? value[0].toUpperCase() + value.slice(1) : value,
         }));
         break;
       case "Country Code LB-US":
@@ -40,7 +41,7 @@ const CategoryAndSettingsForm = () => {
       case "Language":
         setFields((prev) => ({
           ...prev,
-          language: value[0].toUpperCase() + value.slice(1),
+          language:  value.length > 0 ? value[0].toUpperCase() + value.slice(1) : value,
         }));
         break;
       case "Language Code":
@@ -50,7 +51,7 @@ const CategoryAndSettingsForm = () => {
       case "Event Type":
         setFields((prev) => ({
           ...prev,
-          eventType: value[0].toUpperCase() + value.slice(1),
+          eventType:  value.length > 0 ? value[0].toUpperCase() + value.slice(1) : value,
         }));
         break;
 

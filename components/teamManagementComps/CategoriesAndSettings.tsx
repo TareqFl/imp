@@ -39,26 +39,31 @@ const CategoriesAndSettings = () => {
       id: "",
       value: "",
       pickedValue: "",
+      clearCategoryField: false,
     },
     countryCodeField: {
       id: "",
       value: "",
       pickedValue: "",
+      clearCountryCodeField: false,
     },
     languageField: {
       id: "",
       value: "",
       pickedValue: "",
+      clearLanguageField: false,
     },
     LanguageCodeField: {
       id: "",
       value: "",
       pickedValue: "",
+      clearLanguageCodeField: false,
     },
     eventTypeField: {
       id: "",
       value: "",
       pickedValue: "",
+      clearEventTypeField: false,
     },
   });
   const { category, countryCode, language, languageCode, eventTypes } =
@@ -85,6 +90,7 @@ const CategoriesAndSettings = () => {
       setfields((prev) => ({
         ...prev,
         categoryField: {
+          ...categoryField,
           id: "",
           pickedValue: "",
           value: "",
@@ -97,7 +103,7 @@ const CategoriesAndSettings = () => {
 
     setfields((prev) => ({
       ...prev,
-      categoryField: { id, value: title, pickedValue: title },
+      categoryField: { ...categoryField, id, value: title, pickedValue: title },
     }));
     setOpen((prev) => ({ ...prev, openCategory: true }));
   };
@@ -117,6 +123,7 @@ const CategoriesAndSettings = () => {
           id: "",
           pickedValue: "",
           value: "",
+          clearCategoryField: !categoryField.clearCategoryField,
         },
       }));
       setOpen((prev) => ({ ...prev, openCategory: false }));
@@ -144,6 +151,7 @@ const CategoriesAndSettings = () => {
           id: "",
           pickedValue: "",
           value: "",
+          clearCategoryField: !categoryField.clearCategoryField,
         },
       }));
       setOpen((prev) => ({ ...prev, openCategory: false }));
@@ -163,6 +171,7 @@ const CategoriesAndSettings = () => {
       setfields((prev) => ({
         ...prev,
         countryCodeField: {
+          ...countryCodeField,
           id: "",
           pickedValue: "",
           value: "",
@@ -175,7 +184,12 @@ const CategoriesAndSettings = () => {
 
     setfields((prev) => ({
       ...prev,
-      countryCodeField: { id, value: title, pickedValue: title },
+      countryCodeField: {
+        ...countryCodeField,
+        id,
+        value: title,
+        pickedValue: title,
+      },
     }));
     setOpen((prev) => ({ ...prev, openCountryCode: true }));
   };
@@ -195,6 +209,7 @@ const CategoriesAndSettings = () => {
           id: "",
           pickedValue: "",
           value: "",
+          clearCountryCodeField: !countryCodeField.clearCountryCodeField,
         },
       }));
       setOpen((prev) => ({ ...prev, openCountryCode: false }));
@@ -222,6 +237,7 @@ const CategoriesAndSettings = () => {
           id: "",
           pickedValue: "",
           value: "",
+          clearCountryCodeField: countryCodeField.clearCountryCodeField,
         },
       }));
       setOpen((prev) => ({ ...prev, openCountryCode: false }));
@@ -241,6 +257,7 @@ const CategoriesAndSettings = () => {
       setfields((prev) => ({
         ...prev,
         languageField: {
+          ...languageField,
           id: "",
           pickedValue: "",
           value: "",
@@ -253,7 +270,7 @@ const CategoriesAndSettings = () => {
 
     setfields((prev) => ({
       ...prev,
-      languageField: { id, value: title, pickedValue: title },
+      languageField: { ...languageField, id, value: title, pickedValue: title },
     }));
     setOpen((prev) => ({ ...prev, openLanguage: true }));
   };
@@ -274,6 +291,7 @@ const CategoriesAndSettings = () => {
           id: "",
           pickedValue: "",
           value: "",
+          clearLanguageField: !languageField.clearLanguageField,
         },
       }));
       setOpen((prev) => ({ ...prev, openLanguage: false }));
@@ -301,6 +319,7 @@ const CategoriesAndSettings = () => {
           id: "",
           pickedValue: "",
           value: "",
+          clearLanguageField: !languageField.clearLanguageField,
         },
       }));
       setOpen((prev) => ({ ...prev, openLanguage: false }));
@@ -320,6 +339,7 @@ const CategoriesAndSettings = () => {
       setfields((prev) => ({
         ...prev,
         LanguageCodeField: {
+          ...LanguageCodeField,
           id: "",
           pickedValue: "",
           value: "",
@@ -332,7 +352,12 @@ const CategoriesAndSettings = () => {
 
     setfields((prev) => ({
       ...prev,
-      LanguageCodeField: { id, value: title, pickedValue: title },
+      LanguageCodeField: {
+        ...LanguageCodeField,
+        id,
+        value: title,
+        pickedValue: title,
+      },
     }));
     setOpen((prev) => ({ ...prev, openLanguageCode: true }));
   };
@@ -354,6 +379,7 @@ const CategoriesAndSettings = () => {
           id: "",
           pickedValue: "",
           value: "",
+          clearLanguageCodeField: !LanguageCodeField.clearLanguageCodeField,
         },
       }));
       setOpen((prev) => ({ ...prev, openLanguageCode: false }));
@@ -381,6 +407,7 @@ const CategoriesAndSettings = () => {
           id: "",
           pickedValue: "",
           value: "",
+          clearLanguageCodeField: !LanguageCodeField.clearLanguageCodeField,
         },
       }));
       setOpen((prev) => ({ ...prev, openLanguageCode: false }));
@@ -400,6 +427,7 @@ const CategoriesAndSettings = () => {
       setfields((prev) => ({
         ...prev,
         eventTypeField: {
+          ...eventTypeField,
           id: "",
           pickedValue: "",
           value: "",
@@ -412,7 +440,12 @@ const CategoriesAndSettings = () => {
 
     setfields((prev) => ({
       ...prev,
-      eventTypeField: { id, value: title, pickedValue: title },
+      eventTypeField: {
+        ...eventTypeField,
+        id,
+        value: title,
+        pickedValue: title,
+      },
     }));
     setOpen((prev) => ({ ...prev, openEventType: true }));
   };
@@ -432,6 +465,7 @@ const CategoriesAndSettings = () => {
           id: "",
           pickedValue: "",
           value: "",
+          clearEventTypeField: !eventTypeField.clearEventTypeField,
         },
       }));
       setOpen((prev) => ({ ...prev, openEventType: false }));
@@ -459,6 +493,7 @@ const CategoriesAndSettings = () => {
           id: "",
           pickedValue: "",
           value: "",
+          clearEventTypeField: !eventTypeField.clearEventTypeField,
         },
       }));
       setOpen((prev) => ({ ...prev, openEventType: false }));
@@ -481,6 +516,7 @@ const CategoriesAndSettings = () => {
         onChange={handleCategory}
         found={openCategory}
         height={100}
+        clearField={categoryField.clearCategoryField}
       >
         <TextField
           label="Update Category"
@@ -525,6 +561,7 @@ const CategoriesAndSettings = () => {
         onChange={handleCountryCode}
         found={openCountryCode}
         height={100}
+        clearField={countryCodeField.clearCountryCodeField}
       >
         <TextField
           label="Update Country Code"
@@ -570,6 +607,7 @@ const CategoriesAndSettings = () => {
         onChange={handleLanguage}
         found={openLanguage}
         height={100}
+        clearField={languageField.clearLanguageField}
       >
         <TextField
           label={"Update Lanugage"}
@@ -620,6 +658,7 @@ const CategoriesAndSettings = () => {
         onChange={handleLanguageCode}
         found={openLanguageCode}
         height={100}
+        clearField={LanguageCodeField.clearLanguageCodeField}
       >
         <TextField
           label={"Update Lanugage Code"}
@@ -664,6 +703,7 @@ const CategoriesAndSettings = () => {
         onChange={handleEventType}
         found={openEventType}
         height={100}
+        clearField={eventTypeField.clearEventTypeField}
       >
         <TextField
           label={"Update Event Type"}
