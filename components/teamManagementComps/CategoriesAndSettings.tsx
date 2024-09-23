@@ -1,23 +1,10 @@
 import { Button, Stack, TextField } from "@mui/material";
 import React from "react";
-import SearchField from "../SearchField";
 import { useAppSelector } from "@/redux/hooks";
 import CategoryAndSettingsForm from "./CategoryAndSettingsForm";
-import {
-  AutoCompleteData,
-  CategoriesType,
-  CountriesCodeType,
-  InputName,
-  LanguagesType,
-} from "@/const";
+import { AutoCompleteData } from "@/const";
 
-import {
-  addDoc,
-  collection,
-  deleteDoc,
-  doc,
-  updateDoc,
-} from "firebase/firestore";
+import { deleteDoc, doc, updateDoc } from "firebase/firestore";
 import { db } from "@/firebase";
 import { toast } from "react-toastify";
 import CustomAutoComplete from "../CustomAutoComplete";
