@@ -115,7 +115,7 @@ const CustomContainer = () => {
           admins.push(data.email);
         }
       });
-      await fetch("/api/mail/newRequest", {
+      await fetch("/api/mail", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -123,6 +123,7 @@ const CustomContainer = () => {
         body: JSON.stringify({
           to: admins,
           text: `Hello theres a new Client Request \nRequest ID: ${id}`,
+          subject: "IMP Studio New Client Request",
         }),
       });
 

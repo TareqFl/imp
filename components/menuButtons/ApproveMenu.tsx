@@ -95,12 +95,16 @@ export default function ApproveMenu({
           }
         }
 
-        await fetch("/api/mail/newTask", {
+        await fetch("/api/mail", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ to, text:`New Task!, \nTask ID: ${requestId}` }),
+          body: JSON.stringify({
+            to,
+            text: `New Task!, \nTask ID: ${requestId}`,
+            subject: "IMP Studio New Task",
+          }),
         });
       }
       if (v === "On Hold") {

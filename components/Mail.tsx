@@ -1,88 +1,52 @@
 "use client";
-import { testMail } from "@/actions";
-import { Box, Typography } from "@mui/material";
-import React, { useEffect, useRef } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import React, { useState } from "react";
 
-const Mail = () => {
-  type FormState = {
-    message: string;
-    error: string | undefined;
+export default function AudioForm() {
+  const [audioFile, setAudioFile] = useState<File | null>(null);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      setAudioFile(e.target.files[0]);
+    }
   };
 
-  const initialState = {
-    message: "",
-    error: undefined,
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!audioFile) return;
+
+    const formData = new FormData();
+    formData.append("to", JSON.stringify(["tareq.fleyfel@gmail.com"]));
+    formData.append("subject", "Mail Subject");
+    formData.append("text", "Some Text");
+    formData.append("audio", audioFile);
+
+    await fetch("/api/mail/attach", {
+      method: "POST",
+      body: formData,
+    });
   };
-
-  async function submitFormAction(
-    prevState: FormState,
-    formData: FormData
-  ): Promise<FormState> {
-    try {
-      const response = await fetch("/api/mail", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await response.json();
-
-      alert(data);
-      const msg: FormState = { message: "success", error: undefined };
-      return msg;
-    } catch (error) {
-      const { message,name,cause,stack} = error as Error
-      
-      alert(message);
-      return { error: "Something went wrong", message } as FormState;
-    }
-  }
-
-  const formRef = useRef<HTMLFormElement>(null);
-  const [formState, formAction] = useFormState(submitFormAction, initialState);
-
-  function SubmitButton() {
-    const { pending } = useFormStatus();
-    return (
-      <button type="submit" disabled={pending}>
-        {pending ? "Submitting..." : "Submit"}
-      </button>
-    );
-  }
-
-  useEffect(() => {
-    if (formState.message === "success") {
-      formRef.current?.reset();
-    }
-  }, [formState.message]);
 
   return (
-    <Box
-      sx={{
-        form: {
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 4,
-          paddingTop: "25%",
-        },
-      }}
-    >
-      <form ref={formRef} action={formAction}>
-        {formState.message === "success" && (
-          <>
-            <Typography variant="body2">
-              Message was sent succussfully!
-            </Typography>
-          </>
-        )}
-        <input name="text" />
-        <input type="file" name="attachment" multiple={false} accept=".mp3"/>
-        <SubmitButton />
+    <React.Fragment>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="file"
+          accept="audio/*"
+          onChange={handleFileChange}
+          multiple={false}
+        />
+        <button type="submit">Send Audio</button>
       </form>
-    </Box>
+      <button
+        onClick={async () => {
+          const response = await fetch("/api/tracker?id=1234");
+          const data = await response.json();
+          console.log(data);
+        }}
+      >
+        Tracker
+      </button>
+    </React.Fragment>
   );
-};
-
-export default Mail;
+}

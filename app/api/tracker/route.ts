@@ -1,3 +1,4 @@
+import { NextRequest } from "next/server";
 import nodemailer from "nodemailer";
 import SMTPTransport from "nodemailer/lib/smtp-transport";
 
@@ -16,18 +17,18 @@ const transport = nodemailer.createTransport({
   },
 } as SMTPTransport.Options);
 
-export async function POST(request: Request) {
+export async function GET(request: NextRequest) {
   try {
-    const { to, text }: { to: Array<string>; text: string } =
-      await request.json();
-
-    const result = await transport.sendMail({
+    const searchParams = request.nextUrl.searchParams;
+    const id = searchParams.get("id");
+    const date = new Date().toLocaleString();
+    await transport.sendMail({
       from: process.env.G_mail,
-      to,
-      subject: "IMP Studio New Task",
-      text,
+      to: ["tareq.fleyfel@gmail.com"],
+      subject: `Your Client has opened the mail refID:${id}`,
+      text: `Mail with ID:${id} has been opened\n DATE OPENED: ${date}`,
     });
-    return Response.json(result.accepted);
+    return Response.json({ message: `Gmail with ID:${id} has been opened` });
   } catch (error) {
     const err = error as Error;
     const { message } = err;

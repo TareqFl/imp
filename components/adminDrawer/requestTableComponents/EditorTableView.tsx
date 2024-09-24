@@ -43,14 +43,15 @@ const EditorTableView = ({
           type: "success",
         });
       } else {
-        await fetch("/api/mail/newRequest", {
+        await fetch("/api/mail", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
             to: [member.email],
-            text: `New Edit Task \nTask ID: ${requestId}`,
+            text: `New Text Edit Text Task \nTask ID: ${requestId}`,
+            subject: "IMP Studio New Edit Task",
           }),
         });
       }

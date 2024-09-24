@@ -1,5 +1,4 @@
 import nodemailer from "nodemailer";
-import Mail, { Attachment } from "nodemailer/lib/mailer";
 import SMTPTransport from "nodemailer/lib/smtp-transport";
 
 const transport = nodemailer.createTransport({
@@ -17,65 +16,22 @@ const transport = nodemailer.createTransport({
   },
 } as SMTPTransport.Options);
 
-type SendEmailTo = {
-  from: Mail.Address;
-  to: Array<Mail.Address>;
-  subject: string;
-  message: string;
-  attachments: Array<Attachment>;
-};
-
-const sendEmail = async (msg: SendEmailTo) => {
-  const { from, subject, message, to, attachments } = msg;
-  return await transport.sendMail({
-    from,
-    to,
-    subject,
-    // html:message,
-    text: message,
-    attachments,
-  });
-};
-
 export async function POST(request: Request) {
-  const formData = await request.formData();
-  const name = formData.get("name");
-  const attachment = formData.get("attachment") as File;
-
-  const sender = {
-    name: "Internation Media P",
-    address: "tareq.fleyfel@gmail.com",
-  };
-
-  const receipient = [
-    {
-      name: "John Doe",
-      address: "tareq.fleyfel@gmail.com",
-    },
-  ];
-
   try {
-    const arrayBuffer = await attachment.arrayBuffer();
-    const content = Buffer.from(arrayBuffer);
-    const result = await sendEmail({
-      from: sender,
-      to: receipient,
-      subject: "Welcome to nodemailer",
-      message: "lablabbslasdladblaks",
-      attachments: [
-        {
-          filename: attachment.name,
-          contentType: attachment.type,
-          // content,
-          content:
-            "https://raw.githubusercontent.com/TareqFl/samples_data/main/Podcast.wav",
-        },
-      ],
+    const {
+      to,
+      text,
+      subject,
+    }: { to: Array<string>; text: string; subject: string } =
+      await request.json();
+
+    const result = await transport.sendMail({
+      from: process.env.G_mail,
+      to,
+      subject,
+      text,
     });
-
-    // return Response.json(result.accepted);
-
-  
+    return Response.json(result.accepted);
   } catch (error) {
     const err = error as Error;
     const { message } = err;
