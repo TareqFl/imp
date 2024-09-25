@@ -704,7 +704,10 @@ const CategoriesAndSettings = () => {
               ...prev,
               eventTypeField: {
                 ...eventTypeField,
-                value: value.toUpperCase(),
+                value:
+                  value.length > 0
+                    ? value[0].toLocaleUpperCase() + value.slice(1)
+                    : value,
               },
             }));
           }}

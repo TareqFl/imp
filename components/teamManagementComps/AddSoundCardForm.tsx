@@ -92,6 +92,8 @@ const AddSoundCardForm = () => {
     }
   };
 
+  React.useEffect(() => {}, [form]);
+
   return (
     <Stack flex={1} gap={1}>
       <Typography variant="body1">Add a new sound card</Typography>
@@ -101,11 +103,16 @@ const AddSoundCardForm = () => {
         label="Member Name"
         onChange={(value) => {
           if (!value) return setForm((prev) => ({ ...prev, name: "" }));
-
-          setForm((prev) => ({
-            ...prev,
-            name: value.title,
-          }));
+          for (const el of team) {
+            if (el.user === value.title) {
+              setForm((prev) => ({
+                ...prev,
+                human: el.human,
+                name: value.title,
+              }));
+              break;
+            }
+          }
         }}
         height={100}
         fullWidth
