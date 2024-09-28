@@ -32,6 +32,7 @@ import {
 import { AddUserType, AuthFormType } from "@/const";
 import { toast } from "react-toastify";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { validateEmail } from "@/helper";
 
 const RepeatedButton = ({
   icon,
@@ -73,7 +74,10 @@ const AuthForm = () => {
   const [showPassword, setShowPassword] = React.useState(false);
   const [form, setForm] = useState<AddUserType>(initialState);
   const { email, password, user, isClient } = form;
-  const [loading, setIsLoading] = React.useState(false);
+  const [emailValidation, setEmailValidation] = React.useState({
+    warningText: "",
+    isVerified: false,
+  });
 
   // signIn/register using google provider
   const handleGoogle = async () => {
@@ -181,6 +185,14 @@ const AuthForm = () => {
 
   // Register with email and password
   const handleEmailAndPassword = async () => {
+    const validation = validateEmail(form.email);
+    // Validation email
+    if (!validation)
+      return setEmailValidation({
+        warningText: "Please enter a valid email: user@example.com",
+        isVerified: true,
+      });
+
     try {
       const docRef = doc(db, "members", email);
       const docSnap = await getDoc(docRef);
@@ -370,11 +382,14 @@ const AuthForm = () => {
           name="email"
           type="email"
           value={email}
-          onChange={(e) =>
-            setForm((prev) => ({ ...prev, email: e.target.value }))
-          }
+          onChange={(e) => {
+            setEmailValidation({ isVerified: false, warningText: "" });
+            setForm((prev) => ({ ...prev, email: e.target.value }));
+          }}
           label={"Email"}
           fullWidth
+          helperText={emailValidation.warningText}
+          error={emailValidation.isVerified}
         />
         <Stack
           direction={"row"}

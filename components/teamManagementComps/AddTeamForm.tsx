@@ -1,5 +1,6 @@
 import { AddTeamMember } from "@/const";
 import { db } from "@/firebase";
+import { validateEmail } from "@/helper";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import {
   Box,
@@ -13,6 +14,7 @@ import {
   FormLabel,
   IconButton,
   InputAdornment,
+  InputLabel,
   OutlinedInput,
   Stack,
   TextField,
@@ -37,19 +39,66 @@ const AddTeamForm = () => {
   const [showPassword, setShowPassword] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
   const [form, setForm] = React.useState<AddTeamMember>(initialState);
+  const [formValidation, setFormValidation] = React.useState({
+    userValidation: {
+      userValidationText: "",
+      userValidationBool: false,
+    },
+    emailValidation: {
+      emailValidationText: "",
+      emailValidationBool: false,
+    },
+    passwordValidation: {
+      passwordValidationText: "",
+      passwordValidationBool: false,
+    },
+  });
+
   const { id, ...others } = form;
   const { email, isAdmin, isTeam, user, password, human, isEditor } = others;
-
+  const {
+    emailValidation: { emailValidationBool, emailValidationText },
+    passwordValidation: { passwordValidationBool, passwordValidationText },
+    userValidation: { userValidationBool, userValidationText },
+  } = formValidation;
   React.useEffect(() => {}, [form]);
 
   const handleSubmit = async () => {
     try {
-      if (user === "" || email === "" || password === "")
-        return toast("Empty Fields", {
-          theme: "colored",
-          type: "error",
-          position: "bottom-left",
-        });
+      if (user === "")
+        return setFormValidation((prev) => ({
+          ...prev,
+          userValidation: {
+            userValidationText: "Please enter a username",
+            userValidationBool: true,
+          },
+        }));
+      const validation = validateEmail(form.email);
+      // Email Validation
+      if (!validation)
+        return setFormValidation((prev) => ({
+          ...prev,
+          emailValidation: {
+            emailValidationBool: true,
+            emailValidationText: "Please enter a valid email: user@example.com",
+          },
+        }));
+      if (email === "")
+        return setFormValidation((prev) => ({
+          ...prev,
+          emailValidation: {
+            emailValidationBool: true,
+            emailValidationText: "Please enter a email",
+          },
+        }));
+      if (password === "")
+        return setFormValidation((prev) => ({
+          ...prev,
+          passwordValidation: {
+            passwordValidationBool: true,
+            passwordValidationText: "Please enter a password",
+          },
+        }));
 
       setIsLoading(true);
       const docRef = doc(db, "members", email);
@@ -80,40 +129,81 @@ const AddTeamForm = () => {
       <TextField
         label="Username"
         value={user}
-        onChange={(e) => setForm((prev) => ({ ...prev, user: e.target.value }))}
+        onChange={(e) => {
+          setFormValidation((prev) => ({
+            ...prev,
+            userValidation: {
+              userValidationBool: false,
+              userValidationText: "",
+            },
+          }));
+          setForm((prev) => ({ ...prev, user: e.target.value }));
+        }}
+        helperText={userValidationText}
+        error={userValidationBool}
       />
 
       <TextField
         label="Email"
         type="email"
         value={email}
-        onChange={(e) =>
-          setForm((prev) => ({ ...prev, email: e.target.value }))
-        }
+        onChange={(e) => {
+          setFormValidation((prev) => ({
+            ...prev,
+            emailValidation: {
+              emailValidationText: "",
+              emailValidationBool: false,
+            },
+          }));
+          setForm((prev) => ({ ...prev, email: e.target.value }));
+        }}
+        helperText={emailValidationText}
+        error={emailValidationBool}
       />
 
-      <OutlinedInput
-        id="outlined-adornment-password"
-        type={showPassword ? "text" : "password"}
-        placeholder="Enter you password"
-        fullWidth
-        value={password}
-        onChange={(e) =>
-          setForm((prev) => ({ ...prev, password: e.target.value }))
-        }
-        endAdornment={
-          <InputAdornment position="end">
-            <IconButton
-              aria-label="toggle password visibility"
-              onClick={() => setShowPassword((prev) => !prev)}
-              onMouseDown={handleMouseDownPassword}
-              edge="end"
-            >
-              {showPassword ? <Visibility /> : <VisibilityOff />}
-            </IconButton>
-          </InputAdornment>
-        }
-      />
+      <FormControl variant="outlined">
+        <InputLabel variant="filled" htmlFor="accountId">
+          Enter you password
+        </InputLabel>
+        <OutlinedInput
+          id="outlined-adornment-password"
+          type={showPassword ? "text" : "password"}
+          fullWidth
+          value={password}
+          error={passwordValidationBool}
+          onChange={(e) => {
+            setFormValidation((prev) => ({
+              ...prev,
+              passwordValidation: {
+                passwordValidationBool: false,
+                passwordValidationText: "",
+              },
+            }));
+            setForm((prev) => ({ ...prev, password: e.target.value }));
+          }}
+          endAdornment={
+            <InputAdornment position="end">
+              <IconButton
+                aria-label="toggle password visibility"
+                onClick={() => setShowPassword((prev) => !prev)}
+                onMouseDown={handleMouseDownPassword}
+                edge="end"
+              >
+                {showPassword ? <Visibility /> : <VisibilityOff />}
+              </IconButton>
+            </InputAdornment>
+          }
+        />
+        {/* {!!accountId.error && (
+    <FormHelperText error id="accountId-error">
+      {accountId.error}
+    </FormHelperText>
+  )} */}
+
+        <FormHelperText error={passwordValidationBool} id="accountId-error">
+          {passwordValidationText}
+        </FormHelperText>
+      </FormControl>
 
       <Stack flexDirection={"row"} gap={4}>
         <FormControl>
