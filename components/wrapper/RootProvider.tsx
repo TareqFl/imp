@@ -15,16 +15,18 @@ import {
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
+  changeTheme,
   GenSoundCards,
   setEventType,
   setLanugage,
   signInUser,
   signOutUser,
 } from "@/redux/reducers";
-import CustomSnackBar from "./snackBars/CustomSnackBar";
+
 import { onAuthStateChanged, User } from "firebase/auth";
 import { auth, db } from "@/firebase";
 import { collection, doc, getDoc, onSnapshot } from "firebase/firestore";
+import CustomSnackBar from "../snackBars/CustomSnackBar";
 
 export default function RootProvider({
   children,
@@ -39,7 +41,7 @@ export default function RootProvider({
 
   const darkTheme = createTheme({
     palette: {
-      mode: pathname === "/" ? "light" : mode ? "dark" : "light",
+      mode: pathname === "/" ? "light" : mode,
     },
   });
 
@@ -133,7 +135,7 @@ export default function RootProvider({
 
   React.useEffect(() => {
     (async () => {
-      if (account) {
+      if (account && pathname) {
         const docRef = doc(db, "members", account.email);
         const foundDoc = await getDoc(docRef);
         const data = foundDoc.data() as {
@@ -144,13 +146,23 @@ export default function RootProvider({
         const { isClient, isAdmin, isTeam } = data;
 
         // Handle client redirection
+        // if (isClient) {
+        //   if (
+        //     pathname?.includes("/controlPanel") ||
+        //     pathname?.includes("team")
+        //   ) {
+        //     navigate.replace("/");
+        //   }
+        //   return;
+        // }
         if (isClient) {
-          if (
-            pathname?.includes("/controlPanel") ||
-            pathname?.includes("team")
-          ) {
-            navigate.replace("/");
+          if (pathname?.includes("/")) {
+            navigate.replace("/client");
+            // dispatch(changeTheme("dark"));
+            return;
           }
+          // dispatch(changeTheme(mode));
+
           return;
         }
 

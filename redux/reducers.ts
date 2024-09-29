@@ -197,11 +197,11 @@ export const user = userSlice.reducer;
 
 const modeSlice = createSlice({
   name: "Mode",
-  initialState: false,
+  initialState: "light" as "light" | "dark",
   reducers: {
-    changeTheme: (state) => {
-      state = !state;
-      return state;
+    changeTheme: (_state, action: PayloadAction<"light" | "dark">) => {
+      const { payload } = action;
+      return payload;
     },
   },
 });

@@ -11,10 +11,9 @@ export const metadata: Metadata = {
   description: "Control Panel",
 };
 
-const TeamWrapper = dynamic(
-  () => import("@/components/teamPageComps/TeamWrapper"),
-  { ssr: false }
-);
+const TeamWrapper = dynamic(() => import("@/components/wrapper/TeamWrapper"), {
+  ssr: false,
+});
 
 export default function ControlPanelLayout({
   children,

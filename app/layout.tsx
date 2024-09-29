@@ -2,7 +2,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import ShawarmaWrap from "@/redux/ShawarmaWrap";
-import RootProvider from "@/components/RootProvider";
+import RootProvider from "@/components/wrapper/RootProvider";
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {

@@ -3,6 +3,7 @@ import Backdrop from "@mui/material/Backdrop";
 import Box from "@mui/material/Box";
 import Modal from "@mui/material/Modal";
 import Fade from "@mui/material/Fade";
+import { CSSObject } from "@mui/material";
 
 const style = {
   position: "absolute" as "absolute",
@@ -19,14 +20,14 @@ const style = {
 export default function CustomModal({
   open,
   onClose,
-  children
+  children,
+  sx,
 }: {
   open: boolean;
   onClose: () => void;
-  children:React.ReactNode
+  children: React.ReactNode;
+  sx?: CSSObject;
 }) {
-
-
   return (
     <div>
       {/* <Button onClick={handleOpen}>Open modal</Button> */}
@@ -44,9 +45,7 @@ export default function CustomModal({
         }}
       >
         <Fade in={open}>
-          <Box sx={style}>
-       {children}
-          </Box>
+          <Box sx={{ ...style, ...sx }}>{children}</Box>
         </Fade>
       </Modal>
     </div>

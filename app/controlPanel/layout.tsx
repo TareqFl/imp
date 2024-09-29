@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const ControlPanelDrawer = dynamic(
-  () => import("@/components/adminDrawer/ControlPanelDrawer"),
+  () => import("@/components/wrapper/ControlPanelDrawer"),
   { ssr: false }
 );
 

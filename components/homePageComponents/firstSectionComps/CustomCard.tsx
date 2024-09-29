@@ -4,7 +4,7 @@ import { IconButton, Paper, Stack } from "@mui/material";
 import { PlayArrow } from "@mui/icons-material";
 import Image from "next/image";
 
-export default function ActionAreaCard({ index }: { index: number }) {
+export default function CustomCard({ index }: { index: number }) {
   const [hoverMe, setHoverMe] = React.useState(false);
 
   return (

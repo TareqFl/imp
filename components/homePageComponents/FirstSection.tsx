@@ -72,7 +72,7 @@ const FirstSection = () => {
         <Grid container flex={1} spacing={2}>
           {[1, 2, 3, 4, 5, 6].map((c, i) => (
             <Grid key={i} item xs={4}>
-              <CustomCard index={i + 1} />
+              <CustomCard index={c} />
             </Grid>
           ))}
         </Grid>

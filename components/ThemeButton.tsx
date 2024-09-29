@@ -10,8 +10,14 @@ export default function ThemeButton() {
     <React.Fragment>
       <Switch
         sx={{ m: 1 }}
-        checked={mode}
-        onChange={() => dispatch(changeTheme())}
+        checked={mode === "dark" ? true : false}
+        onChange={() => {
+          if (mode === "dark") {
+            dispatch(changeTheme("light"));
+          } else {
+            dispatch(changeTheme("dark"));
+          }
+        }}
         inputProps={{ "aria-label": "controlled" }}
       />
     </React.Fragment>
