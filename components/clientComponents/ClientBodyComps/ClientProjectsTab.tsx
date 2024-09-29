@@ -1,8 +1,7 @@
 import { Stack } from "@mui/material";
 import React from "react";
 import NewProjectCard from "./NewProjectCard";
-import RecentProjectCard from "./RecentProjectCard";
-
+import RecentProjectSection from "./RecentProjectSection";
 const ClientProjectsTab = () => {
   return (
     <Stack gap={4}>
@@ -14,7 +13,7 @@ const ClientProjectsTab = () => {
           alignItems="center"
           justifyContent="space-between"
         >
-          <RecentProjectCard />
+          <RecentProjectSection />
         </Stack>
       </Stack>
     </Stack>

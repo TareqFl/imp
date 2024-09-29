@@ -2,12 +2,15 @@ import React from "react";
 
 import ClientBody from "./ClientBody";
 import ClientAppBar from "../navBar/ClientAppBar";
+import ClientPageWrapper from "../wrapper/ClientPageWrapper";
 
 const ClientPage = () => {
   return (
-    <ClientAppBar>
-      <ClientBody />
-    </ClientAppBar>
+    <ClientPageWrapper>
+      <ClientAppBar>
+        <ClientBody />
+      </ClientAppBar>
+    </ClientPageWrapper>
   );
 };
 
