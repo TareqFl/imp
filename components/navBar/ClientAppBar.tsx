@@ -21,6 +21,7 @@ import { Avatar } from "@mui/material";
 import { MdOutlineMovie } from "react-icons/md";
 import Logo from "../Logo";
 import { logoColor } from "@/theme";
+import { useAppSelector } from "@/redux/hooks";
 
 const drawerWidth = 240;
 
@@ -29,14 +30,20 @@ interface Props {
    * Injected by the documentation to work in an iframe.
    * Remove this when copying and pasting into your project.
    */
-  window?: () => Window;
+  // window?: () => Window;
   children: React.ReactNode;
 }
 
 export default function ClientAppBar(props: Props) {
-  const { window, children } = props;
+  const user = useAppSelector((state) => state.user);
+
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [isClosing, setIsClosing] = React.useState(false);
+
+  const {
+    //  window,
+    children,
+  } = props;
 
   const handleDrawerClose = () => {
     setIsClosing(true);
@@ -58,11 +65,15 @@ export default function ClientAppBar(props: Props) {
       <ListItem
         secondaryAction={
           <ListItemButton>
-            <ListItemText primary="Tareq Fleyfel" />
+            <ListItemText primary={user ? user.user : ""} />
           </ListItemButton>
         }
       >
-        <Avatar>T</Avatar>
+        <Avatar
+          src={user ? user.photoURL : ""}
+          alt="User Photo"
+          sx={{ width: 56, height: 56 }}
+        />
       </ListItem>
       <Divider />
       <ListItem
@@ -112,8 +123,8 @@ export default function ClientAppBar(props: Props) {
   );
 
   // Remove this const when copying and pasting into your project.
-  const container =
-    window !== undefined ? () => window().document.body : undefined;
+  // const container =
+  //   window !== undefined ? () => window().document.body : undefined;
 
   return (
     <Box sx={{ display: "flex" }}>
@@ -136,7 +147,7 @@ export default function ClientAppBar(props: Props) {
             <MenuIcon />
           </IconButton>
 
-          <Logo color={logoColor} component="div" sx={{fontWeight:'bold'}} />
+          <Logo color={logoColor} component="div" sx={{ fontWeight: "bold" }} />
         </Toolbar>
       </AppBar>
       <Box
@@ -146,7 +157,7 @@ export default function ClientAppBar(props: Props) {
       >
         {/* The implementation can be swapped with js to avoid SEO duplication of links. */}
         <Drawer
-          container={container}
+          // container={container}
           variant="temporary"
           open={mobileOpen}
           onTransitionEnd={handleDrawerTransitionEnd}

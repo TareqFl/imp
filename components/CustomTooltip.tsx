@@ -25,7 +25,7 @@ const CustomTooltip = ({
 }) => {
   return (
     <HtmlTooltip title={title} followCursor={followCursor}>
-      {children}
+      <span> {children}</span>
     </HtmlTooltip>
   );
 };

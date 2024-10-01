@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { RecieveRequestedText } from "@/const";
 import { db } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -59,7 +59,19 @@ const ClientPageWrapper = ({ children }: { children: React.ReactNode }) => {
         });
 
         dispatch(setClientsRequests(newDocs));
-        console.log(newDocs);
+      });
+
+      // query chats
+      // Collection SnapShot
+      const qry = query(
+        collection(db, "chats"),
+        where("client", "==", user.email)
+      );
+      onSnapshot(qry, (docs) => {
+        docs.forEach((doc) => {
+          const data = doc.data();
+          console.log(data);
+        });
       });
     }
   }, [user]);

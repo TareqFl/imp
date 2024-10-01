@@ -3,15 +3,15 @@ import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
 import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
-
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import { IoChatbubbles } from "react-icons/io5";
 import CustomTooltip from "@/components/CustomTooltip";
 import { GraphicEqOutlined } from "@mui/icons-material";
-import { AiFillDelete, AiTwotoneDelete } from "react-icons/ai";
-import { Button } from "@mui/material";
+import { AiTwotoneDelete } from "react-icons/ai";
+import { Box, Button, Paper } from "@mui/material";
 import { PROGRESS } from "@/const";
+import { useRouter } from "next/navigation";
 
 export default function RecentProjectCard({
   requestId,
@@ -22,6 +22,8 @@ export default function RecentProjectCard({
   text: string;
   progress: PROGRESS;
 }) {
+  const router = useRouter();
+
   return (
     <Card sx={{ width: 345, height: 200 }}>
       <CardHeader
@@ -39,7 +41,7 @@ export default function RecentProjectCard({
             </IconButton>
           </CustomTooltip>
         }
-        title={requestId}
+        title={<Button variant="text">{requestId}</Button>}
       />
 
       <CardContent>
@@ -48,16 +50,25 @@ export default function RecentProjectCard({
         </Typography>
       </CardContent>
       <CardActions disableSpacing>
-        <Button variant="contained" sx={{ textTransform: "none" }}>
+        <Button
+          variant="text"
+          sx={{ textTransform: "none" }}
+          onClick={() => router.push("/client/project")}
+        >
           Open
         </Button>
-        <IconButton
-          aria-label="share"
-          sx={{ ml: "auto" }}
-          disabled={progress === "Pending" || progress === "In Progress"}
-        >
-          <AiTwotoneDelete />
-        </IconButton>
+
+        <Button variant="outlined" sx={{ ml: "auto" }}>
+          {progress}
+        </Button>
+
+        <Box sx={{ ml: "auto" }}>
+          <CustomTooltip title="Request to delete project">
+            <IconButton aria-label="share" sx={{ ml: "auto" }}>
+              <AiTwotoneDelete />
+            </IconButton>
+          </CustomTooltip>
+        </Box>
       </CardActions>
     </Card>
   );

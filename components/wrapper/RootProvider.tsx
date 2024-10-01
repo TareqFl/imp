@@ -156,7 +156,7 @@ export default function RootProvider({
         //   return;
         // }
         if (isClient) {
-          if (pathname?.includes("/")) {
+          if (!pathname?.includes("/client")) {
             navigate.replace("/client");
             // dispatch(changeTheme("dark"));
             return;
@@ -168,10 +168,7 @@ export default function RootProvider({
 
         // Handle team redirection
         if (isTeam) {
-          if (
-            pathname?.includes("/client") ||
-            pathname?.includes("/controlPanel")
-          ) {
+          if (!pathname?.includes("/team")) {
             navigate.replace("/team");
           }
           return;
@@ -179,7 +176,7 @@ export default function RootProvider({
 
         // Handle admin redirection
         if (isAdmin) {
-          if (pathname?.includes("/client")) {
+          if (!pathname?.includes("/controlPanel")) {
             navigate.replace("/controlPanel");
           }
           return;

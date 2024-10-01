@@ -75,7 +75,7 @@ const drawerItems: Array<{
   IconComponent: React.FC;
   gate: string;
 }> = [
-  { text: "Chat", IconComponent: Chat, gate: "/controlPanel/teamChat" },
+  { text: "Chat", IconComponent: Chat, gate: "/controlPanel/chatPage" },
   {
     text: "Team Management",
     IconComponent: People,

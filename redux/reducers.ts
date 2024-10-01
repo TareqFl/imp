@@ -496,3 +496,46 @@ export const {
   setLanugageCode,
   setEventType,
 } = categoryAndSettingsSlice.actions;
+
+interface ChatsType {
+  chatId: string;
+  chats: Array<string>;
+  audio: string;
+}
+
+const chatsSlice = createSlice({
+  name: "Chats",
+  initialState: {
+    chatId: "",
+    chats: [],
+    audio: "",
+  } as ChatsType,
+  reducers: {
+    setChats: (state, action: PayloadAction<ChatsType>) => {
+      const { payload } = action;
+
+      state.chatId = payload.chatId;
+      state.chats = payload.chats;
+      state.audio = payload.audio;
+    },
+  },
+});
+
+export const chats = chatsSlice.reducer;
+export const { setChats } = chatsSlice.actions;
+
+const adminChatSliece = createSlice({
+  name: "Admin Chat",
+  initialState: {
+    open: false,
+  },
+  reducers: {
+    openAdminChat: (state, action) => {
+      const { payload } = action;
+      state.open = payload;
+    },
+  },
+});
+
+export const { openAdminChat } = adminChatSliece.actions;
+export const AdminChat = adminChatSliece.reducer;
