@@ -1,5 +1,7 @@
 import {
   CategoriesType,
+  Chat,
+  Chats,
   CountriesCodeType,
   EventsType,
   ICLIENTS,
@@ -497,45 +499,45 @@ export const {
   setEventType,
 } = categoryAndSettingsSlice.actions;
 
-interface ChatsType {
-  chatId: string;
-  chats: Array<string>;
-  audio: string;
-}
-
 const chatsSlice = createSlice({
-  name: "Chats",
+  name: "Chat",
   initialState: {
-    chatId: "",
-    chats: [],
-    audio: "",
-  } as ChatsType,
-  reducers: {
-    setChats: (state, action: PayloadAction<ChatsType>) => {
-      const { payload } = action;
-
-      state.chatId = payload.chatId;
-      state.chats = payload.chats;
-      state.audio = payload.audio;
-    },
-  },
-});
-
-export const chats = chatsSlice.reducer;
-export const { setChats } = chatsSlice.actions;
-
-const adminChatSliece = createSlice({
-  name: "Admin Chat",
-  initialState: {
+    allChats: [] as Array<Chats>,
     open: false,
+    chatId: "",
+    chats: [] as Array<Chat>,
   },
   reducers: {
     openAdminChat: (state, action) => {
       const { payload } = action;
       state.open = payload;
     },
+    setChatId: (state, action: PayloadAction<string>) => {
+      const { payload } = action;
+      state.chatId = payload;
+    },
+    setCurrentChat: (state, action: PayloadAction<Array<Chat>>) => {
+      const { payload } = action;
+      state.chats = payload;
+    },
+    setAllChats: (state, action: PayloadAction<Array<Chats>>) => {
+      const { payload } = action;
+      state.allChats = payload;
+    },
+    resetChat: (state) => {
+      state.allChats = [];
+      state.open = false;
+      state.chatId = "";
+      state.chats = [];
+    },
   },
 });
 
-export const { openAdminChat } = adminChatSliece.actions;
-export const AdminChat = adminChatSliece.reducer;
+export const {
+  openAdminChat,
+  resetChat,
+  setAllChats,
+  setChatId,
+  setCurrentChat,
+} = chatsSlice.actions;
+export const chats = chatsSlice.reducer;

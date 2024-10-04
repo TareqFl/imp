@@ -4,14 +4,6 @@ import ClientBody from "./ClientBody";
 import ClientAppBar from "../navBar/ClientAppBar";
 import ClientPageWrapper from "../wrapper/ClientPageWrapper";
 
-const ClientPage = () => {
-  return (
-    <ClientPageWrapper>
-      <ClientAppBar>
-        <ClientBody />
-      </ClientAppBar>
-    </ClientPageWrapper>
-  );
-};
+const ClientPage = () => <ClientBody />;
 
 export default ClientPage;

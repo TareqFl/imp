@@ -9,9 +9,11 @@ import { IoChatbubbles } from "react-icons/io5";
 import CustomTooltip from "@/components/CustomTooltip";
 import { GraphicEqOutlined } from "@mui/icons-material";
 import { AiTwotoneDelete } from "react-icons/ai";
-import { Box, Button, Paper } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import { PROGRESS } from "@/const";
 import { useRouter } from "next/navigation";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { setChatId, setCurrentChat } from "@/redux/reducers";
 
 export default function RecentProjectCard({
   requestId,
@@ -24,6 +26,8 @@ export default function RecentProjectCard({
 }) {
   const router = useRouter();
 
+  const dispatch = useAppDispatch();
+  const { allChats } = useAppSelector((state) => state.chats);
   return (
     <Card sx={{ width: 345, height: 200 }}>
       <CardHeader
@@ -36,12 +40,27 @@ export default function RecentProjectCard({
         }
         action={
           <CustomTooltip title="Chat with the team">
-            <IconButton aria-label="settings">
+            <IconButton
+              aria-label="settings"
+              onClick={() => {
+                const chats = allChats.find((el) => el.chatId === requestId);
+
+                if (!chats) {
+                  dispatch(setChatId(requestId));
+                  dispatch(setCurrentChat([]));
+                  router.push("/client/chat");
+                  return;
+                }
+                dispatch(setChatId(requestId));
+                dispatch(setCurrentChat(chats.chats));
+                router.push("/client/chat");
+              }}
+            >
               <IoChatbubbles />
             </IconButton>
           </CustomTooltip>
         }
-        title={<Button variant="text">{requestId}</Button>}
+        title={<Button variant="text">{requestId.substring(0, 6)}</Button>}
       />
 
       <CardContent>

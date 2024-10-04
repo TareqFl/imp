@@ -3,7 +3,7 @@ import React from "react";
 import LeftSideChat from "./LeftSideChat";
 import RightSideChat from "./RightSideChat";
 
-const ClientChat = () => {
+const AdminChat = () => {
   return (
     <Stack direction="row" alignItems="center" gap={0.5} height={"100%"}>
       <LeftSideChat />
@@ -12,4 +12,4 @@ const ClientChat = () => {
   );
 };
 
-export default ClientChat;
+export default AdminChat;

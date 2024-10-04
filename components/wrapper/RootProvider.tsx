@@ -95,6 +95,7 @@ export default function RootProvider({
         }
       });
 
+    
       // SoundCards Collection
       onSnapshot(collection(db, "soundCards"), async (docs) => {
         try {

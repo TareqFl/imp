@@ -15,12 +15,10 @@ import {
   rowHandler,
   categoryAndSettings,
   chats,
-  AdminChat,
 } from "./reducers";
 
 export const store = configureStore({
   reducer: {
-    AdminChat,
     chats,
     categoryAndSettings,
     rowHandler,

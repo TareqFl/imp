@@ -1,6 +1,6 @@
 "use client";
 import { useAppSelector } from "@/redux/hooks";
-import { Box, Button, Paper, Stack, TextField } from "@mui/material";
+import { Button, Paper, Stack, TextField } from "@mui/material";
 import React from "react";
 import ChatBody from "./leftSideComps/ChatBody";
 import { Send } from "@mui/icons-material";
@@ -18,6 +18,8 @@ const LeftSideChat = () => {
         width: open ? "50%" : 0,
         overflow: "hidden",
         transition: "0.5s",
+        backgroundColor: "#121212",
+        height: 600,
       }}
     >
       <ChatBody />
@@ -34,8 +36,11 @@ const LeftSideChat = () => {
           sx={{
             backgroundColor: "#272727",
           }}
+          InputProps={{
+            style: { color: "white" },
+          }}
         />
-        <Button variant="contained" endIcon={<Send />}>
+        <Button variant="contained" endIcon={<Send />} sx={{ height: "100%" }}>
           Send
         </Button>
       </Stack>

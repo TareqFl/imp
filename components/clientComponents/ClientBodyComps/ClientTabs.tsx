@@ -45,7 +45,6 @@ export default function ClientTabs() {
 
   return (
     <Box sx={{ width: "100%", bgcolor: "background.paper" }}>
-      
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
         <Tabs
           value={value}

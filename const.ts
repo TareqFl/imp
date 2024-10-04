@@ -240,11 +240,9 @@ export interface RecieveRequestedText {
    */
   approved: TApprove;
 
-    /** names of the members assigned to this task */
+  /** names of the members assigned to this task */
   assignedTo: Array<string>;
 
-
-  
   soundCardsSelected: SOUNDCARDS;
   editor: string;
 }
@@ -433,3 +431,14 @@ export type AutoCompleteData = {
   title: string;
   id: string;
 };
+
+export interface Chat {
+  email: string;
+  isClient: boolean;
+  message: string;
+  date: string;
+}
+export interface Chats {
+  chatId: string;
+  chats: Array<Chat>;
+}

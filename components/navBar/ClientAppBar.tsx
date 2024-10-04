@@ -21,29 +21,37 @@ import { Avatar } from "@mui/material";
 import { MdOutlineMovie } from "react-icons/md";
 import Logo from "../Logo";
 import { logoColor } from "@/theme";
-import { useAppSelector } from "@/redux/hooks";
-
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { useRouter } from "next/navigation";
+import {
+  setAllChats,
+  setClientsRequests,
+  setCurrentChat,
+} from "@/redux/reducers";
+import {
+  collection,
+  onSnapshot,
+  query,
+  Timestamp,
+  where,
+} from "firebase/firestore";
+import { Chat, Chats, RecieveRequestedText } from "@/const";
+import { db } from "@/firebase";
+import _ from "lodash";
 const drawerWidth = 240;
 
-interface Props {
-  /**
-   * Injected by the documentation to work in an iframe.
-   * Remove this when copying and pasting into your project.
-   */
-  // window?: () => Window;
+export default function ClientAppBar({
+  children,
+}: {
   children: React.ReactNode;
-}
-
-export default function ClientAppBar(props: Props) {
-  const user = useAppSelector((state) => state.user);
+}) {
+  const navigate = useRouter();
+  const dispatch = useAppDispatch();
+  const account = useAppSelector((state) => state.user);
+  const { chatId, chats } = useAppSelector((state) => state.chats);
 
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [isClosing, setIsClosing] = React.useState(false);
-
-  const {
-    //  window,
-    children,
-  } = props;
 
   const handleDrawerClose = () => {
     setIsClosing(true);
@@ -65,15 +73,17 @@ export default function ClientAppBar(props: Props) {
       <ListItem
         secondaryAction={
           <ListItemButton>
-            <ListItemText primary={user ? user.user : ""} />
+            <ListItemText primary={account ? account.user : "Loading..."} />
           </ListItemButton>
         }
       >
-        <Avatar
-          src={user ? user.photoURL : ""}
-          alt="User Photo"
-          sx={{ width: 56, height: 56 }}
-        />
+        {account?.photoURL && (
+          <Avatar
+            src={account.photoURL}
+            alt="User Photo"
+            sx={{ width: 56, height: 56 }}
+          />
+        )}
       </ListItem>
       <Divider />
       <ListItem
@@ -90,8 +100,8 @@ export default function ClientAppBar(props: Props) {
         <ListItemIcon>
           <MdOutlineMovie />
         </ListItemIcon>
-        <ListItemButton>
-          <ListItemText primary="Production" />
+        <ListItemButton onClick={() => navigate.push("/client")}>
+          <ListItemText primary="Projects" />
         </ListItemButton>
       </ListItem>
       <Divider />
@@ -122,9 +132,67 @@ export default function ClientAppBar(props: Props) {
     </div>
   );
 
-  // Remove this const when copying and pasting into your project.
-  // const container =
-  //   window !== undefined ? () => window().document.body : undefined;
+  React.useEffect(() => {
+    if (account !== null) {
+      const { email } = account;
+      // Collection SnapShot
+      const q = query(collection(db, "requests"), where("client", "==", email));
+      onSnapshot(q, (docs) => {
+        let newDocs = [] as Array<RecieveRequestedText>;
+
+        docs.forEach((doc) => {
+          const request = doc.data() as RecieveRequestedText;
+          const docDate = request.date as unknown as Timestamp;
+
+          const {
+            client,
+            language,
+            note,
+            progress,
+            theme,
+            text,
+            assignedTo,
+            approved,
+            soundCardsSelected,
+            editor,
+          } = request;
+          newDocs.push({
+            id: doc.id,
+            client,
+            language,
+            note,
+            progress,
+            theme,
+            text,
+            assignedTo,
+            approved,
+            soundCardsSelected,
+            editor,
+            date: new Date(docDate.seconds * 1000).toLocaleDateString(),
+          });
+        });
+
+        dispatch(setClientsRequests(newDocs));
+      });
+
+      onSnapshot(collection(db, "chats"), (docs) => {
+        const chatsArr: Array<Chats> = [];
+        console.log("snapshot change");
+
+        docs.forEach((doc) => {
+          const { chats } = doc.data() as { chats: Array<Chat> };
+          if (_.some(chats, { email })) {
+            chatsArr.push({ chatId: doc.id, chats });
+          }
+          if (doc.id === chatId) {
+            console.log("snapshot change in current chat");
+            dispatch(setCurrentChat(chats));
+          }
+        });
+        dispatch(setAllChats(chatsArr));
+      });
+    }
+  }, [account]);
 
   return (
     <Box sx={{ display: "flex" }}>

@@ -6,6 +6,12 @@ const ChatBody = () => {
     { client: true, message: "Yeah Thanks!" },
     { client: false, message: "Youre Welcome!" },
     { client: true, message: "Good doing business with you!" },
+    { client: true, message: "Good doing business with you!" },
+    { client: true, message: "Good doing business with you!" },
+    { client: true, message: "Good doing business with you!" },
+    { client: true, message: "Good doing business with you!" },
+    { client: true, message: "Good doing business with you!" },
+    { client: true, message: "Good doing business with you!" },
   ];
 
   return (
@@ -17,7 +23,7 @@ const ChatBody = () => {
         flexDirection: "column",
         gap: 2,
         height: 600,
-        overflow: "hidden",
+        overflowY:'auto',
         padding: 2,
         backgroundColor: "#121212",
       }}

@@ -1,6 +1,6 @@
-import ClientChat from "@/components/teamChatComps/ClientChat";
+import AdminChat from "@/components/teamChatComps/AdminChat";
 import React from "react";
 
-const page = () => <ClientChat />;
+const page = () => <AdminChat />;
 
 export default page;

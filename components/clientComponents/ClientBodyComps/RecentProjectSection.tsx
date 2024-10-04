@@ -18,7 +18,7 @@ const RecentProjectSection = () => {
             return (
               <Grid key={idx} item>
                 <RecentProjectCard
-                  requestId={el.id.substring(0, 6)}
+                  requestId={el.id}
                   text={el.text.substring(0, 6)}
                   progress={el.progress}
                 />
