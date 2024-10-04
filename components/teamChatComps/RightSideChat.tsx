@@ -6,7 +6,7 @@ import React from "react";
 
 const RightSideChat = () => {
   const dispatch = useAppDispatch();
-  const { open } = useAppSelector((state) => state.AdminChat);
+  const { open } = useAppSelector((state) => state.chats);
   const chats = [1, 2, 3, 4, 5];
 
   return (

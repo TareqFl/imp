@@ -6,7 +6,7 @@ import ChatBody from "./leftSideComps/ChatBody";
 import { Send } from "@mui/icons-material";
 
 const LeftSideChat = () => {
-  const { open } = useAppSelector((state) => state.AdminChat);
+  const { open } = useAppSelector((state) => state.chats);
 
   return (
     <Paper
