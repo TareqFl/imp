@@ -7,15 +7,9 @@ import React from "react";
 
 // app/not-found.tsx
 export default function NotFound() {
-  const router = useRouter();
+  // const router = useRouter();
 
-  React.useEffect(() => {
-    const timer = setTimeout(() => {
-      router.back();
-    }, 1500);
 
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
     <Stack

@@ -1,8 +1,8 @@
 // IF SOMEONE SAID
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import ShawarmaWrap from "@/redux/ShawarmaWrap";
-import dynamic from "next/dynamic";
+
+import ControlPanelWrapper from "@/components/wrapper/ControlPanelWrapper";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -10,11 +10,6 @@ export const metadata: Metadata = {
   title: "IMC Studio Control Panel",
   description: "Control Panel",
 };
-
-const ControlPanelDrawer = dynamic(
-  () => import("@/components/wrapper/ControlPanelDrawer"),
-  { ssr: false }
-);
 
 export default function ControlPanelLayout({
   children,
@@ -24,9 +19,7 @@ export default function ControlPanelLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <ShawarmaWrap>
-          <ControlPanelDrawer>{children}</ControlPanelDrawer>
-        </ShawarmaWrap>
+        <ControlPanelWrapper>{children}</ControlPanelWrapper>
       </body>
     </html>
   );

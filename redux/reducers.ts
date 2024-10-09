@@ -182,15 +182,22 @@ export const requestedVoiceOver = requestedTextSlice.reducer;
 
 const userSlice = createSlice({
   name: "User",
-  initialState: null as null | UserType,
+  initialState: {
+    email: "",
+    photoURL: "",
+    user: "",
+  } as UserType,
   reducers: {
     signInUser: (state, action: PayloadAction<UserType>) => {
       const { payload } = action;
-      state = { ...payload };
-      return state;
+      state.email = payload.email;
+      state.photoURL = payload.photoURL;
+      state.user = payload.user;
     },
     signOutUser: (state) => {
-      return null;
+      state.email = "";
+      state.photoURL = "";
+      state.user = "";
     },
   },
 });
@@ -506,6 +513,8 @@ const chatsSlice = createSlice({
     open: false,
     chatId: "",
     chats: [] as Array<Chat>,
+    clientIsTyping: false,
+    adminIsTyping: false,
   },
   reducers: {
     openAdminChat: (state, action) => {
@@ -530,6 +539,16 @@ const chatsSlice = createSlice({
       state.chatId = "";
       state.chats = [];
     },
+    setClientIsTyping: (state, action: PayloadAction<boolean>) => {
+      const { payload } = action;
+
+      state.clientIsTyping = payload;
+    },
+    setAdminIsTyping: (state, action: PayloadAction<boolean>) => {
+      const { payload } = action;
+
+      state.adminIsTyping = payload;
+    },
   },
 });
 
@@ -539,5 +558,7 @@ export const {
   setAllChats,
   setChatId,
   setCurrentChat,
+  setClientIsTyping,
+  setAdminIsTyping,
 } = chatsSlice.actions;
 export const chats = chatsSlice.reducer;

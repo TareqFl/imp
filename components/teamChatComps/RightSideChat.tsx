@@ -1,17 +1,16 @@
 "use client";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { openAdminChat } from "@/redux/reducers";
+import { openAdminChat, setChatId, setCurrentChat } from "@/redux/reducers";
 import { Button, Stack } from "@mui/material";
 import React from "react";
 
 const RightSideChat = () => {
   const dispatch = useAppDispatch();
-  const { open } = useAppSelector((state) => state.chats);
-  const chats = [1, 2, 3, 4, 5];
+  const { open, allChats } = useAppSelector((state) => state.chats);
 
   return (
     <Stack flex={1} height={"100%"} gap={2}>
-      {chats.map((el, idx) => {
+      {allChats.map((el, idx) => {
         return (
           <Button
             key={idx}
@@ -20,9 +19,11 @@ const RightSideChat = () => {
                 return dispatch(openAdminChat(false));
               }
               dispatch(openAdminChat(true));
+              dispatch(setChatId(el.chatId));
+              dispatch(setCurrentChat(el.chats));
             }}
           >
-            Chat {el}
+            Chat {el.chatId}
           </Button>
         );
       })}

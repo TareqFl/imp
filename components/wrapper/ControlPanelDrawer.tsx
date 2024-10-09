@@ -22,13 +22,15 @@ import {
   ChevronLeft as ChevronLeftIcon,
   Menu as MenuIcon,
   People,
-  Chat,
+  Chat as ChatIcon,
   Assignment,
   RecentActors,
 } from "@mui/icons-material";
 import {
   CategoriesType,
   CategoryType,
+  Chat,
+  Chats,
   CountriesCodeType,
   CountryCodeType,
   EventsType,
@@ -44,10 +46,14 @@ import {
 import { db } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
+  setAdminIsTyping,
+  setAllChats,
   setCategory,
+  setClientIsTyping,
   setClients,
   setClientsRequests,
   setCountryCode,
+  setCurrentChat,
   setEventType,
   setLanugage,
   setLanugageCode,
@@ -75,7 +81,7 @@ const drawerItems: Array<{
   IconComponent: React.FC;
   gate: string;
 }> = [
-  { text: "Chat", IconComponent: Chat, gate: "/controlPanel/chatPage" },
+  { text: "Chat", IconComponent: ChatIcon, gate: "/controlPanel/chatPage" },
   {
     text: "Team Management",
     IconComponent: People,
@@ -173,6 +179,8 @@ export default function ControlPanelDrawer({
   const clients = useAppSelector((state) => state.clients);
 
   const managementModal = useAppSelector((state) => state.managementModal);
+
+  const { chatId } = useAppSelector((state) => state.chats);
 
   const theme = useTheme();
 
@@ -313,6 +321,37 @@ export default function ControlPanelDrawer({
       dispatch(setEventType(eventsTypes));
     });
   }, []);
+
+  React.useEffect(() => {
+    // chats
+    onSnapshot(collection(db, "chats"), (docs) => {
+      const chatsArr: Array<Chats> = [];
+
+      docs.forEach((doc) => {
+        const { chats, adminIsTyping, clientIsTyping, date } = doc.data() as {
+          chats: Array<Chat>;
+          clientIsTyping: boolean;
+          adminIsTyping: boolean;
+          date: string;
+        };
+
+        chatsArr.push({
+          chatId: doc.id,
+          chats,
+          adminIsTyping,
+          clientIsTyping,
+          date,
+        });
+
+        if (doc.id === chatId) {
+          dispatch(setCurrentChat(chats));
+          dispatch(setClientIsTyping(clientIsTyping));
+          dispatch(setAdminIsTyping(adminIsTyping));
+        }
+      });
+      dispatch(setAllChats(chatsArr));
+    });
+  }, [chatId]);
 
   return (
     <Box sx={{ display: "flex" }}>

@@ -18,7 +18,7 @@ import React from "react";
 
 const UserAvatar = () => {
   const router = useRouter();
-  const userUI = useAppSelector((state) => state.user);
+  const { photoURL, user } = useAppSelector((state) => state.user);
 
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(
     null
@@ -32,10 +32,9 @@ const UserAvatar = () => {
     setAnchorElUser(null);
   };
   const settings = ["Logout"];
-  if (userUI === null) {
-    return <></>;
+  if (user.length === 0) {
+    return <React.Fragment></React.Fragment>;
   } else {
-    const { email, photoURL, user } = userUI;
     return (
       <Box sx={{ flexGrow: 0 }}>
         <Tooltip title="Open settings">

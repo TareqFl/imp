@@ -1,5 +1,7 @@
 "use client";
+
 import { ThemeProvider, createTheme } from "@mui/material/styles";
+
 import CssBaseline from "@mui/material/CssBaseline";
 import { usePathname, useRouter } from "next/navigation";
 import React from "react";
@@ -15,7 +17,6 @@ import {
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
-  changeTheme,
   GenSoundCards,
   setEventType,
   setLanugage,
@@ -95,7 +96,6 @@ export default function RootProvider({
         }
       });
 
-    
       // SoundCards Collection
       onSnapshot(collection(db, "soundCards"), async (docs) => {
         try {
@@ -136,7 +136,7 @@ export default function RootProvider({
 
   React.useEffect(() => {
     (async () => {
-      if (account && pathname) {
+      if (account.user.length > 0 && pathname) {
         const docRef = doc(db, "members", account.email);
         const foundDoc = await getDoc(docRef);
         const data = foundDoc.data() as {
@@ -146,16 +146,6 @@ export default function RootProvider({
         };
         const { isClient, isAdmin, isTeam } = data;
 
-        // Handle client redirection
-        // if (isClient) {
-        //   if (
-        //     pathname?.includes("/controlPanel") ||
-        //     pathname?.includes("team")
-        //   ) {
-        //     navigate.replace("/");
-        //   }
-        //   return;
-        // }
         if (isClient) {
           if (!pathname?.includes("/client")) {
             navigate.replace("/client");
@@ -187,10 +177,11 @@ export default function RootProvider({
   }, [pathname, account]);
 
   return (
-    <ThemeProvider theme={darkTheme}>
-      <CssBaseline />
-      <CustomSnackBar />
-      {children}
-    </ThemeProvider>
+    <React.Fragment>
+      <ThemeProvider theme={darkTheme}>
+        <CustomSnackBar />
+        {children}
+      </ThemeProvider>
+    </React.Fragment>
   );
 }

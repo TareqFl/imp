@@ -1,8 +1,10 @@
 // IF SOMEONE SAID
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import ShawarmaWrap from "@/redux/ShawarmaWrap";
-import RootProvider from "@/components/wrapper/RootProvider";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v14-appRouter";
+import RootWrapper from "@/components/wrapper/RootWrapper";
+import ReduxWrapper from "@/components/wrapper/ReduxWrapper";
+import { CssBaseline } from "@mui/material";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,9 +21,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <ShawarmaWrap>
-          <RootProvider>{children}</RootProvider>
-        </ShawarmaWrap>
+        <AppRouterCacheProvider>
+          <CssBaseline />
+          <ReduxWrapper>
+            <RootWrapper>{children}</RootWrapper>
+          </ReduxWrapper>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );

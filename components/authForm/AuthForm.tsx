@@ -69,8 +69,10 @@ const initialState = {
 
 const AuthForm = () => {
   const router = useRouter();
+
   const [authFormType, setAuthFormType] =
     React.useState<AuthFormType>("Sign In");
+
   const [showPassword, setShowPassword] = React.useState(false);
   const [form, setForm] = useState<AddUserType>(initialState);
   const { email, password, user, isClient } = form;

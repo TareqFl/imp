@@ -10,10 +10,12 @@
     "typeCheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@emotion/cache": "^11.13.1",
     "@emotion/react": "^11.11.4",
     "@emotion/styled": "^11.11.5",
     "@mui/icons-material": "^5.16.0",
     "@mui/material": "^5.16.0",
+    "@mui/material-nextjs": "^6.1.2",
     "@reduxjs/toolkit": "^2.2.7",
     "cookies-next": "^4.2.1",
     "firebase": "^10.12.4",

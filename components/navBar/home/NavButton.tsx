@@ -5,10 +5,10 @@ import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/redux/hooks";
 
 const NavButton = ({ path, text }: { path: string; text: string }) => {
-  const user = useAppSelector((state) => state.user);
+  const { user } = useAppSelector((state) => state.user);
   const router = useRouter();
 
-  if (user !== null) {
+  if (user.length !== 0) {
     return <></>;
   }
   return (

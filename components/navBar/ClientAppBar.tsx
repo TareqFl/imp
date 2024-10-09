@@ -24,7 +24,9 @@ import { logoColor } from "@/theme";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { useRouter } from "next/navigation";
 import {
+  setAdminIsTyping,
   setAllChats,
+  setClientIsTyping,
   setClientsRequests,
   setCurrentChat,
 } from "@/redux/reducers";
@@ -48,7 +50,7 @@ export default function ClientAppBar({
   const navigate = useRouter();
   const dispatch = useAppDispatch();
   const account = useAppSelector((state) => state.user);
-  const { chatId, chats } = useAppSelector((state) => state.chats);
+  const { chatId } = useAppSelector((state) => state.chats);
 
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [isClosing, setIsClosing] = React.useState(false);
@@ -133,66 +135,76 @@ export default function ClientAppBar({
   );
 
   React.useEffect(() => {
-    if (account !== null) {
-      const { email } = account;
-      // Collection SnapShot
-      const q = query(collection(db, "requests"), where("client", "==", email));
-      onSnapshot(q, (docs) => {
-        let newDocs = [] as Array<RecieveRequestedText>;
+    const { email } = account;
+    // Collection SnapShot
+    const q = query(collection(db, "requests"), where("client", "==", email));
+    onSnapshot(q, (docs) => {
+      let newDocs = [] as Array<RecieveRequestedText>;
 
-        docs.forEach((doc) => {
-          const request = doc.data() as RecieveRequestedText;
-          const docDate = request.date as unknown as Timestamp;
+      docs.forEach((doc) => {
+        const request = doc.data() as RecieveRequestedText;
+        const docDate = request.date as unknown as Timestamp;
 
-          const {
-            client,
-            language,
-            note,
-            progress,
-            theme,
-            text,
-            assignedTo,
-            approved,
-            soundCardsSelected,
-            editor,
-          } = request;
-          newDocs.push({
-            id: doc.id,
-            client,
-            language,
-            note,
-            progress,
-            theme,
-            text,
-            assignedTo,
-            approved,
-            soundCardsSelected,
-            editor,
-            date: new Date(docDate.seconds * 1000).toLocaleDateString(),
+        const {
+          client,
+          language,
+          note,
+          progress,
+          theme,
+          text,
+          assignedTo,
+          approved,
+          soundCardsSelected,
+          editor,
+        } = request;
+        newDocs.push({
+          id: doc.id,
+          client,
+          language,
+          note,
+          progress,
+          theme,
+          text,
+          assignedTo,
+          approved,
+          soundCardsSelected,
+          editor,
+          date: new Date(docDate.seconds * 1000).toLocaleDateString(),
+        });
+      });
+
+      dispatch(setClientsRequests(newDocs));
+    });
+
+    // Chats
+    onSnapshot(collection(db, "chats"), (docs) => {
+      const chatsArr: Array<Chats> = [];
+
+      docs.forEach((doc) => {
+        const { chats, adminIsTyping, clientIsTyping, date } = doc.data() as {
+          chats: Array<Chat>;
+          clientIsTyping: boolean;
+          adminIsTyping: boolean;
+          date: string;
+        };
+        if (_.some(chats, { email })) {
+          chatsArr.push({
+            chatId: doc.id,
+            chats,
+            adminIsTyping,
+            clientIsTyping,
+            date,
           });
-        });
-
-        dispatch(setClientsRequests(newDocs));
+        }
+        if (doc.id === chatId) {
+          dispatch(setCurrentChat(chats));
+          dispatch(setClientIsTyping(clientIsTyping));
+          dispatch(setAdminIsTyping(adminIsTyping));
+        }
       });
-
-      onSnapshot(collection(db, "chats"), (docs) => {
-        const chatsArr: Array<Chats> = [];
-        console.log("snapshot change");
-
-        docs.forEach((doc) => {
-          const { chats } = doc.data() as { chats: Array<Chat> };
-          if (_.some(chats, { email })) {
-            chatsArr.push({ chatId: doc.id, chats });
-          }
-          if (doc.id === chatId) {
-            console.log("snapshot change in current chat");
-            dispatch(setCurrentChat(chats));
-          }
-        });
-        dispatch(setAllChats(chatsArr));
-      });
-    }
-  }, [account]);
+      dispatch(setAllChats(chatsArr));
+    });
+  }, [account, chatId]);
 
   return (
     <Box sx={{ display: "flex" }}>

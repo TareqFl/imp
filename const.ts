@@ -436,9 +436,11 @@ export interface Chat {
   email: string;
   isClient: boolean;
   message: string;
-  date: string;
 }
 export interface Chats {
   chatId: string;
   chats: Array<Chat>;
+  clientIsTyping: boolean;
+  adminIsTyping: boolean;
+  date: string;
 }
