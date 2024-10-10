@@ -15,22 +15,9 @@ import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { useAppSelector } from "@/redux/hooks";
 import { db, storage } from "@/firebase";
 import ClientChatBody from "./ClientChatBody";
+import { formatTime } from "@/helper";
+import { toast } from "react-toastify";
 
-const formatTime = (timeInSeconds: number): string => {
-  if (timeInSeconds < 60) {
-    // Display seconds if less than 1 minute
-    return `${timeInSeconds.toFixed(0)}s`;
-  } else if (timeInSeconds < 3600) {
-    // Display minutes and seconds if less than 1 hour
-    const minutes = Math.floor(timeInSeconds / 60);
-    const seconds = Math.floor(timeInSeconds % 60);
-    return `${minutes}m ${seconds}s`;
-  } else {
-    // Display hours and minutes if greater than 1 hour
-    const hours = (timeInSeconds / 3600).toFixed(1);
-    return `${hours}h`;
-  }
-};
 const ClientChat = () => {
   const account = useAppSelector((state) => state.user);
   const { chatId, chats, adminIsTyping, clientIsTyping, audio } =
@@ -82,9 +69,16 @@ const ClientChat = () => {
           const audioStorageRef = ref(storage, `demoAudio/${chatId}`);
           const url = await getDownloadURL(audioStorageRef);
           setAudioLink(url);
+        } else {
+          audioRef.current?.pause();
+          setIsPlaying(false);
         }
       } catch (error) {
-        console.error("Error fetching audio URL:", error);
+        toast("Cannot play Audio please contact the admin for support", {
+          position: "bottom-left",
+          type: "error",
+          theme: "colored",
+        });
       }
     };
 
@@ -101,6 +95,10 @@ const ClientChat = () => {
       // Sync slider with current time during playback
       audioRef.current.addEventListener("timeupdate", () => {
         setAudioCurrentTime(audioRef.current!.currentTime);
+      });
+
+      audioRef.current.addEventListener("ended", () => {
+        setIsPlaying(false);
       });
     }
   }, [audioLink]);
@@ -227,21 +225,33 @@ const ClientChat = () => {
           >
             {isPLaying ? <Pause /> : <PlayArrow />}
           </Fab>
-          <Typography ml={2}>
-            {formatTime(audioCurrentTime)}/{formatTime(audioDuration)}
-          </Typography>
+
           <audio ref={audioRef} src={audioLink ?? ""} controls={false} />
         </Stack>
 
-        {/* Custom slider */}
-        <Slider
-          value={audioCurrentTime} // Sync the slider with the current playback time
-          max={audioDuration} // Set the max value to the audio duration
-          onChange={handleSliderChange} // Handle the user sliding action
-          size="small"
-          aria-label="Audio Playback"
-          valueLabelDisplay="auto"
-        />
+        <Stack
+          direction={"row"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
+          gap={2}
+          sx={{
+            pl: 2,
+            pr: 2,
+          }}
+        >
+          <Typography color="white">{formatTime(audioCurrentTime)}</Typography>
+          {/* Custom slider */}
+          <Slider
+            disabled={!audio}
+            value={audioCurrentTime}
+            max={audioDuration}
+            onChange={handleSliderChange}
+            size="small"
+            aria-label="Audio Playback"
+            valueLabelDisplay="auto"
+          />
+          <Typography color="white">{formatTime(audioDuration)}</Typography>
+        </Stack>
       </Paper>
     </Paper>
   );

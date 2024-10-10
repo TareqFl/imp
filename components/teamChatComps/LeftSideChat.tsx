@@ -2,8 +2,10 @@
 import { useAppSelector } from "@/redux/hooks";
 import {
   Button,
+  Fab,
   IconButton,
   Paper,
+  Slider,
   Stack,
   TextField,
   Typography,
@@ -13,13 +15,16 @@ import ChatBody from "./leftSideComps/ChatBody";
 import {
   ArrowForwardIos,
   AttachFile,
+  Pause,
   PlayArrow,
   Send,
 } from "@mui/icons-material";
 import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { db, storage } from "@/firebase";
 import CustomModal from "../CustomModals.tsx/CustomModal";
-import { ref, uploadBytes } from "firebase/storage";
+import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
+import { formatTime } from "@/helper";
+import CustomTooltip from "../CustomTooltip";
 
 const pickAFile = "Please Pick A File";
 
@@ -32,10 +37,14 @@ const LeftSideChat = () => {
   const [isLoading, setIsLoading] = React.useState(false);
   const [label, setLabel] = React.useState("Type a message");
 
-  const [openTools, setOpenTools] = React.useState(false);
-
   const [fileName, setFileName] = React.useState(pickAFile);
   const [openModal, setOpenModal] = React.useState(false);
+
+  const [audioLink, setAudioLink] = React.useState<string | null>(null);
+  const [audioDuration, setAudioDuration] = React.useState(0); // Total duration of the audio
+  const [audioCurrentTime, setAudioCurrentTime] = React.useState(0); // Current playback time
+  const [isPLaying, setIsPlaying] = React.useState(false);
+  const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   const handleChat = async () => {
     setIsLoading(true);
@@ -68,6 +77,17 @@ const LeftSideChat = () => {
     const docRef = doc(db, "chats", chatId);
 
     try {
+      const myDoc = await getDoc(docRef);
+
+      if (myDoc.exists()) {
+        await updateDoc(docRef, { audio: false });
+      }
+
+      // If admin started the chat and theres no messages
+      if (!myDoc.exists()) {
+        await setDoc(docRef, { audio: false });
+      }
+
       const audio_storage_ref = ref(storage, `demoAudio/${chatId}`);
       await uploadBytes(audio_storage_ref, file);
 
@@ -77,6 +97,53 @@ const LeftSideChat = () => {
     } finally {
     }
   };
+
+  // Handle slider change (when user drags the slider)
+  const handleSliderChange = (event: Event, newValue: number | number[]) => {
+    if (audioRef.current) {
+      const time = Array.isArray(newValue) ? newValue[0] : newValue;
+      audioRef.current.currentTime = time; // Set the audio's current time based on slider value
+      setAudioCurrentTime(time); // Update the current time
+    }
+  };
+
+  // Fetch audio link
+  React.useEffect(() => {
+    const fetchAudio = async () => {
+      try {
+        if (audio) {
+          const audioStorageRef = ref(storage, `demoAudio/${chatId}`);
+          const url = await getDownloadURL(audioStorageRef);
+          setAudioLink(url);
+        } else {
+          audioRef.current?.pause();
+          setIsPlaying(false);
+        }
+      } catch (error) {
+        console.error("Error fetching audio URL:", error);
+      }
+    };
+
+    fetchAudio();
+  }, [audio, chatId]);
+
+  // Update audio duration once the audio metadata is loaded
+  React.useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.addEventListener("loadedmetadata", () => {
+        setAudioDuration(audioRef.current!.duration);
+      });
+
+      // Sync slider with current time during playback
+      audioRef.current.addEventListener("timeupdate", () => {
+        setAudioCurrentTime(audioRef.current!.currentTime);
+      });
+
+      audioRef.current.addEventListener("ended", () => {
+        setIsPlaying(false);
+      });
+    }
+  }, [audioLink]);
   return (
     <Paper
       variant={open ? "outlined" : "elevation"}
@@ -100,10 +167,10 @@ const LeftSideChat = () => {
           borderBottomLeftRadius: 20,
           position: "absolute",
           top: -10,
-          right: openTools ? 60 : -40,
+          right: 20,
           transform: "translate(50%,50%)",
           height: 35,
-          width: 125,
+          width: 50,
           transition: "1s",
           display: "flex",
           flexDirection: "row",
@@ -129,14 +196,6 @@ const LeftSideChat = () => {
             setFileName(file.name);
           }}
         />
-        <IconButton onClick={() => setOpenTools(!openTools)} size="small">
-          <ArrowForwardIos
-            sx={{
-              rotate: openTools ? "" : "180deg",
-            }}
-            fontSize="small"
-          />
-        </IconButton>
 
         <CustomModal
           open={openModal}
@@ -159,19 +218,17 @@ const LeftSideChat = () => {
             Submit
           </Button>
         </CustomModal>
-        <IconButton
-          size="small"
-          onClick={() => {
-            setOpenModal(true);
-            fileRef?.current?.click();
-          }}
-        >
-          <AttachFile fontSize="small" />
-        </IconButton>
-
-        <IconButton size="small" disabled={!audio}>
-          <PlayArrow fontSize="medium" />
-        </IconButton>
+        <CustomTooltip title="Upload Audio Demo">
+          <IconButton
+            size="small"
+            onClick={() => {
+              setOpenModal(true);
+              fileRef?.current?.click();
+            }}
+          >
+            <AttachFile fontSize="small" />
+          </IconButton>
+        </CustomTooltip>
       </Paper>
       <ChatBody />
       <Typography
@@ -244,6 +301,67 @@ const LeftSideChat = () => {
           Send
         </Button>
       </Stack>
+      <Paper
+        variant="outlined"
+        sx={{
+          flex: 1,
+          height: "auto",
+          display: "flex",
+          flexDirection: "column",
+          backgroundColor: "#222",
+          padding: 1,
+          transition: "1s",
+          mt: 1,
+        }}
+      >
+        <Stack
+          direction={"row"}
+          alignItems={"center"}
+          justifyContent={"center"}
+          flex={1}
+        >
+          <Fab
+            disabled={!audio}
+            onClick={() => {
+              if (isPLaying) {
+                setIsPlaying(false);
+                audioRef.current?.pause();
+              } else {
+                setIsPlaying(true);
+                audioRef.current?.play();
+              }
+            }}
+          >
+            {isPLaying ? <Pause /> : <PlayArrow />}
+          </Fab>
+
+          <audio ref={audioRef} src={audioLink ?? ""} controls={false} />
+        </Stack>
+
+        <Stack
+          direction={"row"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
+          gap={2}
+          sx={{
+            pl: 2,
+            pr: 2,
+          }}
+        >
+          <Typography color="white">{formatTime(audioCurrentTime)}</Typography>
+          {/* Custom slider */}
+          <Slider
+            disabled={!audio}
+            value={audioCurrentTime}
+            max={audioDuration}
+            onChange={handleSliderChange}
+            size="small"
+            aria-label="Audio Playback"
+            valueLabelDisplay="auto"
+          />
+          <Typography color="white">{formatTime(audioDuration)}</Typography>
+        </Stack>
+      </Paper>
     </Paper>
   );
 };
