@@ -230,7 +230,9 @@ const LeftSideChat = () => {
           </IconButton>
         </CustomTooltip>
       </Paper>
+      {/* Chat Body */}
       <ChatBody />
+      {/* Chat Body */}
       <Typography
         sx={{
           color: "white",

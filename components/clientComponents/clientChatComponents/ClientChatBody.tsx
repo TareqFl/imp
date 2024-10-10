@@ -37,10 +37,9 @@ const ClientChatBody = () => {
             key={indx}
             sx={{
               width: "50%",
-              minHeight: 75,
-              alignSelf: el.isClient ? "end" : "start",
+              alignSelf: el.isClient ? "start" : "end",
               padding: 1,
-              backgroundColor: "#1e1e1e",
+              backgroundColor: el.isClient ? "#333" : "#1e1e1e",
               display: "flex",
               flexDirection: "column",
               p: {
@@ -49,7 +48,7 @@ const ClientChatBody = () => {
             }}
           >
             <Typography> {el.isClient ? "" : "Admin"}</Typography>
-            {el.message}
+            <Typography> {el.message}</Typography>
           </Paper>
         );
       })}
