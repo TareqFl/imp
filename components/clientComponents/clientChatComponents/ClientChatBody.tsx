@@ -6,15 +6,16 @@ import React from "react";
 const ClientChatBody = () => {
   const { chats } = useAppSelector((state) => state.chats);
 
-  // Reference to the chat container
   const chatContainerRef = React.useRef<HTMLDivElement | null>(null);
-  // Scroll to the bottom when chats are updated
+
   React.useEffect(() => {
     if (chatContainerRef.current) {
-      chatContainerRef.current.scrollTop =
-        chatContainerRef.current.scrollHeight;
+      chatContainerRef.current.scrollTo({
+        top: chatContainerRef.current.scrollHeight,
+        behavior: "smooth",
+      });
     }
-  }, [chats]); // Runs whenever 'chats' array changes
+  }, [chats]);
   return (
     <Paper
       ref={chatContainerRef}

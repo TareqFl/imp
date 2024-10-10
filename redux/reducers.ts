@@ -515,6 +515,8 @@ const chatsSlice = createSlice({
     chats: [] as Array<Chat>,
     clientIsTyping: false,
     adminIsTyping: false,
+    // init in false
+    audio: false,
   },
   reducers: {
     openAdminChat: (state, action) => {
@@ -549,6 +551,11 @@ const chatsSlice = createSlice({
 
       state.adminIsTyping = payload;
     },
+    setDemoAudio: (state, action: PayloadAction<boolean>) => {
+      const { payload } = action;
+
+      state.audio = payload;
+    },
   },
 });
 
@@ -560,5 +567,6 @@ export const {
   setCurrentChat,
   setClientIsTyping,
   setAdminIsTyping,
+  setDemoAudio,
 } = chatsSlice.actions;
 export const chats = chatsSlice.reducer;

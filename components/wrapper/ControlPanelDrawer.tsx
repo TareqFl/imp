@@ -54,6 +54,7 @@ import {
   setClientsRequests,
   setCountryCode,
   setCurrentChat,
+  setDemoAudio,
   setEventType,
   setLanugage,
   setLanugageCode,
@@ -328,12 +329,14 @@ export default function ControlPanelDrawer({
       const chatsArr: Array<Chats> = [];
 
       docs.forEach((doc) => {
-        const { chats, adminIsTyping, clientIsTyping, date } = doc.data() as {
-          chats: Array<Chat>;
-          clientIsTyping: boolean;
-          adminIsTyping: boolean;
-          date: string;
-        };
+        const { chats, adminIsTyping, clientIsTyping, date, audio } =
+          doc.data() as {
+            chats: Array<Chat>;
+            clientIsTyping: boolean;
+            adminIsTyping: boolean;
+            date: string;
+            audio: boolean;
+          };
 
         chatsArr.push({
           chatId: doc.id,
@@ -341,12 +344,14 @@ export default function ControlPanelDrawer({
           adminIsTyping,
           clientIsTyping,
           date,
+          audio,
         });
 
         if (doc.id === chatId) {
           dispatch(setCurrentChat(chats));
           dispatch(setClientIsTyping(clientIsTyping));
           dispatch(setAdminIsTyping(adminIsTyping));
+          dispatch(setDemoAudio(audio));
         }
       });
       dispatch(setAllChats(chatsArr));

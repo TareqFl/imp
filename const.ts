@@ -442,5 +442,6 @@ export interface Chats {
   chats: Array<Chat>;
   clientIsTyping: boolean;
   adminIsTyping: boolean;
+  audio: boolean;
   date: string;
 }
