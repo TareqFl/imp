@@ -4,6 +4,7 @@ import React from "react";
 import CustomCard from "./firstSectionComps/CustomCard";
 import { WhatsApp } from "@mui/icons-material";
 import { contactUs } from "@/utils";
+import VoiceSelectionGrid from "../TestCard";
 
 const FirstSection = () => {
   return (
@@ -70,7 +71,7 @@ const FirstSection = () => {
               borderRadius: 2,
             }}
             onClick={contactUs}
-            endIcon={<WhatsApp/>}
+            endIcon={<WhatsApp />}
           >
             <Typography fontWeight={"bold"}>Chat on Whatsapp</Typography>
           </Button>
@@ -99,26 +100,22 @@ const FirstSection = () => {
         >
           <Stack>
             <Typography variant="h5" textAlign={"center"}>
-             Make and Edit Voice Overs Effortlessly
+              Make and Edit Voice Overs Effortlessly
             </Typography>
             <Typography variant="h5" textAlign={"center"}>
-           Bring your projects to life with IMPC&apos;s all-in-one voice-over.
-
+              Bring your projects to life with IMPC&apos;s all-in-one
+              voice-over.
             </Typography>
+           
           </Stack>
-          <Typography
-            variant="h1"
-            fontWeight={"bold"}
-            color={"#279edc"}
-            fontSize={"10rem"}
-          >
-            800+
-          </Typography>
+            <VoiceSelectionGrid />
+       
           <Typography variant="h5" textAlign={"center"} fontWeight={"bold"}>
-            Trusted by Companies & artists globally
+            Trusted by Companies globally
           </Typography>
         </Stack>
       </Paper>
+     
     </Stack>
   );
 };
