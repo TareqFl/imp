@@ -102,7 +102,8 @@ const FirstSection = () => {
              Make and Edit Voice Overs Effortlessly
             </Typography>
             <Typography variant="h5" textAlign={"center"}>
-            Bring your projects to life with IMPC's all-in-one voice-over.
+           Bring your projects to life with IMPC&apos;s all-in-one voice-over.
+
             </Typography>
           </Stack>
           <Typography
