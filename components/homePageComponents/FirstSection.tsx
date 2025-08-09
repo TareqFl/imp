@@ -2,6 +2,8 @@
 import { Box, Button, Grid, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
 import CustomCard from "./firstSectionComps/CustomCard";
+import { WhatsApp } from "@mui/icons-material";
+import { contactUs } from "@/utils";
 
 const FirstSection = () => {
   return (
@@ -36,7 +38,7 @@ const FirstSection = () => {
           gap={2}
         >
           <Typography variant="h6" fontWeight={"bold"} alignSelf={"start"}>
-            AI Voice Generator: Most Realistic AI Text to Speech
+            IMPC STUDIO: The Voice of Your Brand
           </Typography>
           <Typography
             variant="h3"
@@ -44,17 +46,20 @@ const FirstSection = () => {
             sx={{
               span: {
                 color: "#1976d2",
+                textTransform: "uppercase",
               },
             }}
+            component={"div"}
           >
-            Hyper realistic AI voice generator that <span>captivates</span> your
-            audience
+            Captivate your audience with the <span>Best voice</span>.
           </Typography>
           <Typography variant="body1">
-            Join the over 2,000,000 users who love LOVO AI. Our award-winning
-            voice generator and text to speech software is packed with 500+
-            voices in 100 languages. Create engaging videos with voice for
-            marketing, training, social media, and more!
+            At IMPC STUDIO, we believe a powerful voice is the key to an
+            unforgettable message. Our amazing audio services bring your content
+            to life with a diverse roster of professional voice talents. We
+            offer a full spectrum of voiceover solutions for every need. Make
+            engaging videos with voice for marketing, training, social media,
+            and more!
           </Typography>
           <Button
             variant="contained"
@@ -64,8 +69,10 @@ const FirstSection = () => {
               padding: "12px 48px",
               borderRadius: 2,
             }}
+            onClick={contactUs}
+            endIcon={<WhatsApp/>}
           >
-            <Typography fontWeight={"bold"}>Start now for free</Typography>
+            <Typography fontWeight={"bold"}>Chat on Whatsapp</Typography>
           </Button>
         </Box>
 
@@ -92,10 +99,10 @@ const FirstSection = () => {
         >
           <Stack>
             <Typography variant="h5" textAlign={"center"}>
-              Create and edit videos effortlessly
+             Make and Edit Voice Overs Effortlessly
             </Typography>
             <Typography variant="h5" textAlign={"center"}>
-              with Genny’s all-in-one voice and video editing platform.
+            Bring your projects to life with IMPC's all-in-one voice-over.
             </Typography>
           </Stack>
           <Typography
@@ -104,10 +111,10 @@ const FirstSection = () => {
             color={"#279edc"}
             fontSize={"10rem"}
           >
-            2,000,000+
+            800+
           </Typography>
           <Typography variant="h5" textAlign={"center"} fontWeight={"bold"}>
-            Trusted by professionals & artists globally
+            Trusted by Companies & artists globally
           </Typography>
         </Stack>
       </Paper>

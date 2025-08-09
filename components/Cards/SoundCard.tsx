@@ -148,14 +148,16 @@ const SoundCard: React.FC<SoundCardProps> = ({
         </IconButton>
       </Stack>
       <Button
-        variant="contained"
+        variant={isSelected? "contained":'outlined'}
         fullWidth
         sx={{
           marginTop: "auto",
-          borderRadius: 0,
           height: 20,
           textTransform: "none",
           display: pickVoice === undefined ? "flex" : "none",
+          borderBottomLeftRadius:16,
+          borderBottomRightRadius:16
+          
         }}
         endIcon={isSelected ? <GiCheckMark /> : undefined}
         onClick={isSelected ? handleRemoveSoundCard : handleSelectVoice}

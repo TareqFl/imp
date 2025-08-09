@@ -21,7 +21,9 @@ import {
   signInWithPopup,
   signInWithEmailAndPassword,
 } from "firebase/auth";
-import { auth, db } from "@/firebase";
+import { auth
+  // , db
+ } from "@/firebase";
 import {
   deleteField,
   doc,
@@ -94,82 +96,82 @@ const AuthForm = () => {
       // The signed-in user info.
       const userInfo = result.user;
       const { displayName, email } = userInfo;
-      const docRef = doc(db, "members", userInfo.email!);
-      const docSnap = await getDoc(docRef);
+      // const docRef = doc(db, "members", userInfo.email!);
+      // const docSnap = await getDoc(docRef);
 
       // if snap exists check if client or not
-      if (docSnap.exists()) {
-        const { isAdmin, isTeam, user } = docSnap.data() as {
-          user: string;
-          email: string;
-          isAdmin: boolean;
-          isTeam: boolean;
-          isClient: boolean;
-        };
+      // if (docSnap.exists()) {
+      //   const { isAdmin, isTeam, user } = docSnap.data() as {
+      //     user: string;
+      //     email: string;
+      //     isAdmin: boolean;
+      //     isTeam: boolean;
+      //     isClient: boolean;
+      //   };
 
-        if (isAdmin) {
-          router.replace("/controlPanel/");
-          return toast(`Welcome ${user} 🎉🎊`, {
-            position: "bottom-left",
-            hideProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "colored",
-            type: "default",
-            delay: 1500,
-            autoClose: 2000,
-          });
-        } else if (isTeam) {
-          router.replace("/team");
-          return toast(`Welcome ${user} 🎉🎊`, {
-            position: "bottom-left",
-            hideProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "colored",
-            type: "default",
-            delay: 1500,
-            autoClose: 2000,
-          });
-        } else if (isClient) {
-          router.replace("/");
-          return toast(`Welcome ${user} 🎉🎊`, {
-            position: "bottom-left",
-            hideProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "colored",
-            type: "default",
-            delay: 1500,
-            autoClose: 2000,
-          });
-        }
-        // If Snap doesnt exist
-      } else {
-        const userEntry = {
-          user: displayName!,
-          email: email!,
-          isClient: true,
-          isAdmin: false,
-          isTeam: false,
-        };
-        await setDoc(docRef, userEntry);
-        router.replace("/");
-        return toast(`Welcome ${userInfo.displayName} 🎉🎊`, {
-          position: "bottom-left",
-          hideProgressBar: false,
-          closeOnClick: false,
-          pauseOnHover: true,
-          draggable: true,
-          theme: "colored",
-          type: "default",
-          delay: 1500,
-          autoClose: 2000,
-        });
-      }
+      //   if (isAdmin) {
+      //     router.replace("/controlPanel/");
+      //     return toast(`Welcome ${user} 🎉🎊`, {
+      //       position: "bottom-left",
+      //       hideProgressBar: false,
+      //       closeOnClick: false,
+      //       pauseOnHover: true,
+      //       draggable: true,
+      //       theme: "colored",
+      //       type: "default",
+      //       delay: 1500,
+      //       autoClose: 2000,
+      //     });
+      //   } else if (isTeam) {
+      //     router.replace("/team");
+      //     return toast(`Welcome ${user} 🎉🎊`, {
+      //       position: "bottom-left",
+      //       hideProgressBar: false,
+      //       closeOnClick: false,
+      //       pauseOnHover: true,
+      //       draggable: true,
+      //       theme: "colored",
+      //       type: "default",
+      //       delay: 1500,
+      //       autoClose: 2000,
+      //     });
+      //   } else if (isClient) {
+      //     router.replace("/");
+      //     return toast(`Welcome ${user} 🎉🎊`, {
+      //       position: "bottom-left",
+      //       hideProgressBar: false,
+      //       closeOnClick: false,
+      //       pauseOnHover: true,
+      //       draggable: true,
+      //       theme: "colored",
+      //       type: "default",
+      //       delay: 1500,
+      //       autoClose: 2000,
+      //     });
+      //   }
+      //   // If Snap doesnt exist
+      // } else {
+      //   const userEntry = {
+      //     user: displayName!,
+      //     email: email!,
+      //     isClient: true,
+      //     isAdmin: false,
+      //     isTeam: false,
+      //   };
+      //   await setDoc(docRef, userEntry);
+      //   router.replace("/");
+      //   return toast(`Welcome ${userInfo.displayName} 🎉🎊`, {
+      //     position: "bottom-left",
+      //     hideProgressBar: false,
+      //     closeOnClick: false,
+      //     pauseOnHover: true,
+      //     draggable: true,
+      //     theme: "colored",
+      //     type: "default",
+      //     delay: 1500,
+      //     autoClose: 2000,
+      //   });
+      // }
     } catch (err) {
       const error = err as any;
       toast(`Something Went Wrong please try again ${error.message}`, {
@@ -186,152 +188,152 @@ const AuthForm = () => {
   };
 
   // Register with email and password
-  const handleEmailAndPassword = async () => {
-    const validation = validateEmail(form.email);
-    // Validation email
-    if (!validation)
-      return setEmailValidation({
-        warningText: "Please enter a valid email: user@example.com",
-        isVerified: true,
-      });
+  // const handleEmailAndPassword = async () => {
+  //   const validation = validateEmail(form.email);
+  //   // Validation email
+  //   if (!validation)
+  //     return setEmailValidation({
+  //       warningText: "Please enter a valid email: user@example.com",
+  //       isVerified: true,
+  //     });
 
-    try {
-      const docRef = doc(db, "members", email);
-      const docSnap = await getDoc(docRef);
-      const snapData = docSnap.data() as {
-        user: string;
-        email: string;
-        isAdmin: boolean;
-        isClient: false;
-        isTeam: boolean;
-        password?: string;
-      };
-      if (authFormType === "Register Account" && !docSnap.exists()) {
-        await createUserWithEmailAndPassword(auth, email, password);
-        const userEntry = {
-          user,
-          email,
-          isClient,
-        };
-        await setDoc(docRef, userEntry);
-        router.replace("/");
-        return toast(`Welcome ${user} 🎉🎊`, {
-          position: "bottom-left",
-          hideProgressBar: false,
-          closeOnClick: false,
-          pauseOnHover: true,
-          draggable: true,
-          theme: "colored",
-          type: "default",
-          delay: 1500,
-          autoClose: 2000,
-        });
-      }
-      if (authFormType === "Register Account" && docSnap.exists()) {
-        return toast("Email is already Registered", {
-          position: "bottom-left",
-          theme: "colored",
-          type: "error",
-        });
-      }
+  //   try {
+  //     const docRef = doc(db, "members", email);
+  //     const docSnap = await getDoc(docRef);
+  //     const snapData = docSnap.data() as {
+  //       user: string;
+  //       email: string;
+  //       isAdmin: boolean;
+  //       isClient: false;
+  //       isTeam: boolean;
+  //       password?: string;
+  //     };
+  //     if (authFormType === "Register Account" && !docSnap.exists()) {
+  //       await createUserWithEmailAndPassword(auth, email, password);
+  //       const userEntry = {
+  //         user,
+  //         email,
+  //         isClient,
+  //       };
+  //       await setDoc(docRef, userEntry);
+  //       router.replace("/");
+  //       return toast(`Welcome ${user} 🎉🎊`, {
+  //         position: "bottom-left",
+  //         hideProgressBar: false,
+  //         closeOnClick: false,
+  //         pauseOnHover: true,
+  //         draggable: true,
+  //         theme: "colored",
+  //         type: "default",
+  //         delay: 1500,
+  //         autoClose: 2000,
+  //       });
+  //     }
+  //     if (authFormType === "Register Account" && docSnap.exists()) {
+  //       return toast("Email is already Registered", {
+  //         position: "bottom-left",
+  //         theme: "colored",
+  //         type: "error",
+  //       });
+  //     }
 
-      if (authFormType === "Sign In" && docSnap.exists()) {
-        if (snapData.isClient) {
-          await signInWithEmailAndPassword(auth, email, password);
-          router.replace("/");
-          return toast(`Welcome ${snapData.user} 🎉🎊`, {
-            position: "bottom-left",
-            hideProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "colored",
-            type: "default",
-            delay: 1500,
-            autoClose: 2000,
-          });
-        }
-        if (snapData.isAdmin && snapData.password === undefined) {
-          await signInWithEmailAndPassword(auth, email, password);
-          router.replace("/controlPanel/");
-          return toast(`Welcome ${snapData.user} 🎉🎊`, {
-            position: "bottom-left",
-            hideProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "colored",
-            type: "default",
-            delay: 1500,
-            autoClose: 2000,
-          });
-        }
-        if (
-          snapData.isAdmin &&
-          snapData.password &&
-          snapData.password.length > 0
-        ) {
-          await createUserWithEmailAndPassword(auth, email, password);
-          await updateDoc(docRef, { password: deleteField() });
-          router.replace("/controlPanel/");
-          return toast(`Welcome ${snapData.user} 🎉🎊`, {
-            position: "bottom-left",
-            hideProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "colored",
-            type: "default",
-            delay: 1500,
-            autoClose: 2000,
-          });
-        }
-        if (snapData.isTeam && snapData.password === undefined) {
-          await signInWithEmailAndPassword(auth, email, password);
-          router.replace("/controlPanel/team");
-          return toast(`Welcome ${snapData.user} 🎉🎊`, {
-            position: "bottom-left",
-            hideProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "colored",
-            type: "default",
-            delay: 1500,
-            autoClose: 2000,
-          });
-        }
-        if (
-          snapData.isTeam &&
-          snapData.password &&
-          snapData.password.length > 0
-        ) {
-          await createUserWithEmailAndPassword(auth, email, password);
-          await updateDoc(docRef, { password: deleteField() });
-          router.replace("/controlPanel/team");
-          return toast(`Welcome ${snapData.user} 🎉🎊`, {
-            position: "bottom-left",
-            hideProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "colored",
-            type: "default",
-            delay: 1500,
-            autoClose: 2000,
-          });
-        }
-      }
-    } catch (error) {
-      const err = error as Error;
+  //     if (authFormType === "Sign In" && docSnap.exists()) {
+  //       if (snapData.isClient) {
+  //         await signInWithEmailAndPassword(auth, email, password);
+  //         router.replace("/");
+  //         return toast(`Welcome ${snapData.user} 🎉🎊`, {
+  //           position: "bottom-left",
+  //           hideProgressBar: false,
+  //           closeOnClick: false,
+  //           pauseOnHover: true,
+  //           draggable: true,
+  //           theme: "colored",
+  //           type: "default",
+  //           delay: 1500,
+  //           autoClose: 2000,
+  //         });
+  //       }
+  //       if (snapData.isAdmin && snapData.password === undefined) {
+  //         await signInWithEmailAndPassword(auth, email, password);
+  //         router.replace("/controlPanel/");
+  //         return toast(`Welcome ${snapData.user} 🎉🎊`, {
+  //           position: "bottom-left",
+  //           hideProgressBar: false,
+  //           closeOnClick: false,
+  //           pauseOnHover: true,
+  //           draggable: true,
+  //           theme: "colored",
+  //           type: "default",
+  //           delay: 1500,
+  //           autoClose: 2000,
+  //         });
+  //       }
+  //       if (
+  //         snapData.isAdmin &&
+  //         snapData.password &&
+  //         snapData.password.length > 0
+  //       ) {
+  //         await createUserWithEmailAndPassword(auth, email, password);
+  //         await updateDoc(docRef, { password: deleteField() });
+  //         router.replace("/controlPanel/");
+  //         return toast(`Welcome ${snapData.user} 🎉🎊`, {
+  //           position: "bottom-left",
+  //           hideProgressBar: false,
+  //           closeOnClick: false,
+  //           pauseOnHover: true,
+  //           draggable: true,
+  //           theme: "colored",
+  //           type: "default",
+  //           delay: 1500,
+  //           autoClose: 2000,
+  //         });
+  //       }
+  //       if (snapData.isTeam && snapData.password === undefined) {
+  //         await signInWithEmailAndPassword(auth, email, password);
+  //         router.replace("/controlPanel/team");
+  //         return toast(`Welcome ${snapData.user} 🎉🎊`, {
+  //           position: "bottom-left",
+  //           hideProgressBar: false,
+  //           closeOnClick: false,
+  //           pauseOnHover: true,
+  //           draggable: true,
+  //           theme: "colored",
+  //           type: "default",
+  //           delay: 1500,
+  //           autoClose: 2000,
+  //         });
+  //       }
+  //       if (
+  //         snapData.isTeam &&
+  //         snapData.password &&
+  //         snapData.password.length > 0
+  //       ) {
+  //         await createUserWithEmailAndPassword(auth, email, password);
+  //         await updateDoc(docRef, { password: deleteField() });
+  //         router.replace("/controlPanel/team");
+  //         return toast(`Welcome ${snapData.user} 🎉🎊`, {
+  //           position: "bottom-left",
+  //           hideProgressBar: false,
+  //           closeOnClick: false,
+  //           pauseOnHover: true,
+  //           draggable: true,
+  //           theme: "colored",
+  //           type: "default",
+  //           delay: 1500,
+  //           autoClose: 2000,
+  //         });
+  //       }
+  //     }
+  //   } catch (error) {
+  //     const err = error as Error;
 
-      toast(`Invalid Password or Email`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
-  };
+  //     toast(`Invalid Password or Email`, {
+  //       position: "bottom-left",
+  //       theme: "colored",
+  //       type: "error",
+  //     });
+  //   }
+  // };
 
   const handleChangeFormType = () => {
     if (authFormType === "Sign In") {
@@ -446,7 +448,9 @@ const AuthForm = () => {
             Forgot password?
           </Button>
         </Stack>
-        <Button variant="contained" onClick={handleEmailAndPassword}>
+        <Button variant="contained"
+        //  onClick={handleEmailAndPassword}
+         >
           {/* Continue */}
           {authFormType}
         </Button>

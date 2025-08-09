@@ -1,6 +1,6 @@
 import CustomAutoComplete from "@/components/CustomAutoComplete";
 
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setOpenRowHandler } from "@/redux/reducers";
 import { Button, Stack, Typography } from "@mui/material";
@@ -27,8 +27,8 @@ const EditorTableView = ({
 
   const handleSubmit = async () => {
     try {
-      const docRef = doc(db, "requests", requestId);
-      await updateDoc(docRef, { editor: value });
+      // const docRef = doc(db, "requests", requestId);
+      // await updateDoc(docRef, { editor: value });
 
       toast(`Succusffuly changed editor to ${value}`, {
         position: "bottom-left",

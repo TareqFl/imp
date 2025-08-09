@@ -1,5 +1,7 @@
 import { TeamMember, THuman } from "@/const";
-import { db, storage } from "@/firebase";
+import {
+  //  db,
+   storage } from "@/firebase";
 import { useAppSelector } from "@/redux/hooks";
 import {
   Box,
@@ -50,46 +52,46 @@ const AddSoundCardForm = () => {
   const { category, code, lang, language, name, human } = form;
 
   const handleSubmit = async () => {
-    const file = fileRef.current?.files?.[0];
+    // const file = fileRef.current?.files?.[0];
 
-    if (
-      name === "" ||
-      language === "" ||
-      lang === "" ||
-      code === "" ||
-      category === "" ||
-      !file
-    ) {
-      return toast("Empty Fields", {
-        theme: "colored",
-        type: "error",
-        position: "bottom-left",
-      });
-    }
+    // if (
+    //   name === "" ||
+    //   language === "" ||
+    //   lang === "" ||
+    //   code === "" ||
+    //   category === "" ||
+    //   !file
+    // ) {
+    //   return toast("Empty Fields", {
+    //     theme: "colored",
+    //     type: "error",
+    //     position: "bottom-left",
+    //   });
+    // }
 
-    try {
-      setIsLoading(true);
-      const docRef = collection(db, "soundCards");
-      const audio_storage_ref = ref(storage, `audio/${uuidv4()}`);
-      const response = await uploadBytes(audio_storage_ref, file);
-      const {
-        ref: { name },
-      } = response;
-      const audio = await getDownloadURL(audio_storage_ref);
-      await addDoc(docRef, { ...form, audio, audioId: name });
+    // try {
+    //   setIsLoading(true);
+    //   const docRef = collection(db, "soundCards");
+    //   const audio_storage_ref = ref(storage, `audio/${uuidv4()}`);
+    //   const response = await uploadBytes(audio_storage_ref, file);
+    //   const {
+    //     ref: { name },
+    //   } = response;
+    //   const audio = await getDownloadURL(audio_storage_ref);
+    //   await addDoc(docRef, { ...form, audio, audioId: name });
 
-      setForm(initialState);
-      fileRef.current.value = "";
-      setClearFields((prev) => !prev);
-    } catch (error) {
-      toast("Something went wrong please try again", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    } finally {
-      setIsLoading(false);
-    }
+    //   setForm(initialState);
+    //   fileRef.current.value = "";
+    //   setClearFields((prev) => !prev);
+    // } catch (error) {
+    //   toast("Something went wrong please try again", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // } finally {
+    //   setIsLoading(false);
+    // }
   };
 
   React.useEffect(() => {}, [form]);

@@ -13,7 +13,9 @@ import {
 import { getDownloadURL, ref } from "firebase/storage";
 import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { useAppSelector } from "@/redux/hooks";
-import { db, storage } from "@/firebase";
+import {
+  //  db, 
+   storage } from "@/firebase";
 import ClientChatBody from "./ClientChatBody";
 import { formatTime } from "@/helper";
 import { toast } from "react-toastify";
@@ -32,34 +34,34 @@ const ClientChat = () => {
   const [isPLaying, setIsPlaying] = React.useState(false);
   const audioRef = React.useRef<HTMLAudioElement | null>(null); // Ref for the audio element
 
-  const handleChat = async () => {
-    setIsLoading(true);
-    if (!account) return;
+  // const handleChat = async () => {
+  //   setIsLoading(true);
+  //   if (!account) return;
 
-    const { email } = account;
-    const docRef = doc(db, "chats", chatId);
-    const newMessage = {
-      date: new Date().toISOString(),
-      email,
-      isClient: true,
-      message,
-    };
-    try {
-      const newChat = [...chats, newMessage];
-      const myDoc = await getDoc(docRef);
+  //   const { email } = account;
+  //   const docRef = doc(db, "chats", chatId);
+  //   const newMessage = {
+  //     date: new Date().toISOString(),
+  //     email,
+  //     isClient: true,
+  //     message,
+  //   };
+  //   try {
+  //     const newChat = [...chats, newMessage];
+  //     const myDoc = await getDoc(docRef);
 
-      if (myDoc.exists()) {
-        await updateDoc(docRef, { chats: newChat });
-      } else {
-        await setDoc(docRef, { chats: [newMessage] });
-      }
-    } catch (error) {
-      console.error("Error updating chat:", error);
-    } finally {
-      setIsLoading(false);
-      setMessage("");
-    }
-  };
+  //     if (myDoc.exists()) {
+  //       await updateDoc(docRef, { chats: newChat });
+  //     } else {
+  //       await setDoc(docRef, { chats: [newMessage] });
+  //     }
+  //   } catch (error) {
+  //     console.error("Error updating chat:", error);
+  //   } finally {
+  //     setIsLoading(false);
+  //     setMessage("");
+  //   }
+  // };
 
   // Fetch audio link
   React.useEffect(() => {
@@ -160,24 +162,24 @@ const ClientChat = () => {
             style: { color: "white" },
           }}
           onChange={async (e) => {
-            const { value } = e.currentTarget;
-            setMessage(value);
-            const docRef = doc(db, "chats", chatId);
-            const myDoc = await getDoc(docRef);
-            if (value.length === 0) {
-              setLabel("Type a message");
-              if (myDoc.exists() && clientIsTyping) {
-                await updateDoc(docRef, { clientIsTyping: false });
-              }
-            } else {
-              setLabel("");
-              if (myDoc.exists() && !clientIsTyping) {
-                await updateDoc(docRef, { clientIsTyping: true });
-                setTimeout(async () => {
-                  await updateDoc(docRef, { clientIsTyping: false });
-                }, 3000);
-              }
-            }
+            // const { value } = e.currentTarget;
+            // setMessage(value);
+            // const docRef = doc(db, "chats", chatId);
+            // const myDoc = await getDoc(docRef);
+            // if (value.length === 0) {
+            //   setLabel("Type a message");
+            //   if (myDoc.exists() && clientIsTyping) {
+            //     await updateDoc(docRef, { clientIsTyping: false });
+            //   }
+            // } else {
+            //   setLabel("");
+            //   if (myDoc.exists() && !clientIsTyping) {
+            //     await updateDoc(docRef, { clientIsTyping: true });
+            //     setTimeout(async () => {
+            //       await updateDoc(docRef, { clientIsTyping: false });
+            //     }, 3000);
+            //   }
+            // }
           }}
         />
 
@@ -186,7 +188,7 @@ const ClientChat = () => {
           variant="contained"
           endIcon={<Send />}
           sx={{ height: "100%", transition: "1s" }}
-          onClick={handleChat}
+          // onClick={handleChat}
         >
           Send
         </Button>

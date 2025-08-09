@@ -1,5 +1,5 @@
 import { TeamMember } from "@/const";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { useAppSelector } from "@/redux/hooks";
 import {
   Button,
@@ -73,8 +73,8 @@ const TeamManagementModalComps = () => {
     try {
       setIsLoading(true);
       const { id, ...others } = updatedMember;
-      const docRef = doc(db, "members", id);
-      await updateDoc(docRef, { ...others });
+      // const docRef = doc(db, "members", id);
+      // await updateDoc(docRef, { ...others });
       toast("Member Updated succussfully", {
         position: "bottom-left",
         theme: "colored",

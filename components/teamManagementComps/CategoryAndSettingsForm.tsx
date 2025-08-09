@@ -1,5 +1,5 @@
 import { InputName } from "@/const";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { useAppSelector } from "@/redux/hooks";
 import { Button, Stack, TextField, Typography } from "@mui/material";
 import { addDoc, collection, doc, setDoc } from "firebase/firestore";
@@ -61,145 +61,145 @@ const CategoryAndSettingsForm = () => {
   };
 
   const submitCategory = async () => {
-    // find a registered category in order to prevent duplication.
-    const capturedValue = categoryAndSettings.category.find(
-      (el) => el.category === category
-    );
-    if (capturedValue)
-      return toast(`${category} already exists`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
+    // // find a registered category in order to prevent duplication.
+    // const capturedValue = categoryAndSettings.category.find(
+    //   (el) => el.category === category
+    // );
+    // if (capturedValue)
+    //   return toast(`${category} already exists`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
 
-    try {
-      const docRef = collection(db, "categories");
-      await addDoc(docRef, { category });
-      toast(`New category added ${category}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setFields((prev) => ({ ...prev, category: "" }));
-    } catch (error) {
-      toast(`Failed to add ${category}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // try {
+    //   const docRef = collection(db, "categories");
+    //   await addDoc(docRef, { category });
+    //   toast(`New category added ${category}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setFields((prev) => ({ ...prev, category: "" }));
+    // } catch (error) {
+    //   toast(`Failed to add ${category}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
   const submitCountryCode = async () => {
-    // find a registered country code in order to prevent duplication.
-    const capturedValue = categoryAndSettings.countryCode.find(
-      (el) => el.countryCode === countryCode
-    );
-    if (capturedValue)
-      return toast(`${countryCode} already exists`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    try {
-      const docRef = collection(db, "countriesCodes");
-      await addDoc(docRef, { countryCode });
-      toast(`New country code added ${countryCode}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setFields((prev) => ({ ...prev, countryCode: "" }));
-    } catch (error) {
-      toast(`Failed to add ${countryCode}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // // find a registered country code in order to prevent duplication.
+    // const capturedValue = categoryAndSettings.countryCode.find(
+    //   (el) => el.countryCode === countryCode
+    // );
+    // if (capturedValue)
+    //   return toast(`${countryCode} already exists`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // try {
+    //   const docRef = collection(db, "countriesCodes");
+    //   await addDoc(docRef, { countryCode });
+    //   toast(`New country code added ${countryCode}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setFields((prev) => ({ ...prev, countryCode: "" }));
+    // } catch (error) {
+    //   toast(`Failed to add ${countryCode}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
   const submitLanguage = async () => {
-    // find a registered language in order to prevent duplication.
-    const capturedValue = categoryAndSettings.language.find(
-      (el) => el.language === language
-    );
-    if (capturedValue)
-      return toast(`${language}   already exists`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    try {
-      const docRef = collection(db, "languages");
-      await addDoc(docRef, { language, languageCode });
-      toast(`New Language added ${language} ${languageCode}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setFields((prev) => ({ ...prev, language: "", languageCode: "" }));
-    } catch (error) {
-      toast(`Failed to add  ${language} ${languageCode}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // // find a registered language in order to prevent duplication.
+    // const capturedValue = categoryAndSettings.language.find(
+    //   (el) => el.language === language
+    // );
+    // if (capturedValue)
+    //   return toast(`${language}   already exists`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // try {
+    //   const docRef = collection(db, "languages");
+    //   await addDoc(docRef, { language, languageCode });
+    //   toast(`New Language added ${language} ${languageCode}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setFields((prev) => ({ ...prev, language: "", languageCode: "" }));
+    // } catch (error) {
+    //   toast(`Failed to add  ${language} ${languageCode}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
   const submitLanguageCode = async () => {
-    // find a registered language code in order to prevent duplication.
-    const capturedValue = categoryAndSettings.languageCode.find(
-      (el) => el.languageCode === languageCode
-    );
-    if (capturedValue)
-      return toast(`${languageCode}   already exists`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    try {
-      const docRef = collection(db, "languagesCodes");
-      await addDoc(docRef, { languageCode });
-      toast(`New Language added  ${languageCode}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setFields((prev) => ({ ...prev, languageCode: "" }));
-    } catch (error) {
-      toast(`Failed to add  ${languageCode}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // // find a registered language code in order to prevent duplication.
+    // const capturedValue = categoryAndSettings.languageCode.find(
+    //   (el) => el.languageCode === languageCode
+    // );
+    // if (capturedValue)
+    //   return toast(`${languageCode}   already exists`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // try {
+    //   const docRef = collection(db, "languagesCodes");
+    //   await addDoc(docRef, { languageCode });
+    //   toast(`New Language added  ${languageCode}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setFields((prev) => ({ ...prev, languageCode: "" }));
+    // } catch (error) {
+    //   toast(`Failed to add  ${languageCode}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
   const submitEventType = async () => {
-    // find a registered event type in order to prevent duplication.
-    const capturedValue = categoryAndSettings.eventTypes.find(
-      (el) => el.eventType === eventType
-    );
-    if (capturedValue)
-      return toast(`${eventType}   already exists`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    try {
-      const docRef = collection(db, "eventsTypes");
-      await addDoc(docRef, { eventType });
-      toast(`New Event Type added  ${eventType}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setFields((prev) => ({ ...prev, eventType: "" }));
-    } catch (error) {
-      toast(`Failed to add  ${eventType}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // // find a registered event type in order to prevent duplication.
+    // const capturedValue = categoryAndSettings.eventTypes.find(
+    //   (el) => el.eventType === eventType
+    // );
+    // if (capturedValue)
+    //   return toast(`${eventType}   already exists`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // try {
+    //   const docRef = collection(db, "eventsTypes");
+    //   await addDoc(docRef, { eventType });
+    //   toast(`New Event Type added  ${eventType}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setFields((prev) => ({ ...prev, eventType: "" }));
+    // } catch (error) {
+    //   toast(`Failed to add  ${eventType}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
 
   return (

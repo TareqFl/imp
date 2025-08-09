@@ -1,6 +1,6 @@
 import CustomAutoComplete from "@/components/CustomAutoComplete";
 import CustomTooltip from "@/components/CustomTooltip";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setOpenRowHandler } from "@/redux/reducers";
 import {
@@ -56,8 +56,8 @@ const AssignedTableViewer = ({
     }
 
     try {
-      const docRef = doc(db, "requests", requestId);
-      await updateDoc(docRef, { assignedTo: noDuplicate });
+      // const docRef = doc(db, "requests", requestId);
+      // await updateDoc(docRef, { assignedTo: noDuplicate });
 
       toast(`Successfully updated assigned members`, {
         position: "bottom-left",

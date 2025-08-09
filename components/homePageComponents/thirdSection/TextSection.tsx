@@ -2,6 +2,7 @@
 
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setRequestedText } from "@/redux/reducers";
+import { maxMessageLength } from "@/utils";
 import { TextField } from "@mui/material";
 import React from "react";
 
@@ -18,11 +19,13 @@ const TextSection = () => {
         const {
           currentTarget: { value },
         } = event;
-        dispatch(setRequestedText({ ...requestedText, text: value }));
+        dispatch(setRequestedText({ ...requestedText, text:  value}));
       }}
-      rows={25}
+      // rows={25}
+      rows={10}
       placeholder="Insert Text"
       multiline
+      inputProps={{ maxLength: maxMessageLength }}
     />
   );
 };

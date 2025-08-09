@@ -1,5 +1,5 @@
 import { TeamMember } from "@/const";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { useAppDispatch } from "@/redux/hooks";
 import { setManagementModal } from "@/redux/reducers";
 import { Box, Button, Paper, Stack, Typography } from "@mui/material";
@@ -43,8 +43,8 @@ const TeamCard = ({
 
   const handleDelete = async () => {
     try {
-      const docRef = doc(db, "members", id);
-      await deleteDoc(docRef);
+      // const docRef = doc(db, "members", id);
+      // await deleteDoc(docRef);
       onDelete();
       toast("Succussfully deleted member", {
         position: "bottom-left",

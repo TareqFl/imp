@@ -5,7 +5,7 @@ import CategoryAndSettingsForm from "./CategoryAndSettingsForm";
 import { AutoCompleteData } from "@/const";
 
 import { deleteDoc, doc, updateDoc } from "firebase/firestore";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { toast } from "react-toastify";
 import CustomAutoComplete from "../CustomAutoComplete";
 
@@ -95,60 +95,60 @@ const CategoriesAndSettings = () => {
     setOpen((prev) => ({ ...prev, openCategory: true }));
   };
   const handleUpdateCategory = async () => {
-    const { id, value, pickedValue } = categoryField;
-    try {
-      const docRef = doc(db, "categories", id);
-      await updateDoc(docRef, { category: value });
-      toast(`Category ${pickedValue} changed to ${value}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setfields((prev) => ({
-        ...prev,
-        categoryField: {
-          id: "",
-          pickedValue: "",
-          value: "",
-          clearCategoryField: !categoryField.clearCategoryField,
-        },
-      }));
-      setOpen((prev) => ({ ...prev, openCategory: false }));
-    } catch (error) {
-      toast("Failed to update Category", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // const { id, value, pickedValue } = categoryField;
+    // try {
+    //   const docRef = doc(db, "categories", id);
+    //   await updateDoc(docRef, { category: value });
+    //   toast(`Category ${pickedValue} changed to ${value}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setfields((prev) => ({
+    //     ...prev,
+    //     categoryField: {
+    //       id: "",
+    //       pickedValue: "",
+    //       value: "",
+    //       clearCategoryField: !categoryField.clearCategoryField,
+    //     },
+    //   }));
+    //   setOpen((prev) => ({ ...prev, openCategory: false }));
+    // } catch (error) {
+    //   toast("Failed to update Category", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
   const handleDeleteCategory = async () => {
-    const { id, pickedValue } = categoryField;
-    try {
-      const docRef = doc(db, "categories", id);
-      await deleteDoc(docRef);
-      toast(`Category ${pickedValue} deleted succussfully`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setfields((prev) => ({
-        ...prev,
-        categoryField: {
-          id: "",
-          pickedValue: "",
-          value: "",
-          clearCategoryField: !categoryField.clearCategoryField,
-        },
-      }));
-      setOpen((prev) => ({ ...prev, openCategory: false }));
-    } catch (error) {
-      toast(`Failed to delete Category ${pickedValue}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // const { id, pickedValue } = categoryField;
+    // try {
+    //   const docRef = doc(db, "categories", id);
+    //   await deleteDoc(docRef);
+    //   toast(`Category ${pickedValue} deleted succussfully`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setfields((prev) => ({
+    //     ...prev,
+    //     categoryField: {
+    //       id: "",
+    //       pickedValue: "",
+    //       value: "",
+    //       clearCategoryField: !categoryField.clearCategoryField,
+    //     },
+    //   }));
+    //   setOpen((prev) => ({ ...prev, openCategory: false }));
+    // } catch (error) {
+    //   toast(`Failed to delete Category ${pickedValue}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
 
   // countryCode
@@ -181,60 +181,60 @@ const CategoriesAndSettings = () => {
     setOpen((prev) => ({ ...prev, openCountryCode: true }));
   };
   const handleUpdateCountryCode = async () => {
-    const { id, value, pickedValue } = countryCodeField;
-    try {
-      const docRef = doc(db, "countriesCodes", id);
-      await updateDoc(docRef, { countryCode: value });
-      toast(`Category ${pickedValue} changed to ${value}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setfields((prev) => ({
-        ...prev,
-        countryCodeField: {
-          id: "",
-          pickedValue: "",
-          value: "",
-          clearCountryCodeField: !countryCodeField.clearCountryCodeField,
-        },
-      }));
-      setOpen((prev) => ({ ...prev, openCountryCode: false }));
-    } catch (error) {
-      toast("Failed to update Category", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // const { id, value, pickedValue } = countryCodeField;
+    // try {
+    //   const docRef = doc(db, "countriesCodes", id);
+    //   await updateDoc(docRef, { countryCode: value });
+    //   toast(`Category ${pickedValue} changed to ${value}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setfields((prev) => ({
+    //     ...prev,
+    //     countryCodeField: {
+    //       id: "",
+    //       pickedValue: "",
+    //       value: "",
+    //       clearCountryCodeField: !countryCodeField.clearCountryCodeField,
+    //     },
+    //   }));
+    //   setOpen((prev) => ({ ...prev, openCountryCode: false }));
+    // } catch (error) {
+    //   toast("Failed to update Category", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
   const handleDeleteCountryCode = async () => {
-    const { id, pickedValue } = countryCodeField;
-    try {
-      const docRef = doc(db, "countriesCodes", id);
-      await deleteDoc(docRef);
-      toast(`Country Code ${pickedValue} deleted succussfully`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setfields((prev) => ({
-        ...prev,
-        countryCodeField: {
-          id: "",
-          pickedValue: "",
-          value: "",
-          clearCountryCodeField: countryCodeField.clearCountryCodeField,
-        },
-      }));
-      setOpen((prev) => ({ ...prev, openCountryCode: false }));
-    } catch (error) {
-      toast(`Failed to delete Country Code ${pickedValue}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // const { id, pickedValue } = countryCodeField;
+    // try {
+    //   const docRef = doc(db, "countriesCodes", id);
+    //   await deleteDoc(docRef);
+    //   toast(`Country Code ${pickedValue} deleted succussfully`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setfields((prev) => ({
+    //     ...prev,
+    //     countryCodeField: {
+    //       id: "",
+    //       pickedValue: "",
+    //       value: "",
+    //       clearCountryCodeField: countryCodeField.clearCountryCodeField,
+    //     },
+    //   }));
+    //   setOpen((prev) => ({ ...prev, openCountryCode: false }));
+    // } catch (error) {
+    //   toast(`Failed to delete Country Code ${pickedValue}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
 
   // language
@@ -262,61 +262,61 @@ const CategoriesAndSettings = () => {
     setOpen((prev) => ({ ...prev, openLanguage: true }));
   };
   const handleUpdateLanguage = async () => {
-    const { id, value, pickedValue } = languageField;
+    // const { id, value, pickedValue } = languageField;
 
-    try {
-      const docRef = doc(db, "languages", id);
-      await updateDoc(docRef, { language: value });
-      toast(`Language Code ${pickedValue} changed to ${value}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setfields((prev) => ({
-        ...prev,
-        languageField: {
-          id: "",
-          pickedValue: "",
-          value: "",
-          clearLanguageField: !languageField.clearLanguageField,
-        },
-      }));
-      setOpen((prev) => ({ ...prev, openLanguage: false }));
-    } catch (error) {
-      toast("Failed to update Language Code", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // try {
+    //   const docRef = doc(db, "languages", id);
+    //   await updateDoc(docRef, { language: value });
+    //   toast(`Language Code ${pickedValue} changed to ${value}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setfields((prev) => ({
+    //     ...prev,
+    //     languageField: {
+    //       id: "",
+    //       pickedValue: "",
+    //       value: "",
+    //       clearLanguageField: !languageField.clearLanguageField,
+    //     },
+    //   }));
+    //   setOpen((prev) => ({ ...prev, openLanguage: false }));
+    // } catch (error) {
+    //   toast("Failed to update Language Code", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
   const handleDeleteLanguage = async () => {
-    const { id, pickedValue } = LanguageCodeField;
-    try {
-      const docRef = doc(db, "languages", id);
-      await deleteDoc(docRef);
-      toast(`Language ${pickedValue} deleted succussfully`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setfields((prev) => ({
-        ...prev,
-        languageField: {
-          id: "",
-          pickedValue: "",
-          value: "",
-          clearLanguageField: !languageField.clearLanguageField,
-        },
-      }));
-      setOpen((prev) => ({ ...prev, openLanguage: false }));
-    } catch (error) {
-      toast(`Failed to delete Language ${pickedValue}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // const { id, pickedValue } = LanguageCodeField;
+    // try {
+    //   const docRef = doc(db, "languages", id);
+    //   await deleteDoc(docRef);
+    //   toast(`Language ${pickedValue} deleted succussfully`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setfields((prev) => ({
+    //     ...prev,
+    //     languageField: {
+    //       id: "",
+    //       pickedValue: "",
+    //       value: "",
+    //       clearLanguageField: !languageField.clearLanguageField,
+    //     },
+    //   }));
+    //   setOpen((prev) => ({ ...prev, openLanguage: false }));
+    // } catch (error) {
+    //   toast(`Failed to delete Language ${pickedValue}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
 
   // Language Code
@@ -349,62 +349,62 @@ const CategoriesAndSettings = () => {
     setOpen((prev) => ({ ...prev, openLanguageCode: true }));
   };
   const handleUpdateLanguageCode = async () => {
-    const { id, value, pickedValue } = LanguageCodeField;
+    // const { id, value, pickedValue } = LanguageCodeField;
 
-    try {
-      const docRef = doc(db, "languagesCodes", id);
+    // try {
+    //   const docRef = doc(db, "languagesCodes", id);
 
-      await updateDoc(docRef, { languageCode: value });
-      toast(`Language Code ${pickedValue} changed to ${value}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setfields((prev) => ({
-        ...prev,
-        LanguageCodeField: {
-          id: "",
-          pickedValue: "",
-          value: "",
-          clearLanguageCodeField: !LanguageCodeField.clearLanguageCodeField,
-        },
-      }));
-      setOpen((prev) => ({ ...prev, openLanguageCode: false }));
-    } catch (error) {
-      toast("Failed to update Language Code", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    //   await updateDoc(docRef, { languageCode: value });
+    //   toast(`Language Code ${pickedValue} changed to ${value}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setfields((prev) => ({
+    //     ...prev,
+    //     LanguageCodeField: {
+    //       id: "",
+    //       pickedValue: "",
+    //       value: "",
+    //       clearLanguageCodeField: !LanguageCodeField.clearLanguageCodeField,
+    //     },
+    //   }));
+    //   setOpen((prev) => ({ ...prev, openLanguageCode: false }));
+    // } catch (error) {
+    //   toast("Failed to update Language Code", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
   const handleDeleteLanguageCode = async () => {
-    const { id, pickedValue } = LanguageCodeField;
-    try {
-      const docRef = doc(db, "languagesCodes", id);
-      await deleteDoc(docRef);
-      toast(`Language ${pickedValue} deleted succussfully`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setfields((prev) => ({
-        ...prev,
-        LanguageCodeField: {
-          id: "",
-          pickedValue: "",
-          value: "",
-          clearLanguageCodeField: !LanguageCodeField.clearLanguageCodeField,
-        },
-      }));
-      setOpen((prev) => ({ ...prev, openLanguageCode: false }));
-    } catch (error) {
-      toast(`Failed to delete Language ${pickedValue}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // const { id, pickedValue } = LanguageCodeField;
+    // try {
+    //   const docRef = doc(db, "languagesCodes", id);
+    //   await deleteDoc(docRef);
+    //   toast(`Language ${pickedValue} deleted succussfully`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setfields((prev) => ({
+    //     ...prev,
+    //     LanguageCodeField: {
+    //       id: "",
+    //       pickedValue: "",
+    //       value: "",
+    //       clearLanguageCodeField: !LanguageCodeField.clearLanguageCodeField,
+    //     },
+    //   }));
+    //   setOpen((prev) => ({ ...prev, openLanguageCode: false }));
+    // } catch (error) {
+    //   toast(`Failed to delete Language ${pickedValue}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
 
   // eventsTypes
@@ -437,60 +437,60 @@ const CategoriesAndSettings = () => {
     setOpen((prev) => ({ ...prev, openEventType: true }));
   };
   const handleUpdateEventType = async () => {
-    const { id, value, pickedValue } = eventTypeField;
-    try {
-      const docRef = doc(db, "eventsTypes", id);
-      await updateDoc(docRef, { eventType: value });
-      toast(`Event Type ${pickedValue} changed to ${value}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setfields((prev) => ({
-        ...prev,
-        eventTypeField: {
-          id: "",
-          pickedValue: "",
-          value: "",
-          clearEventTypeField: !eventTypeField.clearEventTypeField,
-        },
-      }));
-      setOpen((prev) => ({ ...prev, openEventType: false }));
-    } catch (error) {
-      toast("Failed to update Event Type", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // const { id, value, pickedValue } = eventTypeField;
+    // try {
+    //   const docRef = doc(db, "eventsTypes", id);
+    //   await updateDoc(docRef, { eventType: value });
+    //   toast(`Event Type ${pickedValue} changed to ${value}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setfields((prev) => ({
+    //     ...prev,
+    //     eventTypeField: {
+    //       id: "",
+    //       pickedValue: "",
+    //       value: "",
+    //       clearEventTypeField: !eventTypeField.clearEventTypeField,
+    //     },
+    //   }));
+    //   setOpen((prev) => ({ ...prev, openEventType: false }));
+    // } catch (error) {
+    //   toast("Failed to update Event Type", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
   const handleDeleteEventType = async () => {
-    const { id, pickedValue } = eventTypeField;
-    try {
-      const docRef = doc(db, "eventsTypes", id);
-      await deleteDoc(docRef);
-      toast(`Event Type ${pickedValue} deleted succussfully`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-      setfields((prev) => ({
-        ...prev,
-        eventTypeField: {
-          id: "",
-          pickedValue: "",
-          value: "",
-          clearEventTypeField: !eventTypeField.clearEventTypeField,
-        },
-      }));
-      setOpen((prev) => ({ ...prev, openEventType: false }));
-    } catch (error) {
-      toast(`Failed to delete Event Tyep ${pickedValue}`, {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    }
+    // const { id, pickedValue } = eventTypeField;
+    // try {
+    //   const docRef = doc(db, "eventsTypes", id);
+    //   await deleteDoc(docRef);
+    //   toast(`Event Type ${pickedValue} deleted succussfully`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    //   setfields((prev) => ({
+    //     ...prev,
+    //     eventTypeField: {
+    //       id: "",
+    //       pickedValue: "",
+    //       value: "",
+    //       clearEventTypeField: !eventTypeField.clearEventTypeField,
+    //     },
+    //   }));
+    //   setOpen((prev) => ({ ...prev, openEventType: false }));
+    // } catch (error) {
+    //   toast(`Failed to delete Event Tyep ${pickedValue}`, {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // }
   };
 
   return (

@@ -2,11 +2,15 @@ import * as React from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
-import { Button, Container, Stack } from "@mui/material";
-import NavButton from "./NavButton";
-import UserAvatar from "../../UserAvatar";
-import Services from "../../menuButtons/Services";
-import UseCases from "../../menuButtons/UseCases";
+import {
+  //  Button, 
+   Container
+  //  , Stack
+   } from "@mui/material";
+// import NavButton from "./NavButton";
+// import UserAvatar from "../../UserAvatar";
+// import Services from "../../menuButtons/Services";
+// import UseCases from "../../menuButtons/UseCases";
 import Logo from "../../Logo";
 
 export default function NavBar() {
@@ -18,9 +22,10 @@ export default function NavBar() {
             <Logo
               sx={{ color: "white", fontWeight: "bold" }}
               color="#fff"
-              component="a"
+              // component="a"
+              component="div"
             />
-            <Stack flex={1} flexDirection={"row"}>
+            {/* <Stack flex={1} flexDirection={"row"}>
               <Stack
                 flex={1}
                 flexDirection={"row"}
@@ -40,7 +45,7 @@ export default function NavBar() {
               <NavButton path="/auth" text="Sign in" />
 
               <UserAvatar />
-            </Stack>
+            </Stack> */}
           </Toolbar>
         </Container>
       </AppBar>

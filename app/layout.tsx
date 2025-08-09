@@ -9,7 +9,7 @@ import { CssBaseline } from "@mui/material";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "IMC Studio",
+  title: "IMPC Studio",
   description: "Voice over service",
 };
 

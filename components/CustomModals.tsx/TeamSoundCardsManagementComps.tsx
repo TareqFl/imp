@@ -1,5 +1,7 @@
 import { SOUNDCARD, TeamMember } from "@/const";
-import { db, storage } from "@/firebase";
+import {
+  //  db,
+    storage } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { RestartAlt } from "@mui/icons-material";
 import {
@@ -122,8 +124,8 @@ const TeamSoundCardsManagementComps = () => {
     try {
       setIsuploading(true);
       const { audio, id, ...others } = form;
-      const fireStoreRef = doc(db, "soundCards", id);
-      await updateDoc(fireStoreRef, { ...others });
+      // const fireStoreRef = doc(db, "soundCards", id);
+      // await updateDoc(fireStoreRef, { ...others });
 
       if (
         fileRef.current !== null &&

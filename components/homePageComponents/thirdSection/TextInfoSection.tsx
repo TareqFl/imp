@@ -20,7 +20,7 @@ const TextInfoSection = ({ clearEventType }: { clearEventType: boolean }) => {
       <SoundCardList />
 
       {/* Event Type*/}
-      <CustomAutoComplete
+      {/* <CustomAutoComplete
         label="Event Type"
         fullWidth={true}
         data={eventTypes.map((el) => ({
@@ -77,7 +77,7 @@ const TextInfoSection = ({ clearEventType }: { clearEventType: boolean }) => {
         }}
         multiline
         rows={6.5}
-      />
+      /> */}
     </Stack>
   );
 };

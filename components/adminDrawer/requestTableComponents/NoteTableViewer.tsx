@@ -1,5 +1,5 @@
 import CustomTooltip from "@/components/CustomTooltip";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { logoColor } from "@/theme";
 import { Button, IconButton, Stack, TextField, Tooltip } from "@mui/material";
 import { doc, updateDoc } from "firebase/firestore";
@@ -31,11 +31,11 @@ const NoteTableViewer = ({
 
   const handleUpdate = async () => {
     try {
-      const requestRef = doc(db, "requests", requestId);
+      // const requestRef = doc(db, "requests", requestId);
 
-      await updateDoc(requestRef, {
-        note,
-      });
+      // await updateDoc(requestRef, {
+      //   note,
+      // });
       toast("Note updated", {
         position: "bottom-left",
         type: "success",

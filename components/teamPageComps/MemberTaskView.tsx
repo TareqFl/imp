@@ -14,7 +14,7 @@ import React from "react";
 import { FaUndo } from "react-icons/fa";
 import CustomTooltip from "../CustomTooltip";
 import { doc, updateDoc } from "firebase/firestore";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { toast } from "react-toastify";
 
 const MemberTaskView = () => {
@@ -45,24 +45,24 @@ const MemberTaskView = () => {
   }
 
   const handleSubmit = async () => {
-    setIsLoading(true);
-    try {
-      const docRef = doc(db, "requests", id);
-      await updateDoc(docRef, { text: updatedText, note: updatedNote });
-      toast("Task updated sucussfully", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "success",
-      });
-    } catch (error) {
-      toast("Failed to updat task!.", {
-        position: "bottom-left",
-        theme: "colored",
-        type: "error",
-      });
-    } finally {
-      setIsLoading(false);
-    }
+    // setIsLoading(true);
+    // try {
+    //   const docRef = doc(db, "requests", id);
+    //   await updateDoc(docRef, { text: updatedText, note: updatedNote });
+    //   toast("Task updated sucussfully", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "success",
+    //   });
+    // } catch (error) {
+    //   toast("Failed to updat task!.", {
+    //     position: "bottom-left",
+    //     theme: "colored",
+    //     type: "error",
+    //   });
+    // } finally {
+    //   setIsLoading(false);
+    // }
   };
   return (
     <Stack gap={4}>

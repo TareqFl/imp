@@ -20,7 +20,9 @@ import {
   Send,
 } from "@mui/icons-material";
 import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
-import { db, storage } from "@/firebase";
+import { 
+  // db, 
+  storage } from "@/firebase";
 import CustomModal from "../CustomModals.tsx/CustomModal";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { formatTime } from "@/helper";
@@ -47,55 +49,55 @@ const LeftSideChat = () => {
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   const handleChat = async () => {
-    setIsLoading(true);
+    // setIsLoading(true);
 
-    const docRef = doc(db, "chats", chatId);
-    const newMessage = { date: "adsasd", isClient: false, message };
-    try {
-      const newChat = [...chats, newMessage];
-      const myDoc = await getDoc(docRef);
+    // const docRef = doc(db, "chats", chatId);
+    // const newMessage = { date: "adsasd", isClient: false, message };
+    // try {
+    //   const newChat = [...chats, newMessage];
+    //   const myDoc = await getDoc(docRef);
 
-      if (myDoc.exists()) {
-        await updateDoc(docRef, { chats: newChat });
-      }
-      if (!myDoc.exists()) {
-        await setDoc(docRef, {
-          chats: [newMessage],
-        });
-      }
-    } catch (error) {
-    } finally {
-      setIsLoading(false);
-      setMessage("");
-    }
+    //   if (myDoc.exists()) {
+    //     await updateDoc(docRef, { chats: newChat });
+    //   }
+    //   if (!myDoc.exists()) {
+    //     await setDoc(docRef, {
+    //       chats: [newMessage],
+    //     });
+    //   }
+    // } catch (error) {
+    // } finally {
+    //   setIsLoading(false);
+    //   setMessage("");
+    // }
   };
 
   const handleSubmit = async () => {
-    const file = fileRef.current?.files?.[0];
-    if (!file) return;
+    // const file = fileRef.current?.files?.[0];
+    // if (!file) return;
 
-    const docRef = doc(db, "chats", chatId);
+    // const docRef = doc(db, "chats", chatId);
 
-    try {
-      const myDoc = await getDoc(docRef);
+    // try {
+    //   const myDoc = await getDoc(docRef);
 
-      if (myDoc.exists()) {
-        await updateDoc(docRef, { audio: false });
-      }
+    //   if (myDoc.exists()) {
+    //     await updateDoc(docRef, { audio: false });
+    //   }
 
-      // If admin started the chat and theres no messages
-      if (!myDoc.exists()) {
-        await setDoc(docRef, { audio: false });
-      }
+    //   // If admin started the chat and theres no messages
+    //   if (!myDoc.exists()) {
+    //     await setDoc(docRef, { audio: false });
+    //   }
 
-      const audio_storage_ref = ref(storage, `demoAudio/${chatId}`);
-      await uploadBytes(audio_storage_ref, file);
+    //   const audio_storage_ref = ref(storage, `demoAudio/${chatId}`);
+    //   await uploadBytes(audio_storage_ref, file);
 
-      await updateDoc(docRef, { audio: true });
-      setOpenModal(false);
-    } catch (error) {
-    } finally {
-    }
+    //   await updateDoc(docRef, { audio: true });
+    //   setOpenModal(false);
+    // } catch (error) {
+    // } finally {
+    // }
   };
 
   // Handle slider change (when user drags the slider)
@@ -265,27 +267,27 @@ const LeftSideChat = () => {
           }}
           value={message}
           onChange={async (e) => {
-            const {
-              currentTarget: { value },
-            } = e;
-            setMessage(value);
-            const docRef = doc(db, "chats", chatId);
-            const myDoc = await getDoc(docRef);
-            if (value.length === 0) {
-              setLabel("Type a message");
-              if (myDoc.exists() && adminIsTyping) {
-                await updateDoc(docRef, { adminIsTyping: false });
-              }
-            } else {
-              setLabel("");
-              if (myDoc.exists() && !adminIsTyping) {
-                await updateDoc(docRef, { adminIsTyping: true });
-                setTimeout(
-                  async () => await updateDoc(docRef, { adminIsTyping: false }),
-                  3000
-                );
-              }
-            }
+            // const {
+            //   currentTarget: { value },
+            // } = e;
+            // setMessage(value);
+            // const docRef = doc(db, "chats", chatId);
+            // const myDoc = await getDoc(docRef);
+            // if (value.length === 0) {
+            //   setLabel("Type a message");
+            //   if (myDoc.exists() && adminIsTyping) {
+            //     await updateDoc(docRef, { adminIsTyping: false });
+            //   }
+            // } else {
+            //   setLabel("");
+            //   if (myDoc.exists() && !adminIsTyping) {
+            //     await updateDoc(docRef, { adminIsTyping: true });
+            //     setTimeout(
+            //       async () => await updateDoc(docRef, { adminIsTyping: false }),
+            //       3000
+            //     );
+            //   }
+            // }
           }}
         />
         <Button

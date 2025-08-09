@@ -110,6 +110,7 @@ const CustomTable = () => {
             flexDirection={"row"}
             alignItems={"center"}
             justifyContent={"center"}
+            gap={1}
           >
             <CustomRadioButton
               name="All"
@@ -129,24 +130,24 @@ const CustomTable = () => {
               onClick={handleSexFilter}
               selectedValue={filterHuman}
             />
-            <LanguageButton
+            {/* <LanguageButton
               filterLanguage={{ lang, code }}
               languagePicker={(filterLanguage: ILang) =>
                 setFiltering((prev) => ({ ...prev, filterLanguage }))
               }
-            />
+            /> */}
           </Stack>
-          <FilterButton
+          {/* <FilterButton
             onFiltering={handleCategoriesFilter}
             resetAllFilters={resetAllFilters}
-          />
-          <Button
+          /> */}
+          {/* <Button
             variant="outlined"
             startIcon={<RestartAlt />}
             onClick={handleResetFilter}
           >
             Reset Filter
-          </Button>
+          </Button> */}
         </Stack>
         {/* End of Filtering Buttons */}
 

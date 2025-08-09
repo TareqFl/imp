@@ -33,7 +33,7 @@ const Logo = ({
       href="/controlPanel"
       sx={{ ...sx, textDecoration: "none" }}
     >
-      I.M.C Studio
+      I.M.P.C Studio
     </Typography>
   </Stack>
 );

@@ -24,7 +24,7 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 
 import { FaDeleteLeft } from "react-icons/fa6";
 import { deleteDoc, doc } from "firebase/firestore";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { toast } from "react-toastify";
 import ParentDocKeyViewer from "../adminDrawer/requestTableComponents/ParentDocKeyViewer";
 import { MdOutlinePendingActions } from "react-icons/md";
@@ -83,7 +83,7 @@ export default function RequestsTable() {
 
   const handleDelete = async (id: string) => {
     try {
-      await deleteDoc(doc(db, "requests", id));
+      // await deleteDoc(doc(db, "requests", id));
       setDelete({ deleteId: "", toDelete: false });
       toast("Deleted!", {
         theme: "colored",

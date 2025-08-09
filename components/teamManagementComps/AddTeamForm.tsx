@@ -1,5 +1,5 @@
 import { AddTeamMember } from "@/const";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { validateEmail } from "@/helper";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import {
@@ -63,59 +63,59 @@ const AddTeamForm = () => {
   React.useEffect(() => {}, [form]);
 
   const handleSubmit = async () => {
-    try {
-      if (user === "")
-        return setFormValidation((prev) => ({
-          ...prev,
-          userValidation: {
-            userValidationText: "Please enter a username",
-            userValidationBool: true,
-          },
-        }));
-      const validation = validateEmail(form.email);
-      // Email Validation
-      if (!validation)
-        return setFormValidation((prev) => ({
-          ...prev,
-          emailValidation: {
-            emailValidationBool: true,
-            emailValidationText: "Please enter a valid email: user@example.com",
-          },
-        }));
-      if (email === "")
-        return setFormValidation((prev) => ({
-          ...prev,
-          emailValidation: {
-            emailValidationBool: true,
-            emailValidationText: "Please enter a email",
-          },
-        }));
-      if (password === "")
-        return setFormValidation((prev) => ({
-          ...prev,
-          passwordValidation: {
-            passwordValidationBool: true,
-            passwordValidationText: "Please enter a password",
-          },
-        }));
+    // try {
+    //   if (user === "")
+    //     return setFormValidation((prev) => ({
+    //       ...prev,
+    //       userValidation: {
+    //         userValidationText: "Please enter a username",
+    //         userValidationBool: true,
+    //       },
+    //     }));
+    //   const validation = validateEmail(form.email);
+    //   // Email Validation
+    //   if (!validation)
+    //     return setFormValidation((prev) => ({
+    //       ...prev,
+    //       emailValidation: {
+    //         emailValidationBool: true,
+    //         emailValidationText: "Please enter a valid email: user@example.com",
+    //       },
+    //     }));
+    //   if (email === "")
+    //     return setFormValidation((prev) => ({
+    //       ...prev,
+    //       emailValidation: {
+    //         emailValidationBool: true,
+    //         emailValidationText: "Please enter a email",
+    //       },
+    //     }));
+    //   if (password === "")
+    //     return setFormValidation((prev) => ({
+    //       ...prev,
+    //       passwordValidation: {
+    //         passwordValidationBool: true,
+    //         passwordValidationText: "Please enter a password",
+    //       },
+    //     }));
 
-      setIsLoading(true);
-      const docRef = doc(db, "members", email);
-      const docSnap = await getDoc(docRef);
+    //   setIsLoading(true);
+    //   const docRef = doc(db, "members", email);
+    //   const docSnap = await getDoc(docRef);
 
-      if (!docSnap.exists()) {
-        await setDoc(docRef, others);
-        setIsLoading(false);
-        return setForm(initialState);
-      } else {
-        setIsLoading(false);
-        return alert("Email already used");
-      }
-    } catch (error) {
-      setIsLoading(false);
-      const err = error as Error;
-      alert(err.message);
-    }
+    //   if (!docSnap.exists()) {
+    //     await setDoc(docRef, others);
+    //     setIsLoading(false);
+    //     return setForm(initialState);
+    //   } else {
+    //     setIsLoading(false);
+    //     return alert("Email already used");
+    //   }
+    // } catch (error) {
+    //   setIsLoading(false);
+    //   const err = error as Error;
+    //   alert(err.message);
+    // }
   };
   const handleMouseDownPassword = (
     event: React.MouseEvent<HTMLButtonElement>

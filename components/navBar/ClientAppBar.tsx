@@ -39,7 +39,7 @@ import {
   where,
 } from "firebase/firestore";
 import { Chat, Chats, RecieveRequestedText } from "@/const";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import _ from "lodash";
 const drawerWidth = 240;
 
@@ -135,81 +135,81 @@ export default function ClientAppBar({
     </div>
   );
 
-  React.useEffect(() => {
-    const { email } = account;
-    // Collection SnapShot
-    const q = query(collection(db, "requests"), where("client", "==", email));
-    onSnapshot(q, (docs) => {
-      let newDocs = [] as Array<RecieveRequestedText>;
+  // React.useEffect(() => {
+  //   const { email } = account;
+  //   // Collection SnapShot
+  //   const q = query(collection(db, "requests"), where("client", "==", email));
+  //   onSnapshot(q, (docs) => {
+  //     let newDocs = [] as Array<RecieveRequestedText>;
 
-      docs.forEach((doc) => {
-        const request = doc.data() as RecieveRequestedText;
-        const docDate = request.date as unknown as Timestamp;
+  //     docs.forEach((doc) => {
+  //       const request = doc.data() as RecieveRequestedText;
+  //       const docDate = request.date as unknown as Timestamp;
 
-        const {
-          client,
-          language,
-          note,
-          progress,
-          theme,
-          text,
-          assignedTo,
-          approved,
-          soundCardsSelected,
-          editor,
-        } = request;
-        newDocs.push({
-          id: doc.id,
-          client,
-          language,
-          note,
-          progress,
-          theme,
-          text,
-          assignedTo,
-          approved,
-          soundCardsSelected,
-          editor,
-          date: new Date(docDate.seconds * 1000).toLocaleDateString(),
-        });
-      });
+  //       const {
+  //         client,
+  //         language,
+  //         note,
+  //         progress,
+  //         theme,
+  //         text,
+  //         assignedTo,
+  //         approved,
+  //         soundCardsSelected,
+  //         editor,
+  //       } = request;
+  //       newDocs.push({
+  //         id: doc.id,
+  //         client,
+  //         language,
+  //         note,
+  //         progress,
+  //         theme,
+  //         text,
+  //         assignedTo,
+  //         approved,
+  //         soundCardsSelected,
+  //         editor,
+  //         date: new Date(docDate.seconds * 1000).toLocaleDateString(),
+  //       });
+  //     });
 
-      dispatch(setClientsRequests(newDocs));
-    });
+  //     dispatch(setClientsRequests(newDocs));
+  //   });
 
-    // Chats
-    onSnapshot(collection(db, "chats"), (docs) => {
-      const chatsArr: Array<Chats> = [];
+  //   // Chats
+  //   onSnapshot(collection(db, "chats"), (docs) => {
+  //     const chatsArr: Array<Chats> = [];
 
-      docs.forEach((doc) => {
-        const { chats, adminIsTyping, clientIsTyping, date, audio } =
-          doc.data() as {
-            chats: Array<Chat>;
-            clientIsTyping: boolean;
-            adminIsTyping: boolean;
-            date: string;
-            audio: boolean;
-          };
-        if (_.some(chats, { email })) {
-          chatsArr.push({
-            chatId: doc.id,
-            chats,
-            adminIsTyping,
-            clientIsTyping,
-            date,
-            audio,
-          });
-        }
-        if (doc.id === chatId) {
-          dispatch(setCurrentChat(chats));
-          dispatch(setClientIsTyping(clientIsTyping));
-          dispatch(setAdminIsTyping(adminIsTyping));
-          dispatch(setDemoAudio(audio));
-        }
-      });
-      dispatch(setAllChats(chatsArr));
-    });
-  }, [account, chatId]);
+  //     docs.forEach((doc) => {
+  //       const { chats, adminIsTyping, clientIsTyping, date, audio } =
+  //         doc.data() as {
+  //           chats: Array<Chat>;
+  //           clientIsTyping: boolean;
+  //           adminIsTyping: boolean;
+  //           date: string;
+  //           audio: boolean;
+  //         };
+  //       if (_.some(chats, { email })) {
+  //         chatsArr.push({
+  //           chatId: doc.id,
+  //           chats,
+  //           adminIsTyping,
+  //           clientIsTyping,
+  //           date,
+  //           audio,
+  //         });
+  //       }
+  //       if (doc.id === chatId) {
+  //         dispatch(setCurrentChat(chats));
+  //         dispatch(setClientIsTyping(clientIsTyping));
+  //         dispatch(setAdminIsTyping(adminIsTyping));
+  //         dispatch(setDemoAudio(audio));
+  //       }
+  //     });
+  //     dispatch(setAllChats(chatsArr));
+  //   });
+  // }, [account, chatId]);
 
   return (
     <Box sx={{ display: "flex" }}>

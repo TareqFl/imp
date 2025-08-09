@@ -43,7 +43,7 @@ import {
   RecieveRequestedText,
   TeamMember,
 } from "@/const";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   setAdminIsTyping,
@@ -197,166 +197,166 @@ export default function ControlPanelDrawer({
     setOpen(false);
   };
 
-  React.useEffect(() => {
-    // Collection SnapShot
-    const q = query(collection(db, "requests"), orderBy("date", "desc"));
-    onSnapshot(q, (docs) => {
-      let newDocs = [] as Array<RecieveRequestedText>;
-      let pending = 0;
-      docs.forEach((doc) => {
-        const request = doc.data() as RecieveRequestedText;
-        const docDate = request.date as unknown as Timestamp;
+  // React.useEffect(() => {
+  //   // Collection SnapShot
+  //   const q = query(collection(db, "requests"), orderBy("date", "desc"));
+  //   onSnapshot(q, (docs) => {
+  //     let newDocs = [] as Array<RecieveRequestedText>;
+  //     let pending = 0;
+  //     docs.forEach((doc) => {
+  //       const request = doc.data() as RecieveRequestedText;
+  //       const docDate = request.date as unknown as Timestamp;
 
-        // to capture number of new requests or unhandled requests
-        if (request.progress === "Pending") {
-          pending = pending + 1;
-        }
+  //       // to capture number of new requests or unhandled requests
+  //       if (request.progress === "Pending") {
+  //         pending = pending + 1;
+  //       }
 
-        const {
-          client,
-          language,
-          note,
-          progress,
-          theme,
-          text,
-          assignedTo,
-          approved,
-          soundCardsSelected,
-          editor,
-        } = request;
-        newDocs.push({
-          id: doc.id,
-          client,
-          language,
-          note,
-          progress,
-          theme,
-          text,
-          assignedTo,
-          approved,
-          soundCardsSelected,
-          editor,
-          date: new Date(docDate.seconds * 1000).toLocaleDateString(),
-        });
-      });
-      setPendingRequests((prev) => (prev = pending));
+  //       const {
+  //         client,
+  //         language,
+  //         note,
+  //         progress,
+  //         theme,
+  //         text,
+  //         assignedTo,
+  //         approved,
+  //         soundCardsSelected,
+  //         editor,
+  //       } = request;
+  //       newDocs.push({
+  //         id: doc.id,
+  //         client,
+  //         language,
+  //         note,
+  //         progress,
+  //         theme,
+  //         text,
+  //         assignedTo,
+  //         approved,
+  //         soundCardsSelected,
+  //         editor,
+  //         date: new Date(docDate.seconds * 1000).toLocaleDateString(),
+  //       });
+  //     });
+  //     setPendingRequests((prev) => (prev = pending));
 
-      dispatch(setClientsRequests(newDocs));
-    });
-    // Team Snapshot
-    onSnapshot(collection(db, "members"), (docs) => {
-      let team = [] as Array<TeamMember>;
-      let clients = [] as Array<ICLIENTS>;
-      docs.forEach((doc) => {
-        const { email, isAdmin, isTeam, user, human, isClient, isEditor } =
-          doc.data();
+  //     dispatch(setClientsRequests(newDocs));
+  //   });
+  //   // Team Snapshot
+  //   onSnapshot(collection(db, "members"), (docs) => {
+  //     let team = [] as Array<TeamMember>;
+  //     let clients = [] as Array<ICLIENTS>;
+  //     docs.forEach((doc) => {
+  //       const { email, isAdmin, isTeam, user, human, isClient, isEditor } =
+  //         doc.data();
 
-        if (isAdmin || isTeam) {
-          team.push({
-            email,
-            isAdmin,
-            isTeam,
-            user,
-            human,
-            id: doc.id,
-            isEditor,
-          } as TeamMember);
-        } else if (isClient) {
-          clients.push({
-            email,
-            user,
-          });
-        }
-      });
-      dispatch(setTeam(team));
-      dispatch(setClients(clients));
-    });
-    // categories Snapshot
-    onSnapshot(collection(db, "categories"), (docs) => {
-      let categories = [] as CategoriesType;
+  //       if (isAdmin || isTeam) {
+  //         team.push({
+  //           email,
+  //           isAdmin,
+  //           isTeam,
+  //           user,
+  //           human,
+  //           id: doc.id,
+  //           isEditor,
+  //         } as TeamMember);
+  //       } else if (isClient) {
+  //         clients.push({
+  //           email,
+  //           user,
+  //         });
+  //       }
+  //     });
+  //     dispatch(setTeam(team));
+  //     dispatch(setClients(clients));
+  //   });
+  //   // categories Snapshot
+  //   onSnapshot(collection(db, "categories"), (docs) => {
+  //     let categories = [] as CategoriesType;
 
-      docs.forEach((doc) => {
-        const { category } = doc.data() as CategoryType;
-        categories.push({ category, id: doc.id });
-      });
-      dispatch(setCategory(categories));
-    });
-    // countries codes Snapshot
-    onSnapshot(collection(db, "countriesCodes"), (docs) => {
-      let countryCodes = [] as CountriesCodeType;
+  //     docs.forEach((doc) => {
+  //       const { category } = doc.data() as CategoryType;
+  //       categories.push({ category, id: doc.id });
+  //     });
+  //     dispatch(setCategory(categories));
+  //   });
+  //   // countries codes Snapshot
+  //   onSnapshot(collection(db, "countriesCodes"), (docs) => {
+  //     let countryCodes = [] as CountriesCodeType;
 
-      docs.forEach((doc) => {
-        const { countryCode } = doc.data() as CountryCodeType;
-        countryCodes.push({ countryCode, id: doc.id });
-      });
-      dispatch(setCountryCode(countryCodes));
-    });
-    // languages Snapshot
-    onSnapshot(collection(db, "languages"), (docs) => {
-      let languages = [] as LanguagesType;
+  //     docs.forEach((doc) => {
+  //       const { countryCode } = doc.data() as CountryCodeType;
+  //       countryCodes.push({ countryCode, id: doc.id });
+  //     });
+  //     dispatch(setCountryCode(countryCodes));
+  //   });
+  //   // languages Snapshot
+  //   onSnapshot(collection(db, "languages"), (docs) => {
+  //     let languages = [] as LanguagesType;
 
-      docs.forEach((doc) => {
-        const { language } = doc.data() as LanguageType;
-        languages.push({ language, id: doc.id });
-      });
-      dispatch(setLanugage(languages));
-    });
-    // languages Snapshot
-    onSnapshot(collection(db, "languagesCodes"), (docs) => {
-      let languagesCodes = [] as LanguagesCodesType;
+  //     docs.forEach((doc) => {
+  //       const { language } = doc.data() as LanguageType;
+  //       languages.push({ language, id: doc.id });
+  //     });
+  //     dispatch(setLanugage(languages));
+  //   });
+  //   // languages Snapshot
+  //   onSnapshot(collection(db, "languagesCodes"), (docs) => {
+  //     let languagesCodes = [] as LanguagesCodesType;
 
-      docs.forEach((doc) => {
-        const { languageCode } = doc.data() as LanguageCodeType;
-        languagesCodes.push({ id: doc.id, languageCode });
-      });
-      dispatch(setLanugageCode(languagesCodes));
-    });
-    // languages Snapshot
-    onSnapshot(collection(db, "eventsTypes"), (docs) => {
-      let eventsTypes = [] as EventsType;
+  //     docs.forEach((doc) => {
+  //       const { languageCode } = doc.data() as LanguageCodeType;
+  //       languagesCodes.push({ id: doc.id, languageCode });
+  //     });
+  //     dispatch(setLanugageCode(languagesCodes));
+  //   });
+  //   // languages Snapshot
+  //   onSnapshot(collection(db, "eventsTypes"), (docs) => {
+  //     let eventsTypes = [] as EventsType;
 
-      docs.forEach((doc) => {
-        const { eventType } = doc.data() as EventType;
-        eventsTypes.push({ id: doc.id, eventType });
-      });
-      dispatch(setEventType(eventsTypes));
-    });
-  }, []);
+  //     docs.forEach((doc) => {
+  //       const { eventType } = doc.data() as EventType;
+  //       eventsTypes.push({ id: doc.id, eventType });
+  //     });
+  //     dispatch(setEventType(eventsTypes));
+  //   });
+  // }, []);
 
-  React.useEffect(() => {
-    // chats
-    onSnapshot(collection(db, "chats"), (docs) => {
-      const chatsArr: Array<Chats> = [];
+  // React.useEffect(() => {
+  //   // chats
+  //   onSnapshot(collection(db, "chats"), (docs) => {
+  //     const chatsArr: Array<Chats> = [];
 
-      docs.forEach((doc) => {
-        const { chats, adminIsTyping, clientIsTyping, date, audio } =
-          doc.data() as {
-            chats: Array<Chat>;
-            clientIsTyping: boolean;
-            adminIsTyping: boolean;
-            date: string;
-            audio: boolean;
-          };
+  //     docs.forEach((doc) => {
+  //       const { chats, adminIsTyping, clientIsTyping, date, audio } =
+  //         doc.data() as {
+  //           chats: Array<Chat>;
+  //           clientIsTyping: boolean;
+  //           adminIsTyping: boolean;
+  //           date: string;
+  //           audio: boolean;
+  //         };
 
-        chatsArr.push({
-          chatId: doc.id,
-          chats,
-          adminIsTyping,
-          clientIsTyping,
-          date,
-          audio,
-        });
+  //       chatsArr.push({
+  //         chatId: doc.id,
+  //         chats,
+  //         adminIsTyping,
+  //         clientIsTyping,
+  //         date,
+  //         audio,
+  //       });
 
-        if (doc.id === chatId) {
-          dispatch(setCurrentChat(chats));
-          dispatch(setClientIsTyping(clientIsTyping));
-          dispatch(setAdminIsTyping(adminIsTyping));
-          dispatch(setDemoAudio(audio));
-        }
-      });
-      dispatch(setAllChats(chatsArr));
-    });
-  }, [chatId]);
+  //       if (doc.id === chatId) {
+  //         dispatch(setCurrentChat(chats));
+  //         dispatch(setClientIsTyping(clientIsTyping));
+  //         dispatch(setAdminIsTyping(adminIsTyping));
+  //         dispatch(setDemoAudio(audio));
+  //       }
+  //     });
+  //     dispatch(setAllChats(chatsArr));
+  //   });
+  // }, [chatId]);
 
   return (
     <Box sx={{ display: "flex" }}>

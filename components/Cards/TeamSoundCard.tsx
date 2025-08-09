@@ -1,6 +1,8 @@
 "use client";
 import { SOUNDCARD } from "@/const";
-import { db, storage } from "@/firebase";
+import { 
+  // db, 
+  storage } from "@/firebase";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   setAudioId,
@@ -70,8 +72,8 @@ const SoundCard = ({
     try {
       const fileRef = ref(storage, `audio/${audioId}`);
       await deleteObject(fileRef);
-      const docRef = doc(db, "soundCards", id);
-      await deleteDoc(docRef);
+      // const docRef = doc(db, "soundCards", id);
+      // await deleteDoc(docRef);
       toast("Sound card deleted", {
         position: "bottom-left",
         theme: "colored",

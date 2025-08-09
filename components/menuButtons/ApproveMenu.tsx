@@ -4,7 +4,7 @@ import Menu, { MenuProps } from "@mui/material/Menu";
 import { MenuItem, Button, Typography, CircularProgress } from "@mui/material";
 
 import { doc, updateDoc } from "firebase/firestore";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 import { toast } from "react-toastify";
 import { TApprove } from "@/const";
 import { useAppSelector } from "@/redux/hooks";
@@ -76,65 +76,65 @@ export default function ApproveMenu({
   };
 
   const handleUpdate = async (v: TApprove) => {
-    try {
-      handleClose();
-      setIsLoading(true);
-      const washingtonRef = doc(db, "requests", requestId);
+    // try {
+    //   handleClose();
+    //   setIsLoading(true);
+    //   const washingtonRef = doc(db, "requests", requestId);
 
-      if (v === "Approved") {
-        await updateDoc(washingtonRef, {
-          approved: v,
-          progress: "In Progress",
-        });
-        const to = [] as Array<string>;
-        for (const m of member) {
-          for (const m2 of team) {
-            if (m === m2.user) {
-              to.push(m2.email);
-            }
-          }
-        }
+    //   if (v === "Approved") {
+    //     await updateDoc(washingtonRef, {
+    //       approved: v,
+    //       progress: "In Progress",
+    //     });
+    //     const to = [] as Array<string>;
+    //     for (const m of member) {
+    //       for (const m2 of team) {
+    //         if (m === m2.user) {
+    //           to.push(m2.email);
+    //         }
+    //       }
+    //     }
 
-        await fetch("/api/mail", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            to,
-            text: `New Task!, \nTask ID: ${requestId}`,
-            subject: "IMP Studio New Task",
-          }),
-        });
-      }
-      if (v === "On Hold") {
-        await updateDoc(washingtonRef, {
-          approved: v,
-          progress: "Pending",
-        });
-      }
-      if (v === "Denied") {
-        await updateDoc(washingtonRef, {
-          approved: v,
-          progress: "Denied",
-        });
-      }
-      toast("Client Request Approved Sending to Team", {
-        position: "bottom-left",
-        type: "success",
-        theme: "colored",
-      });
-      handleClose();
-    } catch (error) {
-      toast("Failed to make an action", {
-        position: "bottom-left",
-        type: "error",
-        theme: "colored",
-      });
-      handleClose();
-    } finally {
-      setIsLoading(false);
-    }
+    //     await fetch("/api/mail", {
+    //       method: "POST",
+    //       headers: {
+    //         "Content-Type": "application/json",
+    //       },
+    //       body: JSON.stringify({
+    //         to,
+    //         text: `New Task!, \nTask ID: ${requestId}`,
+    //         subject: "IMP Studio New Task",
+    //       }),
+    //     });
+    //   }
+    //   if (v === "On Hold") {
+    //     await updateDoc(washingtonRef, {
+    //       approved: v,
+    //       progress: "Pending",
+    //     });
+    //   }
+    //   if (v === "Denied") {
+    //     await updateDoc(washingtonRef, {
+    //       approved: v,
+    //       progress: "Denied",
+    //     });
+    //   }
+    //   toast("Client Request Approved Sending to Team", {
+    //     position: "bottom-left",
+    //     type: "success",
+    //     theme: "colored",
+    //   });
+    //   handleClose();
+    // } catch (error) {
+    //   toast("Failed to make an action", {
+    //     position: "bottom-left",
+    //     type: "error",
+    //     theme: "colored",
+    //   });
+    //   handleClose();
+    // } finally {
+    //   setIsLoading(false);
+    // }
   };
 
   return (

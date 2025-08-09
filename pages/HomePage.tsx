@@ -23,7 +23,7 @@ const AudioPlayer = dynamic(() => import("@/components/AudioPlayer"), {
 
 const HomePage = () => {
   return (
-    <div>
+    <>
       <AudioPlayer />
       <NavBar />
       <Spacer sx={{ height: 64, flex: 1 }} />
@@ -40,7 +40,7 @@ const HomePage = () => {
         <ThirdSection />
         <Footer />
       </Container>
-    </div>
+    </>
   );
 };
 

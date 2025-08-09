@@ -7,7 +7,7 @@ import { MenuItem, Divider, Button } from "@mui/material";
 import { PROGRESS, RecieveRequestedText } from "@/const";
 import { toast } from "react-toastify";
 import { doc, updateDoc } from "firebase/firestore";
-import { db } from "@/firebase";
+// import { db } from "@/firebase";
 
 const StyledMenu = styled((props: MenuProps) => (
   <Menu
@@ -89,9 +89,9 @@ export default function TableMenu({
         });
         return;
       }
-      const docRef = doc(db, "requests", docId);
+      // const docRef = doc(db, "requests", docId);
 
-      await updateDoc(docRef, { progress });
+      // await updateDoc(docRef, { progress });
 
       toast(`${progress} Updated!`, {
         theme: "colored",
