@@ -5,7 +5,54 @@ import CustomCard from "./firstSectionComps/CustomCard";
 import { WhatsApp } from "@mui/icons-material";
 import { contactUs } from "@/utils";
 import VoiceSelectionGrid from "../TestCard";
+const voiceData = [
+  {
+    name: "Audiobooks",
+    gender: "Male",
+    age: "30s",
+    accent: "American",
+    imageUrl: "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/audioBook.avif",
+    src:'https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/khoudorAlKurdi/khoudor.wav',
+    description:'Tell your story with a voice that keeps listeners hooked.'
+  },
+  {
+    name: "IVR & On-Hold Messaging",
+    gender: "Female",
+    age: "20s",
+    accent: "British",
+    imageUrl: "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/ivf.avif",
+    src:'https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/female/angieDarwish/E03.mp3',
+    description:'Ensure a polished, professional first impression for your business.'
+  },
+  {
+    name: "e-Learning & Corporate Training",
+    gender: "Female",
+    age: "40s",
+    accent: "Spanish",
+    imageUrl: "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/training.avif",
+    src:'https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/female/rubaBirjawi/eng.wav',
+    description:'Engage learners and boost retention with clear, professional narration.'
+  },
+  {
+    name: "Film, TV & Podcasts",
+    gender: "Female",
+    age: "40s",
+    accent: "Spanish",
+    imageUrl: "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/podcast.avif",
+    src:'https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/ibrahimSidani/tafakaro.mp3',
+    description:'Create immersive experiences with expert voice acting and dialogue.'
+  },
+  {
+    name: "Commercials & Marketing",
+    gender: "Female",
+    age: "40s",
+    accent: "Spanish",
+    imageUrl: "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/marketing.avif",
+    src:'https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/female/roulaMikdashi/hasanAlKawas.mp3',
+    description:'Deliver a compelling message that drives results.'
+  },
 
+];
 const FirstSection = () => {
   return (
     <Stack gap={10}>
@@ -78,9 +125,9 @@ const FirstSection = () => {
         </Box>
 
         <Grid container flex={1} spacing={2}>
-          {[1, 2, 3, 4, 5, 6].map((c, i) => (
+          {voiceData.map((c, i) => (
             <Grid key={i} item xs={4}>
-              <CustomCard index={c} />
+              <CustomCard data={c} index={i+1} />
             </Grid>
           ))}
         </Grid>

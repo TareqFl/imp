@@ -1,12 +1,23 @@
 import * as React from "react";
 import Typography from "@mui/material/Typography";
 import { IconButton, Paper, Stack } from "@mui/material";
-import { PlayArrow } from "@mui/icons-material";
+import { Pause, PlayArrow } from "@mui/icons-material";
 import Image from "next/image";
 
-export default function CustomCard({ index }: { index: number }) {
+export default function CustomCard({ index, data }: any) {
   const [hoverMe, setHoverMe] = React.useState(false);
-
+  const [isPlaying, setIsPlaying] = React.useState(false);
+  const audioRef = React.useRef<HTMLAudioElement>(null);
+  const handlePlay = () => {
+    if (audioRef.current && isPlaying == false) {
+      audioRef.current.play();
+      setIsPlaying(true);
+    }
+    if (audioRef.current && isPlaying == true) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
   return (
     <Paper
       sx={{
@@ -24,7 +35,8 @@ export default function CustomCard({ index }: { index: number }) {
       <Image
         width={200}
         height={index === 2 ? 200 : index === 4 ? 200 : index === 6 ? 200 : 250}
-        src={`/people/i${index}.avif`}
+        // src={`/people/i${index}.avif`}
+        src={data.imageUrl}
         alt="green iguana"
         style={{
           display: "block",
@@ -49,9 +61,14 @@ export default function CustomCard({ index }: { index: number }) {
           padding: 2,
         }}
       >
-        <Typography color={"white"}>Person {index}</Typography>
-        <IconButton>
-          <PlayArrow sx={{ fill: "white" }} />
+        <Typography color={"white"}>{data.name}</Typography>
+        <IconButton onClick={handlePlay}>
+          <audio ref={audioRef} src={data.src}/>
+          {isPlaying ? (
+            <Pause sx={{ fill: "white" }} />
+          ) : (
+            <PlayArrow sx={{ fill: "white" }} />
+          )}
         </IconButton>
       </Stack>
     </Paper>
