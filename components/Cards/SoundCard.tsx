@@ -110,7 +110,7 @@ const SoundCard: React.FC<SoundCardProps> = ({
           {human}
         </Paper>
         <Stack flex={1} flexDirection="column">
-          <Typography ml={1} textAlign="center">{category}</Typography>
+          <Typography ml={1} textAlign="center">#{category}</Typography>
           <Stack
             flexDirection="row"
             alignItems="center"

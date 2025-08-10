@@ -11,47 +11,54 @@ const voiceData = [
     gender: "Male",
     age: "30s",
     accent: "American",
-    imageUrl: "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/audioBook.avif",
-    src:'https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/khoudorAlKurdi/khoudor.wav',
-    description:'Tell your story with a voice that keeps listeners hooked.'
+    imageUrl:
+      "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/audioBook.avif",
+    src: "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/khoudorAlKurdi/khoudor.wav",
+    description: "Tell your story with a voice that keeps listeners hooked.",
   },
   {
     name: "IVR & On-Hold Messaging",
     gender: "Female",
     age: "20s",
     accent: "British",
-    imageUrl: "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/ivf.avif",
-    src:'https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/female/angieDarwish/E03.mp3',
-    description:'Ensure a polished, professional first impression for your business.'
+    imageUrl:
+      "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/ivf.avif",
+    src: "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/female/angieDarwish/E03.mp3",
+    description:
+      "Ensure a polished, professional first impression for your business.",
   },
   {
     name: "e-Learning & Corporate Training",
     gender: "Female",
     age: "40s",
     accent: "Spanish",
-    imageUrl: "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/training.avif",
-    src:'https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/female/rubaBirjawi/eng.wav',
-    description:'Engage learners and boost retention with clear, professional narration.'
+    imageUrl:
+      "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/training.avif",
+    src: "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/female/rubaBirjawi/eng.wav",
+    description:
+      "Engage learners and boost retention with clear, professional narration.",
   },
   {
     name: "Film, TV & Podcasts",
     gender: "Female",
     age: "40s",
     accent: "Spanish",
-    imageUrl: "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/podcast.avif",
-    src:'https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/ibrahimSidani/tafakaro.mp3',
-    description:'Create immersive experiences with expert voice acting and dialogue.'
+    imageUrl:
+      "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/podcast.avif",
+    src: "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/ibrahimSidani/tafakaro.mp3",
+    description:
+      "Create immersive experiences with expert voice acting and dialogue.",
   },
   {
     name: "Commercials & Marketing",
     gender: "Female",
     age: "40s",
     accent: "Spanish",
-    imageUrl: "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/marketing.avif",
-    src:'https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/female/roulaMikdashi/hasanAlKawas.mp3',
-    description:'Deliver a compelling message that drives results.'
+    imageUrl:
+      "https://raw.githubusercontent.com/TareqFl/voiceOver/refs/heads/main/images/marketing.avif",
+    src: "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/female/roulaMikdashi/hasanAlKawas.mp3",
+    description: "Deliver a compelling message that drives results.",
   },
-
 ];
 const FirstSection = () => {
   return (
@@ -124,13 +131,7 @@ const FirstSection = () => {
           </Button>
         </Box>
 
-        <Grid container flex={1} spacing={2}>
-          {voiceData.map((c, i) => (
-            <Grid key={i} item xs={4}>
-              <CustomCard data={c} index={i+1} />
-            </Grid>
-          ))}
-        </Grid>
+        <CustomCard data={voiceData[2]} index={1} />
       </Stack>
       <Paper
         sx={{
@@ -153,16 +154,14 @@ const FirstSection = () => {
               Bring your projects to life with IMPC&apos;s all-in-one
               voice-over.
             </Typography>
-           
           </Stack>
-            <VoiceSelectionGrid />
-       
+          <VoiceSelectionGrid />
+
           <Typography variant="h5" textAlign={"center"} fontWeight={"bold"}>
             Trusted by Companies globally
           </Typography>
         </Stack>
       </Paper>
-     
     </Stack>
   );
 };

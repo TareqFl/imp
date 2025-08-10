@@ -1,6 +1,6 @@
 import * as React from "react";
 import Typography from "@mui/material/Typography";
-import { IconButton, Paper, Stack } from "@mui/material";
+import { Box, IconButton, Paper, Stack } from "@mui/material";
 import { Pause, PlayArrow } from "@mui/icons-material";
 import Image from "next/image";
 
@@ -8,41 +8,45 @@ export default function CustomCard({ index, data }: any) {
   const [hoverMe, setHoverMe] = React.useState(false);
   const [isPlaying, setIsPlaying] = React.useState(false);
   const audioRef = React.useRef<HTMLAudioElement>(null);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
   const handlePlay = () => {
-    if (audioRef.current && isPlaying == false) {
+    if (audioRef.current && videoRef.current && isPlaying == false) {
       audioRef.current.play();
+      videoRef.current.play();
       setIsPlaying(true);
     }
-    if (audioRef.current && isPlaying == true) {
+    if (audioRef.current && videoRef.current && isPlaying == true) {
       audioRef.current.pause();
+      videoRef.current.pause();
       setIsPlaying(false);
     }
   };
+
+  const video =
+    "https://dcpulqntjvqrprvt.public.blob.vercel-storage.com/graduation.mp4";
+
   return (
     <Paper
       sx={{
         position: "relative",
-        maxWidth: 175,
         overflow: "hidden",
         borderRadius: 8,
-        minHeight:
-          index === 2 ? 200 : index === 4 ? 200 : index === 6 ? 200 : 250,
-        mt: index === 4 ? 0 : index === 5 ? -6 : index === 6 ? 0 : 0,
+        flex: 1,
       }}
       onMouseEnter={() => setHoverMe(true)}
       onMouseLeave={() => setHoverMe(false)}
     >
-      <Image
-        width={200}
-        height={index === 2 ? 200 : index === 4 ? 200 : index === 6 ? 200 : 250}
-        // src={`/people/i${index}.avif`}
-        src={data.imageUrl}
-        alt="green iguana"
+      <video
+        ref={videoRef}
+        muted
         style={{
-          display: "block",
+          width: "100%",
+          height: "100%",
           objectFit: "cover",
         }}
-      />
+      >
+        <source src={video} type="video/mp4" />
+      </video>
 
       <Stack
         flexDirection={"row"}
@@ -63,7 +67,17 @@ export default function CustomCard({ index, data }: any) {
       >
         <Typography color={"white"}>{data.name}</Typography>
         <IconButton onClick={handlePlay}>
-          <audio ref={audioRef} src={data.src}/>
+          <audio
+            ref={audioRef}
+            src={data.src}
+            onEnded={() => {
+              setIsPlaying(false)
+            if(videoRef.current){
+              videoRef.current.pause();
+                videoRef.current.currentTime = 0;
+            }
+            }}
+          />
           {isPlaying ? (
             <Pause sx={{ fill: "white" }} />
           ) : (
