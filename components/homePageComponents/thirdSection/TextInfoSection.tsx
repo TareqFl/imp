@@ -8,10 +8,10 @@ import SoundCardList from "@/components/Cards/SoundCardList";
 import CustomAutoComplete from "@/components/CustomAutoComplete";
 
 const TextInfoSection = ({ clearEventType }: { clearEventType: boolean }) => {
-  const dispatch = useAppDispatch();
-  const { eventTypes, language } = useAppSelector(
-    (state) => state.categoryAndSettings
-  );
+  // const dispatch = useAppDispatch();
+  // const { eventTypes, language } = useAppSelector(
+  //   (state) => state.categoryAndSettings
+  // );
   const requestedText = useAppSelector((state) => state.requestedVoiceOver);
   const { theme, note, ...others } = requestedText;
 

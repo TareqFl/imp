@@ -1,6 +1,9 @@
+'use client'
+import { useBreakpoints } from "@/components/useBreakpoints";
 import Footer from "@/components/Footer";
 import Spacer from "@/components/Spacer";
 import FirstSection from "@/components/homePageComponents/FirstSection";
+
 
 import { Container } from "@mui/material";
 import dynamic from "next/dynamic";
@@ -22,6 +25,7 @@ const AudioPlayer = dynamic(() => import("@/components/AudioPlayer"), {
 });
 
 const HomePage = () => {
+  const {isDesktop,isMobile,isTablet}= useBreakpoints();
   return (
     <>
       <AudioPlayer />
@@ -34,6 +38,7 @@ const HomePage = () => {
           gap: 16,
           paddingBottom: 8,
         }}
+        maxWidth={isMobile? 'xs': isTablet? 'md':isDesktop && 'lg'}
       >
         <FirstSection />
         <SecondSection />

@@ -3,8 +3,9 @@ import { Box, Button, Grid, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
 import CustomCard from "./firstSectionComps/CustomCard";
 import { WhatsApp } from "@mui/icons-material";
-import { contactUs } from "@/utils";
+import { contactUs} from "@/utils";
 import VoiceSelectionGrid from "../TestCard";
+import { useBreakpoints } from "../useBreakpoints";
 const voiceData = [
   {
     name: "Audiobooks",
@@ -61,6 +62,7 @@ const voiceData = [
   },
 ];
 const FirstSection = () => {
+  const { isMobile } = useBreakpoints();
   return (
     <Stack gap={10}>
       <Box sx={{ position: "absolute", left: 0, right: 0, zIndex: -1 }}>
@@ -83,6 +85,9 @@ const FirstSection = () => {
         alignItems={"center"}
         justifyContent={"center"}
         gap={2}
+        sx={{
+          flexDirection:isMobile? 'column':'row',
+        }}
       >
         <Box
           flex={1}
@@ -92,9 +97,11 @@ const FirstSection = () => {
           justifyContent={"center"}
           gap={2}
         >
-          <Typography variant="h6" fontWeight={"bold"} alignSelf={"start"}>
-            IMPC STUDIO: The Voice of Your Brand
-          </Typography>
+          {!isMobile && (
+            <Typography variant="h6" fontWeight={"bold"} alignSelf={"start"}>
+              IMPC STUDIO: The Voice of Your Brand
+            </Typography>
+          )}
           <Typography
             variant="h3"
             fontWeight={"bold"}
@@ -116,7 +123,7 @@ const FirstSection = () => {
             engaging videos with voice for marketing, training, social media,
             and more!
           </Typography>
-          <Button
+     {!isMobile &&      <Button
             variant="contained"
             size="large"
             sx={{
@@ -128,10 +135,25 @@ const FirstSection = () => {
             endIcon={<WhatsApp />}
           >
             <Typography fontWeight={"bold"}>Chat on Whatsapp</Typography>
-          </Button>
+          </Button>}
         </Box>
 
         <CustomCard data={voiceData[2]} index={1} />
+
+        {isMobile &&     <Button
+        fullWidth
+            variant="contained"
+            size="large"
+            sx={{
+              textTransform: "none",
+              padding: "12px 48px",
+              borderRadius: 2,
+            }}
+            onClick={contactUs}
+            endIcon={<WhatsApp />}
+          >
+            <Typography fontWeight={"bold"}>Chat on Whatsapp</Typography>
+          </Button>}
       </Stack>
       <Paper
         sx={{

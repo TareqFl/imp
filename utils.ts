@@ -9,12 +9,7 @@ export const contactUs = () => {
   window.open(waUrl, "_blank");
 };
 
-export const requestVoiceOver = (
-  voices: string,
-  text: string
-) => {
-
-
+export const requestVoiceOver = (voices: string, text: string) => {
   const message = `Voice Demo: ${voices}\n${text}`;
   const encodedMsg = encodeURIComponent(message);
   const waUrl = `https://wa.me/${phone}?text=${encodedMsg}`;
@@ -90,7 +85,7 @@ export const voice: VoiceOver[] = [
     sex: "Female",
   },
   // Males Section
-    {
+  {
     name: "ahedMoubada",
     src: [
       "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/ahedMoubada/arabic.wav",
@@ -98,56 +93,56 @@ export const voice: VoiceOver[] = [
     ],
     sex: "Male",
   },
-    {
+  {
     name: "amerAyyoub",
     src: [
       "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/amerAyyoub/amerAyyoub.wav",
     ],
     sex: "Male",
   },
-    {
+  {
     name: "hadiOusaily",
     src: [
       "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/hadiOusaily/hadiOusaily.wav",
     ],
     sex: "Male",
   },
-    {
+  {
     name: "husamMneimne",
     src: [
       "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/husamMneimne/nidaafm.wav",
     ],
     sex: "Male",
   },
-    {
+  {
     name: "ibrahimHarbali",
     src: [
       "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/ibrahimHarbali/okayAD.wav",
     ],
     sex: "Male",
   },
-    {
+  {
     name: "ibrahimSidani",
     src: [
       "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/ibrahimSidani/tafakaro.mp3",
     ],
     sex: "Male",
   },
-    {
+  {
     name: "khoudorAlKurdi",
     src: [
       "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/khoudorAlKurdi/khoudor.wav",
     ],
     sex: "Male",
   },
-    {
+  {
     name: "muhammadAbedulMalek",
     src: [
       "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/muhammadAbedulMalek/muhammadAbedulMalek.wav",
     ],
     sex: "Male",
   },
-    {
+  {
     name: "tawficShehab",
     src: [
       "https://media.githubusercontent.com/media/TareqFl/voiceOver/refs/heads/main/male/tawficShehab/sponsor.wav",
@@ -155,3 +150,4 @@ export const voice: VoiceOver[] = [
     sex: "Male",
   },
 ];
+

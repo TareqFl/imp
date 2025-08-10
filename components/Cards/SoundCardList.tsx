@@ -15,8 +15,8 @@ export default function SoundCardList() {
       <Paper
         variant="outlined"
         sx={{
-          width: 500,
-          height: 225,
+          width: "auto",
+          height: 275,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -28,7 +28,7 @@ export default function SoundCardList() {
   }
 
   return (
-    <Paper variant="outlined">
+    <Paper variant="outlined" sx={{overflow:'auto'}}>
       <ImageList sx={{ width: 525, height: 225 }} cols={2} rowHeight={120}>
         {audiosSelected.map((item, idx) => {
           return (

@@ -2,34 +2,36 @@
 
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 
-import CssBaseline from "@mui/material/CssBaseline";
-import { usePathname, useRouter } from "next/navigation";
+import {
+  usePathname,
+  // , useRouter
+} from "next/navigation";
 import React from "react";
 import {
-  EventsType,
-  EventType,
-  LanguagesType,
-  LanguageType,
+  // EventsType,
+  // EventType,
+  // LanguagesType,
+  // LanguageType,
+  // SOUNDCARDS,
+  // UserType,
   SOUNDCARD,
-  SOUNDCARDS,
-  UserType,
 } from "@/const";
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   GenSoundCards,
-  setEventType,
-  setLanugage,
-  signInUser,
-  signOutUser,
+  // setEventType,
+  // setLanugage,
+  // signInUser,
+  // signOutUser,
 } from "@/redux/reducers";
 
-import { onAuthStateChanged, User } from "firebase/auth";
-import {
-  auth,
-  // , db
-} from "@/firebase";
-import { collection, doc, getDoc, onSnapshot } from "firebase/firestore";
+// import { onAuthStateChanged, User } from "firebase/auth";
+// import {
+//   auth,
+//   , db
+// } from "@/firebase";
+// import { collection, doc, getDoc, onSnapshot } from "firebase/firestore";
 import CustomSnackBar from "../snackBars/CustomSnackBar";
 import { voice } from "@/utils";
 
@@ -38,7 +40,7 @@ export default function RootProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const navigate = useRouter();
+  // const navigate = useRouter();
   const dispatch = useAppDispatch();
   const mode = useAppSelector((state) => state.mode);
   const account = useAppSelector((state) => state.user);
@@ -47,6 +49,101 @@ export default function RootProvider({
   const darkTheme = createTheme({
     palette: {
       mode: pathname === "/" ? "light" : mode,
+    },
+    typography: {
+      fontSize: 14, // global xs base
+      h1: {
+        fontSize: "2rem",
+        "@media (min-width:600px)": { fontSize: "2.2rem" },
+        "@media (min-width:900px)": { fontSize: "2.5rem" },
+        "@media (min-width:1200px)": { fontSize: "2.8rem" },
+        "@media (min-width:1536px)": { fontSize: "3rem" },
+      },
+      h2: {
+        fontSize: "1.75rem",
+        "@media (min-width:600px)": { fontSize: "1.9rem" },
+        "@media (min-width:900px)": { fontSize: "2.1rem" },
+        "@media (min-width:1200px)": { fontSize: "2.3rem" },
+        "@media (min-width:1536px)": { fontSize: "2.5rem" },
+      },
+      h3: {
+        fontSize: "1.5rem",
+        "@media (min-width:600px)": { fontSize: "1.6rem" },
+        "@media (min-width:900px)": { fontSize: "1.75rem" },
+        "@media (min-width:1200px)": { fontSize: "1.9rem" },
+        "@media (min-width:1536px)": { fontSize: "2rem" },
+      },
+      h4: {
+        fontSize: "1.25rem",
+        "@media (min-width:600px)": { fontSize: "1.35rem" },
+        "@media (min-width:900px)": { fontSize: "1.45rem" },
+        "@media (min-width:1200px)": { fontSize: "1.55rem" },
+        "@media (min-width:1536px)": { fontSize: "1.65rem" },
+      },
+      h5: {
+        fontSize: "1.1rem",
+        "@media (min-width:600px)": { fontSize: "1.2rem" },
+        "@media (min-width:900px)": { fontSize: "1.3rem" },
+        "@media (min-width:1200px)": { fontSize: "1.4rem" },
+        "@media (min-width:1536px)": { fontSize: "1.5rem" },
+      },
+      h6: {
+        fontSize: "1rem",
+        "@media (min-width:600px)": { fontSize: "1.05rem" },
+        "@media (min-width:900px)": { fontSize: "1.1rem" },
+        "@media (min-width:1200px)": { fontSize: "1.15rem" },
+        "@media (min-width:1536px)": { fontSize: "1.2rem" },
+      },
+      body1: {
+        fontSize: "0.875rem",
+        "@media (min-width:600px)": { fontSize: "0.95rem" },
+        "@media (min-width:900px)": { fontSize: "1rem" },
+        "@media (min-width:1200px)": { fontSize: "1.05rem" },
+        "@media (min-width:1536px)": { fontSize: "1.1rem" },
+      },
+      body2: {
+        fontSize: "0.75rem",
+        "@media (min-width:600px)": { fontSize: "0.8rem" },
+        "@media (min-width:900px)": { fontSize: "0.85rem" },
+        "@media (min-width:1200px)": { fontSize: "0.9rem" },
+        "@media (min-width:1536px)": { fontSize: "0.95rem" },
+      },
+      subtitle1: {
+        fontSize: "0.95rem",
+        "@media (min-width:600px)": { fontSize: "1rem" },
+        "@media (min-width:900px)": { fontSize: "1.05rem" },
+        "@media (min-width:1200px)": { fontSize: "1.1rem" },
+        "@media (min-width:1536px)": { fontSize: "1.15rem" },
+      },
+      subtitle2: {
+        fontSize: "0.85rem",
+        "@media (min-width:600px)": { fontSize: "0.9rem" },
+        "@media (min-width:900px)": { fontSize: "0.95rem" },
+        "@media (min-width:1200px)": { fontSize: "1rem" },
+        "@media (min-width:1536px)": { fontSize: "1.05rem" },
+      },
+      caption: {
+        fontSize: "0.7rem",
+        "@media (min-width:600px)": { fontSize: "0.75rem" },
+        "@media (min-width:900px)": { fontSize: "0.8rem" },
+        "@media (min-width:1200px)": { fontSize: "0.85rem" },
+        "@media (min-width:1536px)": { fontSize: "0.9rem" },
+      },
+      overline: {
+        fontSize: "0.65rem",
+        "@media (min-width:600px)": { fontSize: "0.7rem" },
+        "@media (min-width:900px)": { fontSize: "0.75rem" },
+        "@media (min-width:1200px)": { fontSize: "0.8rem" },
+        "@media (min-width:1536px)": { fontSize: "0.85rem" },
+      },
+      button: {
+        fontSize: "0.85rem",
+        "@media (min-width:600px)": { fontSize: "0.9rem" },
+        "@media (min-width:900px)": { fontSize: "0.95rem" },
+        "@media (min-width:1200px)": { fontSize: "1rem" },
+        "@media (min-width:1536px)": { fontSize: "1.05rem" },
+        textTransform: "none",
+      },
     },
   });
 
@@ -208,30 +305,29 @@ export default function RootProvider({
   // }, []);
 
   useEffect(() => {
-  (() => {
-    const newVoices: SOUNDCARD[] = [];
+    (() => {
+      const newVoices: SOUNDCARD[] = [];
 
-    for (let idx = 0; idx < voice.length; idx++) {
-      const el = voice[idx];
-      for (let vcIdx = 0; vcIdx < el.src.length; vcIdx++) {
-        const vc = el.src[vcIdx];
-        newVoices.push({
-          audio: vc,
-          audioId: vc,
-          human: el.sex,
-          name: el.name,
-          category: `${idx}${vcIdx}`,
-          code: ``,
-          id: `${idx}${vcIdx}`,
-          lang: "",
-          language: "",
-        });
+      for (let idx = 0; idx < voice.length; idx++) {
+        const el = voice[idx];
+        for (let vcIdx = 0; vcIdx < el.src.length; vcIdx++) {
+          const vc = el.src[vcIdx];
+          newVoices.push({
+            audio: vc,
+            audioId: vc,
+            human: el.sex,
+            name: el.name,
+            category: `${idx}${vcIdx}`,
+            code: ``,
+            id: `${idx}${vcIdx}`,
+            lang: "",
+            language: "",
+          });
+        }
       }
-    }
-console.log(newVoices)
-    dispatch(GenSoundCards(newVoices));
-  })();
-}, []);
+      dispatch(GenSoundCards(newVoices));
+    })();
+  }, []);
 
   return (
     <React.Fragment>
