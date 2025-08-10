@@ -11,6 +11,12 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "IMPC Studio",
   description: "Voice over service",
+   icons: {
+    icon: '/favicon-32x32.png',        // main favicon (PNG or .ico)
+    shortcut: '/favicon-16x16.png',    // smaller size shortcut icon
+    apple: '/apple-touch-icon.png',    // Apple touch icon (180x180)
+    // You can optionally add 'manifest' outside icons if needed
+  },
 };
 
 export default function RootLayout({
