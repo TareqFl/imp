@@ -1,6 +1,6 @@
 import CustomModal from "@/components/CustomModals.tsx/CustomModal";
 import CustomTable from "@/components/homePageComponents/secondTableSection/CustomTable";
-import CustomContainer from "@/components/homePageComponents/thirdSection/CustomContainer";
+// import CustomContainer from "@/components/homePageComponents/thirdSection/CustomContainer";
 import TextInfoSection from "@/components/homePageComponents/thirdSection/TextInfoSection";
 import TextSection from "@/components/homePageComponents/thirdSection/TextSection";
 import { Add } from "@mui/icons-material";
@@ -38,7 +38,7 @@ const NewProjectCard = () => {
           height: "75%",
         }}
       >
-        <CustomContainer />
+        {/* <CustomContainer /> */}
         <Button
           variant="contained"
           sx={{
