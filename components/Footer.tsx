@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <Stack flexDirection={"row"} gap={4}>
       <FooterLeft />
-      <FooterRight />
+      {/* <FooterRight /> */}
     </Stack>
   );
 };

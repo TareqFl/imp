@@ -1,4 +1,5 @@
-const phone = "96171535403";
+// const phone = "96171535403";
+const phone = "9613740262";
 export const maxMessageLength = 850;
 export const contactUs = () => {
   const message = `Hello, can I get more information about your services?`;

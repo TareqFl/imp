@@ -219,7 +219,7 @@ export default function RootProvider({
           audio: vc,
           audioId: vc,
           human: el.sex,
-          name: `${idx}${vcIdx}`,
+          name: el.name,
           category: `${idx}${vcIdx}`,
           code: ``,
           id: `${idx}${vcIdx}`,
@@ -228,7 +228,7 @@ export default function RootProvider({
         });
       }
     }
-
+console.log(newVoices)
     dispatch(GenSoundCards(newVoices));
   })();
 }, []);
