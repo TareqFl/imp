@@ -8,6 +8,7 @@ import FirstSection from "@/components/homePageComponents/FirstSection";
 import { Container } from "@mui/material";
 import dynamic from "next/dynamic";
 import React from "react";
+import CallToAction from "@/components/CallToAction";
 
 const SecondSection = dynamic(
   () => import("@/components/homePageComponents/SecondSection"),
@@ -44,6 +45,7 @@ const HomePage = () => {
         <SecondSection />
         <ThirdSection />
         <Footer />
+        <CallToAction/>
       </Container>
     </>
   );

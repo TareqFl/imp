@@ -38,6 +38,7 @@ const FooterLeft = () => {
           Beirut, Mazraa, noeiry, Nidaa Al Maarifa Radio Station, Lebanon
         </Typography>
         <Typography>Nidaa Al Maarifa, IMPC Studio 2025</Typography>
+        {/* <Typography component='a' href="https://wa.me/9611667601">+9611667601</Typography> */}
         <Typography>+9611667601</Typography>
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d292.77316094122466!2d35.504476764853074!3d33.88063363361653!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151f1722439cb037%3A0xfcf07dfc809c65b9!2zTmlkYWEgQWwgTWFhcmlmYSBSYWRpbyAtINil2LDYp9i52Kkg2YbYr9in2KEg2KfZhNmF2LnYsdmB2Kk!5e0!3m2!1sen!2slb!4v1754830878057!5m2!1sen!2slb"
