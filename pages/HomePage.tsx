@@ -44,7 +44,7 @@ const HomePage = () => {
         <FirstSection />
         <SecondSection />
         <ThirdSection />
-        <Footer />
+        {/* <Footer /> */}
         <CallToAction/>
       </Container>
     </>
